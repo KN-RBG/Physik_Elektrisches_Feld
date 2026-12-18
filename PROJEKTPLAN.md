@@ -4,39 +4,44 @@ Stand: 18.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 
 ## Physikalische Simulationen in Unterrichtsreihenfolge
 
-19 eigenständige Simulationen, davon 01 als vorhandene Ausgangsversion. Die Nummer 01 und ihr Pfad bleiben unverändert, auch wenn sie in der Unterrichtsfolge nach 02 und 03 steht. Die übrigen IDs dienen der stabilen Ablage.
+18 eigenständige Simulationen, davon 01 als vorhandene Ausgangsversion. Die Nummer 01 und ihr Pfad bleiben unverändert, auch wenn sie in der Unterrichtsfolge nach 02 steht. Die Ladungsmessung mit dem Fadenpendel (Kapitel 1.3) entfällt. Die noch nicht angelegten Simulationen wurden lückenlos neu nummeriert.
 
 | Nr. | Skriptkapitel | Skriptseiten | Simulation | Schwerpunkt / geplante Funktion | Status |
 |---|---|---|---|---|---|
 | 02 | 1.2 | 1-30–1-31 | Stromstärke und Ladung | Konstante, pulsierende und frei veränderliche Ströme; I(t), Q(t); vorzeichenbehaftete Fläche unter I(t), mittlere und momentane Stromstärke, Tangente an Q(t). | Geplant |
-| 03 | 1.3 | 1-32–1-33 | Ladungsmessung mit dem Fadenpendel | Kontaktpendel zwischen Kondensatorplatten mit idealisiertem Ladungswechsel ±q; Stromimpulse, mittlerer Strom, Zählen vollständiger Hin-und-her-Zyklen; Ī = 2qf (Beträge). Separate Auswertung der Messzeit und Zyklenzahl. | Geplant |
 | 01 | 1.4–1.6 | 1-34–1-39 | Elektrische Feldlinien | Vorhandene Version als Grundlage. Einzelne Punktladungen, gleich- und ungleichnamige Ladungen, verschiedene Beträge, Plattenkondensator, Punktladung und leitende Platte; Richtung und Dichte; Sondierung mit Kraftvektor; Feldlinien sind keine allgemeinen Teilchenbahnen. | Übernommen – Überarbeitung offen |
-| 04 | 1.7 | 1-40 | Leiter, Influenz und elektrische Abschirmung | Isolierter Hohlraumleiter ohne Innenladung, Umverteilung von Oberflächenladungen, Feldüberlagerung und feldfreie Hohlräume im elektrostatischen Gleichgewicht; Modellvergleich mit stromdurchflossenem ohmschem Leiter (Feld im Inneren). | Geplant |
-| 05 | 1.8 | 1-41–1-44 | Elektrische Feldstärke und Kraftmessung | Ausgelenktes geladenes Pendel im Kondensator, verschiebbare Feldquelle, Randfeld, Kräfteparallelogramm, F_el = qE, exakte sowie Kleinwinkelnäherung; F(q)- und s(q)-Messreihen. | Geplant |
-| 06 | 1.9 | 1-45–1-51 | Elektrische Spannung und Überführungsarbeit | U = ΔW/q; Arbeit entlang unterschiedlicher Wege zwischen zwei Punkten im elektrostatischen Feld, Vorzeichen bei ±q, U = Ed im homogenen Feld; Auseinanderziehen geladener Platten bei Q konstant gegenüber U konstant; optional Gewitter-Kontext als Anwendungsaufgabe. | Geplant |
-| 07 | 1.10 | 1-52–1-54 | Potenzial, Äquipotenziallinien und Potenzialsonden | Idealisierte Flammensonde und Wasserwannen-Analogie; eine Sonde mit frei wählbarem Bezugspunkt oder zwei unabhängig bewegliche Sonden; φ(x)-Diagramm, Äquipotenziallinien, U_AB = φ_B − φ_A mit eindeutig definierter Messrichtung. | Geplant |
-| 08 | 1.10 | 1-55–1-61 | Potenziale und Spannungen in Schaltungen | Ideale Spannungsquellen in Reihe mit umkehrbarer Polung, Massepunkt, Schalter und frei wählbare Messpunkte; Potenzialverlauf, Voltmeter, Übungsmodus; Potenziale frei schwebender Knoten nicht willkürlich festlegen. | Geplant |
-| 09 | 1.11 | 1-62–1-67 | Flächenladungsdichte und Feldstärke im Kondensator | Ladungslöffel als Modell, Q(A), Q(U), Q(d), Q(1/d); jeweils andere Parameter konstant halten; σ = Q/A, σ = ε₀E (Vakuum/Luft-Näherung), Bestimmung von ε₀ aus Messreihe. | Geplant |
-| 10 | 1.12 | 1-68 | Kapazität eines Plattenkondensators | C = Q/U, C = ε₀A/d; veränderbare Fläche, Abstand und Spannung, Vergleich verschiedener Kondensatoren, Q-U-Diagramm mit C als Steigung. Abgrenzung zu 09: geometrische Kapazität statt Herleitung der Feldkonstante. | Geplant |
-| 11 | 1.12 | 1-69–1-73 | Dielektrikum und Polarisation | Einfügen/Entfernen eines idealen vollständig füllenden Dielektrikums; Polarisation und Gegenfeld (qualitativ), εᵣ, C, Q, E, U; Vergleich angeschlossene Spannungsquelle (U konstant) und isolierter Kondensator (Q konstant). | Geplant |
-| 12 | 1.13 | 1-74–1-84 | Reihen- und Parallelschaltung von Kondensatoren | Verschiedene C, Ladungstrennung, Teilspannungen, Gesamtladung und Ersatzkapazität; Vergleich mit Widerständen, gemischte Schaltungen und Übungsmodus; idealisierte anfangs ungeladene Kondensatoren. | Geplant |
-| 13 | 1.14 | 1-85–1-87 | Energie im Kondensatorfeld | W = ½CU², Fläche unter U(Q), Energiedichte; Energie bei Geometrie- und Materialänderung für U bzw. Q konstant; Energieaustausch mit Quelle und mechanische Arbeit unterscheiden. | Geplant |
-| 14 | 1.14 / 1.17 | 1-87; 1-115–1-117 | Kondensatorkraft und Kirchhoffsche Spannungswaage | Idealisiertes Kräftegleichgewicht einer Balkenwaage; F = ½ε₀A(U/d)² bei ideal parallelen Luftplatten; Abhängigkeit von U² und d, Messreihen und Rückrechnung der Spannung; keine realistische Laboroberfläche. | Geplant |
-| 15 | 1.15 / 1.17 | 1-88; 1-105–1-110 | Millikan-Versuch | Öltröpfchen, Gewicht, Auftrieb, Stokes-Reibung und elektrische Kraft; Sinkgeschwindigkeit und Schwebezustand, Tröpfchenradius, Ladungsbestimmung, Histogramm der Ladungsmessungen, Quantelung; optional Messstreuung. | Geplant |
-| 16 | 1.16 / 1.17 | 1-89–1-91; 1-111–1-112 | Radiales Coulomb-Feld und Coulomb-Kraft | Geladene Kugel außerhalb als Punktladung (idealisiert), verschiebbare E-Sonde, E(r), E(Q), E(1/r²), Kraft zwischen zwei Ladungen, Vektorvorzeichen, Einfluss des Kugelradius bei konstantem Q; Messwertaufnahme und Fit. | Geplant |
-| 17 | 1.6 / 1.8 / 1.16 | 1-38–1-43; 1-89–1-90 | Überlagerung elektrischer Felder | Vertiefung nach Coulomb: mehrere Punktladungen, verschiebbare Messsonde, maßstäbliche Einzelvektoren, Pfeilkette und Parallelogramm, resultierendes E, Neutralpunkte und optionaler Übungsmodus. Kein zweiter Feldlinieneditor. | Geplant |
-| 18 | 1.17 | 1-100–1-104 | Laden und Entladen eines Kondensators | RC-Schaltung, U_C(t), I(t), Q(t), Halbwertszeit und Zeitkonstante τ = RC; grafische und rechnerische C-Bestimmung, P(t) und Energieintegral; Vorzeichen des Stroms und Energie im Widerstand beachten. | Geplant |
-| 19 | 1.17 | 1-118 | Kapazitätsbestimmung bei linearer Spannungsänderung | Idealisierte lineare Spannungsrampe, I = C·dU/dt, C = IΔt/ΔU; Messungen mit einzelnen Kondensatoren sowie Reihen-/Parallelschaltung; tabellarische Messwerte. | Geplant |
+| 03 | 1.7 | 1-40 | Leiter, Influenz und elektrische Abschirmung | Isolierter Hohlraumleiter ohne Innenladung, Umverteilung von Oberflächenladungen, Feldüberlagerung und feldfreie Hohlräume im elektrostatischen Gleichgewicht; Modellvergleich mit stromdurchflossenem ohmschem Leiter (Feld im Inneren). | Geplant |
+| 04 | 1.8 | 1-41–1-44 | Elektrische Feldstärke und Kraftmessung | Ausgelenktes geladenes Pendel im Kondensator, verschiebbare Feldquelle, Randfeld, Kräfteparallelogramm, F_el = qE, exakte sowie Kleinwinkelnäherung; F(q)- und s(q)-Diagramme. | Geplant |
+| 05 | 1.9 | 1-45–1-51 | Elektrische Spannung und Überführungsarbeit | U = ΔW/q; Arbeit entlang unterschiedlicher Wege zwischen zwei Punkten im elektrostatischen Feld, Vorzeichen bei ±q, U = Ed im homogenen Feld; Auseinanderziehen geladener Platten bei Q konstant gegenüber U konstant; optional Gewitter-Kontext als Anwendungsaufgabe. | Geplant |
+| 06 | 1.10 | 1-52–1-54 | Potenzial, Äquipotenziallinien und Potenzialsonden | Idealisierte Flammensonde und Wasserwannen-Analogie; eine Sonde mit frei wählbarem Bezugspunkt oder zwei unabhängig bewegliche Sonden; φ(x)-Diagramm, Äquipotenziallinien, U_AB = φ_B − φ_A mit eindeutig definierter Messrichtung. | Geplant |
+| 07 | 1.10 | 1-55–1-61 | Potenziale und Spannungen in Schaltungen | Ideale Spannungsquellen in Reihe mit umkehrbarer Polung, Massepunkt, Schalter und frei wählbare Messpunkte; Potenzialverlauf, Voltmeter, Übungsmodus; Potenziale frei schwebender Knoten nicht willkürlich festlegen. | Geplant |
+| 08 | 1.11 | 1-62–1-67 | Flächenladungsdichte und Feldstärke im Kondensator | Ladungslöffel als Modell, Q(A), Q(U), Q(d), Q(1/d); jeweils andere Parameter konstant halten; σ = Q/A, σ = ε₀E (Vakuum/Luft-Näherung), Bestimmung von ε₀ anhand angezeigter Größen. | Geplant |
+| 09 | 1.12 | 1-68 | Kapazität eines Plattenkondensators | C = Q/U, C = ε₀A/d; veränderbare Fläche, Abstand und Spannung, Vergleich verschiedener Kondensatoren, Q-U-Diagramm mit C als Steigung. Abgrenzung zu 08: geometrische Kapazität statt Herleitung der Feldkonstante. | Geplant |
+| 10 | 1.12 | 1-69–1-73 | Dielektrikum und Polarisation | Einfügen/Entfernen eines idealen vollständig füllenden Dielektrikums; Polarisation und Gegenfeld (qualitativ), εᵣ, C, Q, E, U; Vergleich angeschlossene Spannungsquelle (U konstant) und isolierter Kondensator (Q konstant). | Geplant |
+| 11 | 1.13 | 1-74–1-84 | Reihen- und Parallelschaltung von Kondensatoren | Verschiedene C, Ladungstrennung, Teilspannungen, Gesamtladung und Ersatzkapazität; Vergleich mit Widerständen, gemischte Schaltungen und Übungsmodus; idealisierte anfangs ungeladene Kondensatoren. | Geplant |
+| 12 | 1.14 | 1-85–1-87 | Energie im Kondensatorfeld | W = ½CU², Fläche unter U(Q), Energiedichte; Energie bei Geometrie- und Materialänderung für U bzw. Q konstant; Energieaustausch mit Quelle und mechanische Arbeit unterscheiden. | Geplant |
+| 13 | 1.14 / 1.17 | 1-87; 1-115–1-117 | Kondensatorkraft und Kirchhoffsche Spannungswaage | Idealisiertes Kräftegleichgewicht einer Balkenwaage; F = ½ε₀A(U/d)² bei ideal parallelen Luftplatten; Abhängigkeit von U² und d, Rückrechnung der Spannung; keine realistische Laboroberfläche. | Geplant |
+| 14 | 1.15 / 1.17 | 1-88; 1-105–1-110 | Millikan-Versuch | Öltröpfchen, Gewicht, Auftrieb, Stokes-Reibung und elektrische Kraft; Sinkgeschwindigkeit und Schwebezustand, Tröpfchenradius, Ladungsbestimmung, Quantelung; Histogramm mehrerer Tröpfchen als mögliche spätere Erweiterung. | Geplant |
+| 15 | 1.16 / 1.17 | 1-89–1-91; 1-111–1-112 | Radiales Coulomb-Feld und Coulomb-Kraft | Geladene Kugel außerhalb als Punktladung (idealisiert), verschiebbare E-Sonde, E(r), E(Q), E(1/r²), Kraft zwischen zwei Ladungen, Vektorvorzeichen, Einfluss des Kugelradius bei konstantem Q; Diagramme zur Prüfung des Abstandsgesetzes. | Geplant |
+| 16 | 1.6 / 1.8 / 1.16 | 1-38–1-43; 1-89–1-90 | Überlagerung elektrischer Felder | Vertiefung nach Coulomb: mehrere Punktladungen, verschiebbare Messsonde, maßstäbliche Einzelvektoren, Pfeilkette und Parallelogramm, resultierendes E, Neutralpunkte und optionaler Übungsmodus. Kein zweiter Feldlinieneditor. | Geplant |
+| 17 | 1.17 | 1-100–1-104 | Laden und Entladen eines Kondensators | RC-Schaltung, U_C(t), I(t), Q(t), Halbwertszeit und Zeitkonstante τ = RC; grafische und rechnerische C-Bestimmung, P(t) und Energieintegral; Vorzeichen des Stroms und Energie im Widerstand beachten. | Geplant |
+| 18 | 1.17 | 1-118 | Kapazitätsbestimmung bei linearer Spannungsänderung | Idealisierte lineare Spannungsrampe, I = C·dU/dt, C = IΔt/ΔU; Messungen mit einzelnen Kondensatoren sowie Reihen-/Parallelschaltung; Anzeige der relevanten physikalischen Größen. | Geplant |
 
 ## Zuordnung zum Praktikum (1.17)
 
-- Lade-/Entladekurven und Kapazitätsbestimmung mit Halbwertszeit: 18.
-- Millikan: 15.
-- Coulomb-Gesetz: 16.
+- Lade-/Entladekurven und Kapazitätsbestimmung mit Halbwertszeit: 17.
+- Millikan: 14.
+- Coulomb-Gesetz: 15.
 - Spezifische Elektronenladung e/m: vorhandenes [Fadenstrahlrohr](https://kn-rbg.github.io/Physik_Magnetfeld/simulationen/12_fadenstrahlrohr/).
-- Kirchhoffsche Spannungswaage: 14.
-- Kapazität über lineare Spannungsrampe: 19.
-- Gemeinsam: optionale Messwertaufnahme als Tabelle und CSV-Export; veränderliche Messstreuung nur auf ausdrückliche Auswahl; Mittelwert, Ausgleichskurven und Unsicherheiten dort, wo sie zur Auswertung passen. Modellansicht, keine virtuellen Laborgeräte.
+- Kirchhoffsche Spannungswaage: 13.
+- Kapazität über lineare Spannungsrampe: 18.
+
+## Entwicklungsumfang und spätere Auswertungsfunktionen
+
+- Zuerst schlanke physikalische Modell-Simulationen mit interaktiven Einstellungen, direkter Anzeige relevanter Größen, anschaulichen Diagrammen und Sonden, wenn fachlich sinnvoll.
+- Keine allgemeine Verpflichtung zu Messwertspeicherung, Messreihen, CSV-Export, Messrauschen, statistischer Auswertung oder Ausgleichsrechnungen. Solche Funktionen werden bei konkretem Unterrichtsbedarf nachträglich ergänzt und bei der Entwicklung nicht vorweggenommen.
+- Modellberechnung möglichst von Oberfläche und Auswertung trennen, damit spätere Erweiterungen unkompliziert möglich sind.
+- Modellansicht, keine virtuellen Laborgeräte.
 
 ## Querverweise (bereits implementiert)
 
@@ -53,7 +58,7 @@ Keine Duplikation dieser Simulationen. Kapitel 1.1 ist Wiederholung und zunächs
 - Zunächst Python entwickeln und praktisch prüfen, anschließend die HTML-Version erstellen und abgleichen.
 - Dezimalkomma; wissenschaftliche Schreibweise als Mantisse · 10 mit hochgestelltem Exponenten; SI-Vorsilben bevorzugen.
 - Physikalische Größen kursiv, Einheiten und beschreibende Indizes aufrecht.
-- Sinnvolle Parameterregler, Reset, zuschaltbare Vektoren/Feldlinien/Diagramme, Messmöglichkeiten.
+- Sinnvolle Parameterregler, Reset, zuschaltbare Vektoren/Feldlinien/Diagramme, direkte Messwertanzeige, soweit sinnvoll.
 - Gemeinsame physikalische Modellannahmen und Referenztests; idealisierte Modelle ausdrücklich kennzeichnen.
 - Feldlinien: richtige Richtung, plausible Start- und Endpunkte, Randfälle und Neutralpunkte prüfen. Keine künstlich im freien Raum endenden Linien (außer Bildrand bzw. geeigneter Grenzfall).
 - Vor Freigabe: fachliche Prüfung, Grenzfälle, Bedienbarkeit, Layout bei üblichen Bildschirmgrößen, Vergleich Python/HTML und reale Praxistests.
@@ -69,7 +74,7 @@ Keine Duplikation dieser Simulationen. Kapitel 1.1 ist Wiederholung und zunächs
 
 ## Virtuelle Experimente
 
-Zurückgestellt. Physikalische Modell-Simulationen der Praktikumsthemen sind Bestandteil des Plans; keine Simulation realer Geräteoberflächen, kein Labor-Nachbau. Messdaten werden als simuliert gekennzeichnet.
+Zurückgestellt. Physikalische Modell-Simulationen der Praktikumsthemen sind Bestandteil des Plans; keine Simulation realer Geräteoberflächen, kein Labor-Nachbau. Sofern später Messdatenfunktionen ergänzt werden, werden die Daten als simuliert gekennzeichnet.
 
 ## Nächster Schritt
 
