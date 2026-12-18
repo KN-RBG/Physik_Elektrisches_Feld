@@ -1,2 +1,12 @@
 # Physik_Elektrisches_Feld
-Simulationen zum elektrischen Feld
+
+Physik Kursstufe – Simulationen zum elektrischen Feld, analog zu [Physik_Magnetfeld](https://github.com/KN-RBG/Physik_Magnetfeld).
+
+- [Projektplan](PROJEKTPLAN.md)
+- [Simulationen](simulationen/README.md)
+- [Gemeinsame Komponenten](gemeinsam/README.md)
+- [Materialien](materialien/README.md)
+- [Virtuelle Experimente (zurückgestellt)](virtuelle_experimente/README.md)
+- [Zentrales Simulationsportal](https://kn-rbg.github.io/Physik_Simulationen/)
+
+Stand: Vorhandene Feldliniensimulation übernommen; fachliche und grafische Überarbeitung steht an. Bestehende Simulationen aus dem Magnetfeldprojekt werden verlinkt, nicht dupliziert.
