@@ -1,29 +1,51 @@
 # Projektplan – Elektrisches Feld (Kursstufe)
 
-Stand: 18.12.2026. Vorläufige Themenfolge, noch mit der Kapitelgliederung des Unterrichts abzugleichen.
+Stand: 18.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (Kursstufe, 5-stündiger Kurs). Seitenangaben bezeichnen die gedruckte Skriptpaginierung 1-…; das PDF selbst wird nicht veröffentlicht.
 
-## Physikalische Simulationen
+## Physikalische Simulationen in Unterrichtsreihenfolge
 
-| Nr. | Thema | Status (Python und HTML) |
-|---|---|---|
-| 01 | Elektrische Feldlinien | Übernommen – Prüfung offen |
-| 02 | Coulomb-Kraft | Geplant |
-| 03 | Elektrische Feldstärke | Geplant |
-| 04 | Überlagerung elektrischer Felder | Geplant |
-| 05 | Plattenkondensator | Geplant |
-| 06 | Arbeit und Energie im elektrischen Feld | Geplant |
-| 07 | Elektrisches Potenzial und Spannung | Geplant |
-| 08 | Kapazität eines Kondensators | Geplant |
-| 09 | Kondensator mit Dielektrikum | Geplant |
-| 10 | Energie eines Kondensators | Geplant |
-| 11 | Reihen- und Parallelschaltung von Kondensatoren | Geplant |
-| 12 | Laden und Entladen eines Kondensators | Geplant |
-| 13 | Influenz und Polarisation | Geplant |
-| 14 | Elektrische Abschirmung | Geplant |
-| 15 | Millikan-Versuch | Geplant |
-| 16 | Geladene Teilchen im elektrischen Längsfeld | Vorhanden im Magnetfeldprojekt; verlinkt |
-| 17 | Geladene Teilchen im elektrischen Querfeld | Vorhanden im Magnetfeldprojekt; verlinkt |
-| 18 | Braun’sche Röhre | Vorhanden im Magnetfeldprojekt; verlinkt |
+19 eigenständige Simulationen, davon 01 als vorhandene Ausgangsversion. Die Nummer 01 und ihr Pfad bleiben unverändert, auch wenn sie in der Unterrichtsfolge nach 02 und 03 steht. Die übrigen IDs dienen der stabilen Ablage.
+
+| Nr. | Skriptkapitel | Skriptseiten | Simulation | Schwerpunkt / geplante Funktion | Status |
+|---|---|---|---|---|---|
+| 02 | 1.2 | 1-30–1-31 | Stromstärke und Ladung | Konstante, pulsierende und frei veränderliche Ströme; I(t), Q(t); vorzeichenbehaftete Fläche unter I(t), mittlere und momentane Stromstärke, Tangente an Q(t). | Geplant |
+| 03 | 1.3 | 1-32–1-33 | Ladungsmessung mit dem Fadenpendel | Kontaktpendel zwischen Kondensatorplatten mit idealisiertem Ladungswechsel ±q; Stromimpulse, mittlerer Strom, Zählen vollständiger Hin-und-her-Zyklen; Ī = 2qf (Beträge). Separate Auswertung der Messzeit und Zyklenzahl. | Geplant |
+| 01 | 1.4–1.6 | 1-34–1-39 | Elektrische Feldlinien | Vorhandene Version als Grundlage. Einzelne Punktladungen, gleich- und ungleichnamige Ladungen, verschiedene Beträge, Plattenkondensator, Punktladung und leitende Platte; Richtung und Dichte; Sondierung mit Kraftvektor; Feldlinien sind keine allgemeinen Teilchenbahnen. | Übernommen – Überarbeitung offen |
+| 04 | 1.7 | 1-40 | Leiter, Influenz und elektrische Abschirmung | Isolierter Hohlraumleiter ohne Innenladung, Umverteilung von Oberflächenladungen, Feldüberlagerung und feldfreie Hohlräume im elektrostatischen Gleichgewicht; Modellvergleich mit stromdurchflossenem ohmschem Leiter (Feld im Inneren). | Geplant |
+| 05 | 1.8 | 1-41–1-44 | Elektrische Feldstärke und Kraftmessung | Ausgelenktes geladenes Pendel im Kondensator, verschiebbare Feldquelle, Randfeld, Kräfteparallelogramm, F_el = qE, exakte sowie Kleinwinkelnäherung; F(q)- und s(q)-Messreihen. | Geplant |
+| 06 | 1.9 | 1-45–1-51 | Elektrische Spannung und Überführungsarbeit | U = ΔW/q; Arbeit entlang unterschiedlicher Wege zwischen zwei Punkten im elektrostatischen Feld, Vorzeichen bei ±q, U = Ed im homogenen Feld; Auseinanderziehen geladener Platten bei Q konstant gegenüber U konstant; optional Gewitter-Kontext als Anwendungsaufgabe. | Geplant |
+| 07 | 1.10 | 1-52–1-54 | Potenzial, Äquipotenziallinien und Potenzialsonden | Idealisierte Flammensonde und Wasserwannen-Analogie; eine Sonde mit frei wählbarem Bezugspunkt oder zwei unabhängig bewegliche Sonden; φ(x)-Diagramm, Äquipotenziallinien, U_AB = φ_B − φ_A mit eindeutig definierter Messrichtung. | Geplant |
+| 08 | 1.10 | 1-55–1-61 | Potenziale und Spannungen in Schaltungen | Ideale Spannungsquellen in Reihe mit umkehrbarer Polung, Massepunkt, Schalter und frei wählbare Messpunkte; Potenzialverlauf, Voltmeter, Übungsmodus; Potenziale frei schwebender Knoten nicht willkürlich festlegen. | Geplant |
+| 09 | 1.11 | 1-62–1-67 | Flächenladungsdichte und Feldstärke im Kondensator | Ladungslöffel als Modell, Q(A), Q(U), Q(d), Q(1/d); jeweils andere Parameter konstant halten; σ = Q/A, σ = ε₀E (Vakuum/Luft-Näherung), Bestimmung von ε₀ aus Messreihe. | Geplant |
+| 10 | 1.12 | 1-68 | Kapazität eines Plattenkondensators | C = Q/U, C = ε₀A/d; veränderbare Fläche, Abstand und Spannung, Vergleich verschiedener Kondensatoren, Q-U-Diagramm mit C als Steigung. Abgrenzung zu 09: geometrische Kapazität statt Herleitung der Feldkonstante. | Geplant |
+| 11 | 1.12 | 1-69–1-73 | Dielektrikum und Polarisation | Einfügen/Entfernen eines idealen vollständig füllenden Dielektrikums; Polarisation und Gegenfeld (qualitativ), εᵣ, C, Q, E, U; Vergleich angeschlossene Spannungsquelle (U konstant) und isolierter Kondensator (Q konstant). | Geplant |
+| 12 | 1.13 | 1-74–1-84 | Reihen- und Parallelschaltung von Kondensatoren | Verschiedene C, Ladungstrennung, Teilspannungen, Gesamtladung und Ersatzkapazität; Vergleich mit Widerständen, gemischte Schaltungen und Übungsmodus; idealisierte anfangs ungeladene Kondensatoren. | Geplant |
+| 13 | 1.14 | 1-85–1-87 | Energie im Kondensatorfeld | W = ½CU², Fläche unter U(Q), Energiedichte; Energie bei Geometrie- und Materialänderung für U bzw. Q konstant; Energieaustausch mit Quelle und mechanische Arbeit unterscheiden. | Geplant |
+| 14 | 1.14 / 1.17 | 1-87; 1-115–1-117 | Kondensatorkraft und Kirchhoffsche Spannungswaage | Idealisiertes Kräftegleichgewicht einer Balkenwaage; F = ½ε₀A(U/d)² bei ideal parallelen Luftplatten; Abhängigkeit von U² und d, Messreihen und Rückrechnung der Spannung; keine realistische Laboroberfläche. | Geplant |
+| 15 | 1.15 / 1.17 | 1-88; 1-105–1-110 | Millikan-Versuch | Öltröpfchen, Gewicht, Auftrieb, Stokes-Reibung und elektrische Kraft; Sinkgeschwindigkeit und Schwebezustand, Tröpfchenradius, Ladungsbestimmung, Histogramm der Ladungsmessungen, Quantelung; optional Messstreuung. | Geplant |
+| 16 | 1.16 / 1.17 | 1-89–1-91; 1-111–1-112 | Radiales Coulomb-Feld und Coulomb-Kraft | Geladene Kugel außerhalb als Punktladung (idealisiert), verschiebbare E-Sonde, E(r), E(Q), E(1/r²), Kraft zwischen zwei Ladungen, Vektorvorzeichen, Einfluss des Kugelradius bei konstantem Q; Messwertaufnahme und Fit. | Geplant |
+| 17 | 1.6 / 1.8 / 1.16 | 1-38–1-43; 1-89–1-90 | Überlagerung elektrischer Felder | Vertiefung nach Coulomb: mehrere Punktladungen, verschiebbare Messsonde, maßstäbliche Einzelvektoren, Pfeilkette und Parallelogramm, resultierendes E, Neutralpunkte und optionaler Übungsmodus. Kein zweiter Feldlinieneditor. | Geplant |
+| 18 | 1.17 | 1-100–1-104 | Laden und Entladen eines Kondensators | RC-Schaltung, U_C(t), I(t), Q(t), Halbwertszeit und Zeitkonstante τ = RC; grafische und rechnerische C-Bestimmung, P(t) und Energieintegral; Vorzeichen des Stroms und Energie im Widerstand beachten. | Geplant |
+| 19 | 1.17 | 1-118 | Kapazitätsbestimmung bei linearer Spannungsänderung | Idealisierte lineare Spannungsrampe, I = C·dU/dt, C = IΔt/ΔU; Messungen mit einzelnen Kondensatoren sowie Reihen-/Parallelschaltung; tabellarische Messwerte. | Geplant |
+
+## Zuordnung zum Praktikum (1.17)
+
+- Lade-/Entladekurven und Kapazitätsbestimmung mit Halbwertszeit: 18.
+- Millikan: 15.
+- Coulomb-Gesetz: 16.
+- Spezifische Elektronenladung e/m: vorhandenes [Fadenstrahlrohr](https://kn-rbg.github.io/Physik_Magnetfeld/simulationen/12_fadenstrahlrohr/).
+- Kirchhoffsche Spannungswaage: 14.
+- Kapazität über lineare Spannungsrampe: 19.
+- Gemeinsam: optionale Messwertaufnahme als Tabelle und CSV-Export; veränderliche Messstreuung nur auf ausdrückliche Auswahl; Mittelwert, Ausgleichskurven und Unsicherheiten dort, wo sie zur Auswertung passen. Modellansicht, keine virtuellen Laborgeräte.
+
+## Querverweise (bereits implementiert)
+
+- [Längsfeld](https://kn-rbg.github.io/Physik_Magnetfeld/simulationen/08_elektrisches_laengsfeld/)
+- [Querfeld](https://kn-rbg.github.io/Physik_Magnetfeld/simulationen/09_elektrisches_querfeld/)
+- [Braun’sche Röhre](https://kn-rbg.github.io/Physik_Magnetfeld/simulationen/10_braunsche_roehre/)
+- [Fadenstrahlrohr und e/m](https://kn-rbg.github.io/Physik_Magnetfeld/simulationen/12_fadenstrahlrohr/)
+
+Keine Duplikation dieser Simulationen. Kapitel 1.1 ist Wiederholung und zunächst ohne eigene neue Simulation eingeplant. Eine zusätzliche Grundlagen-Sammlung (einfache Stromkreise) kann später bei Bedarf ergänzt werden.
 
 ## Verbindliche Standards (analog zum Magnetfeldprojekt)
 
@@ -38,12 +60,18 @@ Stand: 18.12.2026. Vorläufige Themenfolge, noch mit der Kapitelgliederung des U
 - Bestehende Simulationen zum Längsfeld, Querfeld und zur Braun’schen Röhre bleiben im Magnetfeldprojekt und werden nur verlinkt.
 - Veröffentlichung über GitHub Pages; anschließend Verlinkung im zentralen Portal mit QR-Codes. Alte URLs für bestehende Arbeitsblätter beibehalten.
 
+## Fachliche Modellentscheidungen
+
+- Elektrostatik: Feldlinien geben die lokale Kraft auf eine positive Probeladung an; bewegte Ladungen können davon abweichende Bahnen beschreiben. Elektrostatische Feldlinien sind nicht geschlossen; Feldlinienbilder und Pfeildichten sind qualitativ, insbesondere zweidimensionale Schnitte dreidimensionaler Felder.
+- Leitende Oberflächen im elektrostatischen Gleichgewicht sind Äquipotenzialflächen; das elektrostatische Feld im Leiter ist null. Ein geschlossener Hohlraum ohne eingeschlossene Ladungen ist feldfrei. Endliche Platten und Leiter im Randbereich nicht mit unwirksamen Punktladungsmodellen gleichsetzen.
+- Konventionen für Spannungsrichtung, Ladungsvorzeichen und Energiearbeit explizit dokumentieren. Bei Kondensatoren getrennte Betriebsfälle Q konstant und U konstant. Formel für Plattenanziehung aus dem Feld der jeweils gegenüberliegenden Platte bzw. aus konsistenter Energiebilanz ableiten.
+- Näherungen und Einheiten prüfen. Beim Millikan-Modell Auftrieb und Stokes-Reibung berücksichtigen; Kleintröpfchen-Korrektur ggf. als ausdrücklich gekennzeichnete Erweiterung.
+
 ## Virtuelle Experimente
 
-Zurückgestellt. Physikalische Simulationen haben Vorrang. Der Millikan-Versuch ist zunächst als idealisierte Simulation geplant, kein virtuelles Labor.
+Zurückgestellt. Physikalische Modell-Simulationen der Praktikumsthemen sind Bestandteil des Plans; keine Simulation realer Geräteoberflächen, kein Labor-Nachbau. Messdaten werden als simuliert gekennzeichnet.
 
 ## Nächster Schritt
 
-1. Übernommene elektrische Feldlinien fachlich und grafisch prüfen (Python zuerst).
-2. GitHub Pages aktivieren und veröffentlichte URLs kontrollieren.
-3. Portalverlinkung und QR-Codes aktualisieren, ohne bestehende Links zu unterbrechen.
+1. Bestehende elektrische Feldlinien (01) fachlich, grafisch und interaktiv überarbeiten (Python zuerst, dann Freigabe und HTML). Danach weitere Simulationen aus der Liste entwickeln.
+2. GitHub Pages aktivieren bzw. Veröffentlichung prüfen; zentrale Portalverlinkung und QR-Codes nach Freigabe aktualisieren, alte URLs erhalten.
