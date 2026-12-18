@@ -4,7 +4,7 @@ Stand: 18.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 
 ## Physikalische Simulationen in Unterrichtsreihenfolge
 
-18 eigenständige Simulationen, davon 01 als vorhandene Ausgangsversion. Die Nummer 01 und ihr Pfad bleiben unverändert, auch wenn sie in der Unterrichtsfolge nach 02 steht. Die Ladungsmessung mit dem Fadenpendel (Kapitel 1.3) entfällt. Die noch nicht angelegten Simulationen wurden lückenlos neu nummeriert.
+21 eigenständige Simulationen (18 skriptbezogene und 3 verbindliche Vertiefungen), davon 01 als vorhandene Ausgangsversion. Die Nummer 01 und ihr Pfad bleiben unverändert, auch wenn sie in der Unterrichtsfolge nach 02 steht. Die Ladungsmessung mit dem Fadenpendel (Kapitel 1.3) entfällt. Die Nummerierung 01–18 bleibt bestehen; Vertiefungen erhalten 19–21.
 
 | Nr. | Skriptkapitel | Skriptseiten | Simulation | Schwerpunkt / geplante Funktion | Status |
 |---|---|---|---|---|---|
@@ -26,6 +26,34 @@ Stand: 18.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 | 16 | 1.6 / 1.8 / 1.16 | 1-38–1-43; 1-89–1-90 | Überlagerung elektrischer Felder | Vertiefung nach Coulomb: mehrere Punktladungen, verschiebbare Messsonde, maßstäbliche Einzelvektoren, Pfeilkette und Parallelogramm, resultierendes E, Neutralpunkte und optionaler Übungsmodus. Kein zweiter Feldlinieneditor. | Geplant |
 | 17 | 1.17 | 1-100–1-104 | Laden und Entladen eines Kondensators | RC-Schaltung, U_C(t), I(t), Q(t), Halbwertszeit und Zeitkonstante τ = RC; grafische und rechnerische C-Bestimmung, P(t) und Energieintegral; Vorzeichen des Stroms und Energie im Widerstand beachten. | Geplant |
 | 18 | 1.17 | 1-118 | Kapazitätsbestimmung bei linearer Spannungsänderung | Idealisierte lineare Spannungsrampe, I = C·dU/dt, C = IΔt/ΔU; Messungen mit einzelnen Kondensatoren sowie Reihen-/Parallelschaltung; Anzeige der relevanten physikalischen Größen. | Geplant |
+
+
+## Verbindliche Vertiefungssimulationen (über das Skript hinaus)
+
+| Nr. | Bezug zum Skript | Simulation | Schwerpunkt / geplante Funktion | Status |
+|---|---|---|---|---|
+| 19 | 1.8 / 1.12 / 1.16 | Elektrischer Dipol im elektrischen Feld | Zwei entgegengesetzte Ladungen mit festem Abstand, Dipolmoment p, Drehmoment τ = p × E, Orientierung und potenzielle Energie im homogenen Feld; Einzelkräfte und resultierende Kraft im inhomogenen Feld (endlicher Dipol), Bezug zur Polarisation. | Geplant |
+| 20 | 1.7 / 1.10 | Ladungsausgleich zwischen leitenden Kugeln | Zwei Kugeln mit variablen Radien und Anfangsladungen, elektrische Verbindung und Trennung, Ladungserhaltung und gemeinsames Potenzial im Gleichgewicht; quantitative Näherung bei weit voneinander entfernten Kugeln, schematischer Ladungstransport. | Geplant |
+| 21 | 1.5 / 1.7 / 1.11 | Spitzenwirkung und Ladungsverteilung auf Leitern | Verschiedene glatte Leitergeometrien, leitende Äquipotenzialoberfläche, lokale Oberflächenladungsdichte und Feldstärke; Einfluss des Krümmungsradius und qualitative Anwendung Blitzschutz; idealisierte Geometrien und Modellgrenzen kennzeichnen. | Geplant |
+
+## Zusätzliche Funktionen innerhalb der vorhandenen Simulationen
+
+Die folgenden Punkte werden als fachliche Erweiterungen der passenden Simulationen berücksichtigt, ohne neue redundante Programme anzulegen. Sie können bei Bedarf auch nach der ersten Freigabe ergänzt werden.
+
+- 01 Elektrische Feldlinien: freie Anordnung mehrerer Punktladungen und vorbereitete Versuchsanordnungen.
+- 03 Leiter und Abschirmung: geerdete und isolierte Leiter, Hohlraum mit eingeschlossener Ladung.
+- 06 Potenzial: zusätzlich Punktladungen, Dipole und Ladungskombinationen; optionale dreidimensionale Potenziallandschaft.
+- 09 Kapazität: optional Kugel-, Zylinder- und Drehkondensator.
+- 10 Dielektrikum: teilweise eingeschobenes Material und unterschiedliche Anordnungen.
+- 12 Kondensatorenergie: Kraft auf teilweise eingeschobenes Dielektrikum unter konsistenter Berücksichtigung der Randbedingungen und der Energiebilanz.
+- 15 Coulomb-Feld: Vergleich mit dem Gravitationsfeld.
+- 16 Superposition: freier Experimentierbaukasten für beliebig angeordnete Punktladungen, quantitative Vektorauswertung statt eines zweiten Feldlinieneditors.
+
+## Optionale spätere Simulationen (nicht Teil der 21)
+
+- Technische Anwendungen elektrostatischer Felder: Lackieren, Elektrofilter, Laserdrucker/Kopierer und elektrostatische Stofftrennung als idealisierte Modellansichten.
+- Bandgenerator und Influenzmaschine: Ladungstrennung, Ladungstransport, Aufbau einer Potenzialdifferenz und Energieumwandlung.
+
 
 ## Zuordnung zum Praktikum (1.17)
 
