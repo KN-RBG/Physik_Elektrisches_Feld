@@ -4,4 +4,4 @@ Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und `index.ht
 
 - [01 Elektrische Feldlinien](01_elektrische_feldlinien/README.md)
 
-Weitere Themen: [Projektplan](../PROJEKTPLAN.md).
+Die Entwicklungs- und Unterrichtsreihenfolge sind im Projektplan festgehalten. Die bestehende ID 01 bleibt erhalten. Weitere Themen: [Projektplan](../PROJEKTPLAN.md).
