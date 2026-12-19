@@ -3,6 +3,10 @@
 Kapitel 1.10, Skriptseiten 1-52–1-54 (Kursstufe).
 [Python-Datei herunterladen](potenzial_aequipotenzial.py). Benötigt Python 3, NumPy, Matplotlib und Tkinter. Start: `python potenzial_aequipotenzial.py`.
 
+## HTML
+
+[Browser-Simulation starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/06_potenzial_aequipotenzial/). Eigenständige HTML-Datei ohne externe Bibliotheken; Bezugspunkt und Sonden mit Maus oder Touch verschiebbar. 3D-Potenziallandschaft mit frei einstellbarer Drehung und Neigung; Äquipotenziallinien numerisch aus dem Potentialgitter berechnet.
+
 ## Betriebsarten
 
 - Plattenkondensator / idealisierte Flammensonde: negative Platte links, positive Platte rechts, Plattenabstand 20 cm; U₀ veränderbar. Ohne Flamme wird im Feldinneren kein verlässlicher Sondenmesswert angenommen; bei Kontakt mit den Platten wird das Plattenpotenzial gemessen. Die Diagramme zeigen weiterhin das theoretische Potenzial.
@@ -21,4 +25,4 @@ Homogene Felder (keine Randfelder); die Flammensonde ist nur ein didaktisches Me
 
 ## Status
 
-Python implementiert; 14 automatisierte Modell-, Eingabe-, simulierte Mausbedienungs- und Rendertests bestanden (`python potenzial_aequipotenzial.py --test`), statische Darstellungen geprüft. Interaktiver GUI-Praxistest und HTML-Version offen. Kein CSV-Export.
+Python implementiert; 14 automatisierte Modell-, Eingabe-, simulierte Mausbedienungs- und Rendertests bestanden (`python potenzial_aequipotenzial.py --test`), statische Darstellungen geprüft. HTML implementiert; 16 automatisierte Modell-/Eingabetests sowie simulierte DOM-Bedienprüfungen bestanden; 120 numerische Python/HTML-Vergleichsfälle mit einer maximalen Abweichung unter 10⁻⁷. Browser-Praxistest des veröffentlichten Stands offen. Kein CSV-Export.
