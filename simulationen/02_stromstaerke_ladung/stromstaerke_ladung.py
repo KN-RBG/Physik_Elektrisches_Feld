@@ -185,7 +185,8 @@ def draw(fig,axes,m,a,b,cursor,area=True,mean=True,tangent=True):
     ax_i.set_title(r"$\Delta Q=\int_{t_1}^{t_2}I(t)\,\mathrm{d}t$",loc="right",fontsize=11)
     ax_q.set_title("Ladung",loc="left",fontsize=12,fontweight="bold")
     ax_q.set_title(r"$I(t)=\frac{\mathrm{d}Q}{\mathrm{d}t}$",loc="right",fontsize=11)
-    ax_i.tick_params(labelbottom=False)
+    ax_i.tick_params(labelbottom=True)
+    ax_i.set_xlabel(r"$t$ / s",fontsize=11)
     ax_q.margins(y=.16)
 
 
@@ -280,7 +281,7 @@ class App:
         plot.pack(side="right",fill="both",expand=True)
         self.fig=Figure(figsize=(8,7),dpi=100)
         self.axes=self.fig.subplots(2,1,sharex=True)
-        self.fig.subplots_adjust(left=.12,right=.96,bottom=.10,top=.94,hspace=.22)
+        self.fig.subplots_adjust(left=.12,right=.96,bottom=.10,top=.94,hspace=.37)
         self.canvas=FigureCanvasTkAgg(self.fig,master=plot)
         self.canvas.get_tk_widget().pack(fill="both",expand=True)
         self.canvas.mpl_connect("button_press_event",self.press)
