@@ -8,7 +8,7 @@ Stand: 18.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 
 | Nr. | Skriptkapitel | Skriptseiten | Simulation | Schwerpunkt / geplante Funktion | Status |
 |---|---|---|---|---|---|
-| 02 | 1.2 | 1-30–1-31 | Stromstärke und Ladung | Konstante, pulsierende und frei veränderliche Ströme; I(t), Q(t); vorzeichenbehaftete Fläche unter I(t), mittlere und momentane Stromstärke, Tangente an Q(t). | Python implementiert – 11 Modelltests bestanden, statische Diagramme geprüft; GUI-Praxistest offen |
+| 02 | 1.2 | 1-30–1-31 | Stromstärke und Ladung | Konstante, pulsierende und frei veränderliche Ströme; I(t), Q(t); vorzeichenbehaftete Fläche unter I(t), mittlere und momentane Stromstärke, Tangente an Q(t). | Python und HTML implementiert; je 11 Modelltests bestanden; HTML-Praxistest offen |
 | 01 | 1.4–1.6 | 1-34–1-39 | Elektrische Feldlinien | Vorhandene Version als Grundlage. Einzelne Punktladungen, gleich- und ungleichnamige Ladungen, verschiedene Beträge, Plattenkondensator, Punktladung und leitende Platte; Richtung und Dichte; Sondierung mit Kraftvektor; Feldlinien sind keine allgemeinen Teilchenbahnen. | Python und HTML vom Nutzer freigegeben; Browserprüfung erfolgreich (Cache-Problem behoben) |
 | 03 | 1.7 | 1-40 | Leiter, Influenz und elektrische Abschirmung | Isolierter Hohlraumleiter ohne Innenladung, Umverteilung von Oberflächenladungen, Feldüberlagerung und feldfreie Hohlräume im elektrostatischen Gleichgewicht; Modellvergleich mit stromdurchflossenem ohmschem Leiter (Feld im Inneren). | Geplant |
 | 04 | 1.8 | 1-41–1-44 | Elektrische Feldstärke und Kraftmessung | Ausgelenktes geladenes Pendel im Kondensator, verschiebbare Feldquelle, Randfeld, Kräfteparallelogramm, F_el = qE, exakte sowie Kleinwinkelnäherung; F(q)- und s(q)-Diagramme. | Geplant |
@@ -106,5 +106,5 @@ Zurückgestellt. Physikalische Modell-Simulationen der Praktikumsthemen sind Bes
 
 ## Nächster Schritt
 
-1. Python-Version 02 – Stromstärke und Ladung praktisch testen und freigeben; anschließend HTML erstellen.
+1. HTML-Version 02 – Stromstärke und Ladung praktisch testen und freigeben; danach Simulation 03 beginnen.
 2. GitHub Pages aktivieren bzw. Veröffentlichung prüfen; zentrale Portalverlinkung und QR-Codes nach Freigabe aktualisieren, alte URLs erhalten.
