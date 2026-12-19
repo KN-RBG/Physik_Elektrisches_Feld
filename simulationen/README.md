@@ -6,7 +6,7 @@ Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und `index.ht
 - [02 Stromstärke und Ladung](02_stromstaerke_ladung/README.md) (Python und HTML verfügbar)
 - [03 Leiter, Influenz und elektrische Abschirmung](03_leiter_influenz_abschirmung/README.md) (Python und HTML verfügbar)
 - [04 Elektrische Feldstärke und Kraftmessung](04_feldstaerke_kraftmessung/README.md) (Python und HTML verfügbar)
-- [05 Elektrische Spannung und Überführungsarbeit](05_spannung_ueberfuehrungsarbeit/README.md) (Python zur Erprobung)
+- [05 Elektrische Spannung und Überführungsarbeit](05_spannung_ueberfuehrungsarbeit/README.md) (Python und HTML verfügbar)
 
 Die Entwicklungs- und Unterrichtsreihenfolge sind im Projektplan festgehalten. Die bestehende ID 01 bleibt erhalten.
 
