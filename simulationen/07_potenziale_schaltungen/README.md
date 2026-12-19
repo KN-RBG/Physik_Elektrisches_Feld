@@ -1,0 +1,24 @@
+# 07 – Potenziale und Spannungen in Schaltungen
+
+Kursstufe, Skript 1.10 (S. 1-55–1-61).
+
+[Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/07_potenziale_schaltungen/potenziale_schaltungen.py)
+
+## Bedienung
+
+- Fünf Schaltungen: drei Spannungsquellen in Reihe, Reihenwiderstände mit Schalter, zwei parallele Zweige mit eigenen Schaltern, unbelastetes Potentiometer und zwei trennbare Schaltungsteile.
+- Quellenspannungen, Polung, Widerstände, Abgriff und Schalter einstellen. Regler besitzen synchronisierte Zahlenfelder; Komma und Punkt zulässig.
+- Masse, blaue Sonde A (−) und rote Sonde B (+) per Knotenauswahl oder Klick auf das Schaltbild setzen. A/B vertauschen. Der Bezugspunkt hat per Definition φ = 0 V.
+- Voltmeteranzeige: U_AB = φ(B) − φ(A). Die Messrichtung A → B ist fest definiert.
+- Potenzialdiagramm entlang der auswählbaren Knotenfolge; keine räumliche Interpolation. Gestrichelte Verbindung: offener Schalter.
+- Übungsmodus: Messwerte und Diagramm ausblenden, Spannung berechnen und überprüfen; auch „nicht bestimmt“ ist als Antwort möglich.
+
+## Modellgrenzen
+
+Ideale Quellen, Leitungen, Schalter und unbelastetes Voltmeter; lineare ohmsche Widerstände. Keine realen Lampenkennlinien. Der Solver berechnet Spannungen und Ströme mittels modifizierter Knotenanalyse. Frei schwebende Komponenten haben keine definierten Potenziale zur gewählten Masse. Differenzen innerhalb derselben Komponente sind dagegen bestimmt.
+
+## Python
+
+Python 3 mit NumPy, Matplotlib und Tkinter. Start: `python potenziale_schaltungen.py`. Tests: `python potenziale_schaltungen.py --test`.
+
+Stand: Python implementiert, 15 automatisierte Modell-, Eingabe- und Grafiktests bestanden; interaktiver Desktop-Praxistest und HTML-Version offen. Aufnahme ins zentrale Portal nach HTML-Fertigstellung.
