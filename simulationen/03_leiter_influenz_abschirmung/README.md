@@ -15,4 +15,6 @@ Elektrostatik: analytischer 2D-Querschnitt eines unendlich langen leitenden Hohl
 
 Ohmscher Leiter: homogener Leiter der Länge 2,8 m, ideale Kontakte, Eₓ = U/L und Jₓ = κEₓ. Das Außenfeld und die Oberflächenladung der stromdurchflossenen Anordnung werden nicht berechnet.
 
-Elf Modell- und Eingabetests bestanden. Grafische Prüfung statischer Diagramme für drei Modi einschließlich beider Erdungszustände durchgeführt. Interaktiver GUI-Praxistest offen; HTML folgt nach Nutzerfreigabe.
+Elf Modell- und Eingabetests bestanden. Grafische Prüfung statischer Diagramme für drei Modi einschließlich beider Erdungszustände durchgeführt. Interaktiver GUI-Praxistest offen. HTML verfügbar; 11 Modelltests, ein Eingabetest und 10 simulierte DOM-/Canvas-Oberflächenprüfungen erfolgreich. Endgültige Browserprüfung nach GitHub-Pages-Veröffentlichung offen.
+
+[HTML-Simulation starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/03_leiter_influenz_abschirmung/). Eigenständig ohne externe Bibliotheken.
