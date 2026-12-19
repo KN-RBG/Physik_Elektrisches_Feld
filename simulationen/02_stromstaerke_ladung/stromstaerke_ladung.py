@@ -125,7 +125,36 @@ class Current:
         return [(x,self.i(x))]
 
 
-def draw(fig,axes,m,a,b,cursor,area=True,mean=True,tangent=True):
+def slope_triangle(ax,x0,y0,x1,y1,color,kind):
+    """Steigung als grafische Differenzen darstellen; Dreieck der Tangente
+    liegt auf der anderen Seite der Geraden als das der Sekante."""
+    if x1<=x0:
+        return
+    is_tangent=kind=="tangent"
+    # Sekante: untere/horizontale Seite auf Q(t1); Tangente: auf Q_T(t2).
+    yy=y1 if is_tangent else y0
+    xx=x0 if is_tangent else x1
+    ax.plot([x0,x1],[yy,yy],color=color,lw=1.35,ls="--",zorder=4)
+    if abs(y1-y0)>1e-10:
+        ax.plot([xx,xx],[y0,y1],color=color,lw=1.35,ls="--",zorder=4)
+    # Beschriftungen außerhalb des Dreiecks; auch negatives Delta Q bleibt
+    # eine vorzeichenbehaftete Differenz, keine Länge.
+    tlabel=r"$\Delta t_{\rm T}$" if is_tangent else r"$\Delta t$"
+    qlabel=r"$\Delta Q_{\rm T}$" if is_tangent else r"$\Delta Q$"
+    if abs(y1-y0)<=1e-10:
+        qlabel=qlabel[:-1]+"=0$"
+    up=(y1>=y0) if is_tangent else (y1<y0)
+    ax.annotate(tlabel,((x0+x1)/2,yy),xytext=(0,8 if up else -8),
+                textcoords="offset points",ha="center",va="bottom" if up else "top",
+                color=color,fontsize=10,bbox=dict(facecolor="white",edgecolor="none",alpha=.85,pad=.5))
+    # Labels in den Achsenbereich hinein orientieren, wenn das Dreieck am Rand liegt.
+    right=xx< TMAX-.65 and not (is_tangent and xx>.65)
+    ax.annotate(qlabel,(xx,(y0+y1)/2),xytext=(7 if right else -7, (8 if not up else -8) if abs(y1-y0)<=1e-10 else 0),
+                textcoords="offset points",ha="left" if right else "right",va="center",
+                color=color,fontsize=10,bbox=dict(facecolor="white",edgecolor="none",alpha=.85,pad=.5))
+
+
+def draw(fig,axes,m,a,b,cursor,area=True,mean=True,tangent=True,triangles=True):
     ax_i,ax_q=axes
     for ax in axes:
         ax.clear()
@@ -163,11 +192,17 @@ def draw(fig,axes,m,a,b,cursor,area=True,mean=True,tangent=True):
     ax_q.plot(cursor,qc,"o",color=GREEN,ms=6,zorder=6)
     if mean and b>a:
         qa,qb=float(m.q(a)),float(m.q(b))
-        ax_q.plot([a,b],[qa,qb],ls=":",color=PURPLE,lw=1.5,zorder=3,label="Sekante")
+        ax_q.plot([a,b],[qa,qb],ls=":",color=PURPLE,lw=1.5,zorder=3,label=r"Sekante: $\overline{I}=\frac{\Delta Q}{\Delta t}$")
         ax_q.plot([a,b],[qa,qb],"o",color=PURPLE,ms=4,zorder=5)
+        if triangles:
+            slope_triangle(ax_q,a,qa,b,qb,PURPLE,"secant")
     if tangent and not m.jump(cursor):
         x=np.array([max(0,cursor-1.6),min(TMAX,cursor+1.6)])
-        ax_q.plot(x,qc+slope*(x-cursor),color="#db7330",ls="--",lw=1.7,label="Tangente",zorder=5)
+        ax_q.plot(x,qc+slope*(x-cursor),color="#db7330",ls="--",lw=1.7,label=r"Tangente: $I(t)=\frac{\mathrm{d}Q}{\mathrm{d}t}=\frac{\Delta Q_{\rm T}}{\Delta t_{\rm T}}$",zorder=5)
+        if triangles:
+            # Kleineres Dreieck mit zwei Punkten auf der Tangente.
+            tx0=max(0.,cursor-.75);tx1=min(TMAX,cursor+.75)
+            slope_triangle(ax_q,tx0,qc+slope*(tx0-cursor),tx1,qc+slope*(tx1-cursor),"#db7330","tangent")
     if (tangent and not m.jump(cursor)) or (mean and b>a):
         ax_q.legend(loc="upper left",fontsize=9,framealpha=.9)
     # Kurven/Stützpunkte vollständig sichtbar halten; beim freien Modell
@@ -209,6 +244,7 @@ class App:
         self.showArea=tk.BooleanVar(value=True)
         self.showMean=tk.BooleanVar(value=True)
         self.showTangent=tk.BooleanVar(value=True)
+        self.showTriangles=tk.BooleanVar(value=True)
         self.labels={}
         self.drag=None
         self.job=None
@@ -270,7 +306,7 @@ class App:
         self.slider(interval,"cursor","Messzeit 𝒕",self.cursor,0,TMAX,.05,"s")
         view=ttk.LabelFrame(controls,text="Darstellung",padding=7)
         view.pack(fill="x",pady=3)
-        for label,var in [("Integralfläche",self.showArea),("Mittlere Stromstärke",self.showMean),("Tangente an 𝑄(𝑡)",self.showTangent)]:
+        for label,var in [("Integralfläche",self.showArea),("Mittlere Stromstärke",self.showMean),("Tangente an 𝑄(𝑡)",self.showTangent),("Steigungsdreiecke",self.showTriangles)]:
             ttk.Checkbutton(view,text=label,variable=var,command=self.schedule).pack(anchor="w")
         ttk.Button(view,text="Ausgangszustand",command=self.reset).pack(fill="x",pady=(4,0))
         result=ttk.LabelFrame(controls,text="Auswertung",padding=7)
@@ -316,7 +352,7 @@ class App:
         for var,v in [(self.offset,2),(self.amp,3),(self.period,2.5),(self.duty,50),(self.q0,0),(self.a,1),(self.b,6),(self.cursor,4)]:
             var.set(v)
         self.model.nodes=np.array(DEFAULT_NODES,dtype=float)
-        self.showArea.set(True);self.showMean.set(True);self.showTangent.set(True)
+        self.showArea.set(True);self.showMean.set(True);self.showTangent.set(True);self.showTriangles.set(True)
         self.syncing=False
         self.schedule()
 
@@ -344,7 +380,7 @@ class App:
                         +"\nΔ𝒕 = "+fmt(b-a)+" s\nΔ𝑸 = "+fmt(self.model.delta_q(a,b))+" C"
                         +"\nMittlerer Strom = "+average
                         +("\nTangente am Sprung nicht definiert." if self.model.jump(t) else ""))
-        draw(self.fig,self.axes,self.model,a,b,t,self.showArea.get(),self.showMean.get(),self.showTangent.get())
+        draw(self.fig,self.axes,self.model,a,b,t,self.showArea.get(),self.showMean.get(),self.showTangent.get(),self.showTriangles.get())
         self.canvas.draw_idle()
 
     def press(self,e):
