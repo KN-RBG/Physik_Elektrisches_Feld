@@ -244,7 +244,10 @@ def draw_profile(ax,sol,path,show,a,b):
     if not show:
         ax.text(.5,.52,"Im Übungsmodus ausgeblendet",transform=ax.transAxes,ha="center",color=GRAY);ax.set_ylim(-1,1);return
     ys=np.array([sol.potential(n) if sol.potential(n) is not None else np.nan for n in path]);finite=ys[np.isfinite(ys)]
-    ext=max(np.max(abs(finite)) if len(finite) else 0,1.);ax.set_ylim(min(0,np.min(finite) if len(finite) else 0)-.16*ext,max(0,np.max(finite) if len(finite) else 0)+.22*ext)
+    ext=max(np.max(abs(finite)) if len(finite) else 0,1.)
+    lo=min(0,np.min(finite) if len(finite) else 0)-.20*ext
+    hi=max(0,np.max(finite) if len(finite) else 0)+.28*ext
+    ax.set_ylim(lo,hi)
     for i in range(len(path)-1):
         if np.isfinite(ys[i:i+2]).all():
             edge=next(e for e in sol.c.edges if {e.a,e.b}=={path[i],path[i+1]})
@@ -252,9 +255,13 @@ def draw_profile(ax,sol,path,show,a,b):
     for i,(n,y) in enumerate(zip(path,ys)):
         if math.isfinite(y):
             ax.scatter(i,y,color=RED if n==b else BLUE if n==a else INK,s=36,zorder=4)
-            ax.annotate(fmt(y,1),(i,y),xytext=(0,7),textcoords="offset points",ha="center",fontsize=9)
+            # Beschriftung zur Diagrammmitte versetzen, nicht über den oberen Rand.
+            below=(y-lo)/(hi-lo)>.65
+            ax.annotate(fmt(y,1),(i,y),xytext=(0,-7 if below else 7),
+                        textcoords="offset points",ha="center",
+                        va="top" if below else "bottom",fontsize=9)
         else:ax.text(i,.5,"?",ha="center",transform=ax.get_xaxis_transform(),color=GRAY,fontsize=13)
-    if np.any(~np.isfinite(ys)):ax.text(.98,.94,"? = ohne Bezug",transform=ax.transAxes,ha="right",color=GRAY,fontsize=9)
+    if np.any(~np.isfinite(ys)):ax.text(.98,.94,"? = ohne Bezug",transform=ax.transAxes,ha="right",va="top",color=GRAY,fontsize=9)
 
 class App:
     def __init__(self,root):
