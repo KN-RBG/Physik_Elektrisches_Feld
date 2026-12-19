@@ -10,7 +10,7 @@ Kursstufe, Skript 1.10 (S. 1-55–1-61).
 - Quellenspannungen, Polung, Widerstände, Abgriff und Schalter einstellen. Regler besitzen synchronisierte Zahlenfelder; Komma und Punkt zulässig.
 - Masse, blauen Multimeter-Anschluss A (COM) und roten Anschluss B (V) per Knotenauswahl oder Klick auf das Schaltbild setzen. Die beiden Messleitungen A/B vertauschen. Der Bezugspunkt hat per Definition φ = 0 V.
 - Multimeteranzeige im Gleichspannungsbereich: U_AB = φ(B) − φ(A). Die Messrichtung A → B ist fest definiert.
-- Potenzialdiagramm entlang der auswählbaren Knotenfolge; keine räumliche Interpolation. Gestrichelte Verbindung: offener Schalter.
+- Potenzialdiagramm mit freiem Start- und Endknoten, Auswahl aller einfachen Knotenwege, Umkehrung und vollständigen Umläufen (gleicher Start- und Endknoten). COM → V übernimmt die Multimeter-Messpunkte. Der gewählte Weg kann violett markiert werden; Δφ = φ(Ende) − φ(Start). Gestrichelte Verbindung: offener Schalter, kein durchgehend leitender Weg. Knotenfolge, keine räumliche Interpolation.
 - Übungsmodus: Messwerte und Diagramm ausblenden, Spannung berechnen und überprüfen; auch „nicht bestimmt“ ist als Antwort möglich.
 
 ## Modellgrenzen
@@ -21,4 +21,4 @@ Ideale Quellen, Leitungen, Schalter und unbelastetes Voltmeter; lineare ohmsche 
 
 Python 3 mit NumPy, Matplotlib und Tkinter (Pillow als Matplotlib-Abhängigkeit). Größen und Indizes werden mit MathText dargestellt, ohne externe LaTeX-Installation. Start: `python potenziale_schaltungen.py`. Tests: `python potenziale_schaltungen.py --test`.
 
-Stand: Python implementiert, 16 automatisierte Modell-, Eingabe- und Grafiktests bestanden; interaktiver Desktop-Praxistest und HTML-Version offen. Aufnahme ins zentrale Portal nach HTML-Fertigstellung.
+Stand: Python implementiert, 22 automatisierte Modell-, Eingabe- und Grafiktests bestanden; interaktiver Desktop-Praxistest und HTML-Version offen. Aufnahme ins zentrale Portal nach HTML-Fertigstellung.
