@@ -1,53 +1,189 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elektrische Feldlinien – Simulation</title>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektrische Feldlinien – Physik Kursstufe</title>
 <style>
-:root{font-family:system-ui,sans-serif;color:#19344b;background:#f3f7fa}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{margin:.4rem 0}main{max-width:1250px;margin:1rem auto;padding:0 1rem;display:grid;grid-template-columns:290px minmax(0,1fr);gap:1rem;align-items:start}.panel{background:white;border:1px solid #d5e0e8;border-radius:10px;padding:1rem}h2{font-size:1.1rem;margin:.1rem 0 .8rem}label{display:block;margin:.75rem 0 .3rem;font-weight:600}select,button{font:inherit;padding:.55rem;border:1px solid #afc2d0;border-radius:7px;background:#eef5fa;color:#173d56;width:100%}button{cursor:pointer;margin-top:.5rem}button:disabled{opacity:.5}canvas{width:100%;height:auto;aspect-ratio:1;display:block;touch-action:none;background:white}p{line-height:1.5}.small{font-size:.87rem;color:#506579}.row{display:flex;gap:.6rem;align-items:center}.row label{flex:1}.row input{margin-right:.3rem}#status{min-height:2.5em}@media(max-width:760px){main{grid-template-columns:1fr}.panel{padding:.75rem}}
-</style></head><body>
-<header><a href="../../index.html">← Zur Simulationsübersicht</a><h1>Elektrische Feldlinien</h1><p>Punktladungen, Plattenkondensator und Überlagerung elektrischer Felder</p></header>
-<main><section class="panel"><h2>Steuerung</h2>
-<label for="mode">Feldtyp</label><select id="mode"><option value="point">Punktladungen</option><option value="capacitor">Plattenkondensator</option><option value="mixed">Platte und Punktladung</option></select>
-<label for="polarity">Polarität der Auswahl</label><select id="polarity"><option value="1">positiv (+)</option><option value="-1">negativ (−)</option></select>
-<label for="amount">Ladungsmenge</label><select id="amount"><option value="1">𝑄</option><option value="2">2 𝑄</option><option value="3">3 𝑄</option></select>
-<div class="row"><label><input id="lines" type="checkbox" checked>Feldlinien anzeigen</label></div>
-<button id="remove">Ausgewählte Ladung löschen</button><button id="clear">Alle Punktladungen löschen</button><button id="reset">Ausgangszustand</button>
-<p id="status" class="small" aria-live="polite"></p>
-<p class="small">Feldlinien zeigen die Richtung der Kraft auf eine positive Probeladung. Sie beginnen an positiven und enden an negativen Ladungen oder außerhalb des Ausschnitts. Bei Platten werden Randfelder näherungsweise dargestellt.</p>
-<p class="small"><strong>Erprobungsversion:</strong> Die Feldlinienberechnung ist eine Browser-Annäherung an die Python-Simulation und muss noch fachlich und auf Endgeräten geprüft werden.</p>
-</section><section class="panel"><h2>Feldlinienbild</h2><canvas id="plot" width="800" height="800" aria-label="Interaktive Darstellung elektrischer Feldlinien"></canvas><p class="small">Punktladungen: freie Fläche antippen, um eine Ladung zu setzen. Vorhandene Ladungen antippen und ziehen, um sie zu verschieben. Platten und Ladungen lassen sich antippen und anschließend über die Steuerung verändern.</p></section></main>
-<script>
+:root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:#fff;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}main{max-width:1260px;margin:1rem auto;display:grid;grid-template-columns:292px minmax(0,1fr);gap:1rem;padding:0 1rem;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem}fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 .75rem;padding:.65rem .75rem;min-width:0}legend{font-weight:600;padding:0 .25rem}label{display:block;margin:.25rem 0;cursor:pointer}input[type=radio],input[type=checkbox]{accent-color:#1765a3;margin:0 .45rem 0 0}input[type=range]{width:100%;accent-color:#1765a3}select,button{font:inherit;border:1px solid #afc2d0;border-radius:5px;color:#19344b;background:#eef5fa;padding:.45rem .6rem;width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:hover:not(:disabled){background:#dcebf4}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #1765a3;outline-offset:2px}.row{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}.row>label{white-space:nowrap}.spread{justify-content:space-between}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.5rem}.small{font-size:.875rem;color:#506579;margin:.5rem 0 0}#status{min-height:4em}#plot{width:min(100%, max(460px, calc(100vh - 166px)));height:auto;aspect-ratio:1;display:block;margin:0 auto;touch-action:none;background:#fff;border:1px solid #899eac}#plot:focus-visible{outline:2px solid #1765a3}.plot-panel{padding:.75rem;max-width:100%}h2{font-size:1.1rem;margin:0 0 .5rem}output{font-variant-numeric:tabular-nums}fieldset[hidden],div[hidden]{display:none!important}.warning{display:none}@media(max-width:780px){main{grid-template-columns:1fr;padding:0 .6rem;gap:.6rem}.panel{padding:.75rem}.plot-panel{grid-row:1}#plot{width:100%}.warning{display:block}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body><header><a href="../../index.html">← Elektrisches Feld</a><h1>Elektrische Feldlinien</h1></header>
+<main><section class="panel" aria-label="Steuerung">
+<fieldset><legend>Feldtyp</legend>
+<label><input name="mode" value="point" type="radio" checked>Punktladungen</label>
+<label><input name="mode" value="cap" type="radio">Plattenkondensator</label>
+<label><input name="mode" value="ground" type="radio">Punktladung vor Metallplatte</label></fieldset>
+<fieldset id="point-controls"><legend>Punktladungen</legend><label for="preset">Versuchsanordnung</label><select id="preset"></select><div class="buttons"><button id="delete">Auswahl löschen</button><button id="clear">Alle löschen</button></div></fieldset>
+<fieldset id="charge-controls"><legend>Ladung (Auswahl / neu)</legend><div class="row"><label><input name="polarity" type="radio" value="1" checked>positiv (+)</label><label><input name="polarity" type="radio" value="-1">negativ (−)</label></div>
+<div class="row"><label><input name="amount" value="1" type="radio" checked><i>Q</i></label><label><input name="amount" value="2" type="radio">2 <i>Q</i></label><label><input name="amount" value="3" type="radio">3 <i>Q</i></label></div></fieldset>
+<fieldset id="cap-controls" hidden><legend>Plattenkondensator</legend><label><input id="fringe" type="checkbox" checked>Randfelder berücksichtigen</label><label for="gap" class="row spread">Plattenabstand (relativ) <output id="gap-value">3,2</output></label><input id="gap" type="range" min="1" max="5.8" step=".1" value="3.2"><button id="flip">Polarität tauschen</button></fieldset>
+<fieldset><legend>Darstellung</legend><label><input id="show" type="checkbox" checked>Feldlinien anzeigen</label><label><input id="probe" type="checkbox">Probeladung (Maus: Sonde bewegen)</label>
+<div class="row"><label><input name="probe-sign" value="1" type="radio" checked>+<i>q</i></label><label><input name="probe-sign" value="-1" type="radio">−<i>q</i></label></div><button id="reset">Ausgangszustand</button></fieldset>
+<p class="small" id="status" aria-live="polite"></p><p class="small">Längen und Ladungen sind relative Modellgrößen. Feldlinien geben die Feldrichtung an, nicht allgemein die Bewegungsbahn eines Teilchens.</p>
+</section>
+<section class="panel plot-panel"><h2>Feldlinienbild</h2><canvas id="plot" width="1000" height="1000" aria-label="Interaktive Darstellung elektrischer Feldlinien" tabindex="0"></canvas><p class="small warning">Für die komfortable Bearbeitung empfiehlt sich ein Computer oder Tablet.</p></section></main>
+<script id="physics">
+"use strict";
+const LIM=5,R=.20,STEP=.045,H=3.5,PLANE=-2.2;
+const PRESETS={
+ "Einzelne positive Ladung":[[-1.3,0,1]],"Einzelne negative Ladung":[[1.3,0,-1]],
+ "Ungleichnamig (+Q / −Q)":[[-2,0,1],[2,0,-1]],"Gleichnamig (+Q / +Q)":[[-2,0,1],[2,0,1]],
+ "Ungleich groß (+Q / −2Q)":[[-2,0,1],[2,0,-2]],"Ungleich groß (+2Q / −Q)":[[-2,0,2],[2,0,-1]],
+ "Drei Ladungen":[[-2.2,-1.1,1],[2.2,-1.1,-2],[0,2,1]],"Freier Versuch":[]};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],norm=a=>Math.hypot(...a),minus=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b,s=1)=>[a[0]+s*b[0],a[1]+s*b[1]];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function coulomb(p,charges){let ex=0,ey=0;for(const [x,y,q] of charges){let dx=p[0]-x,dy=p[1]-y,r2=Math.max(dx*dx+dy*dy,1e-16),f=q/(r2*Math.sqrt(r2));ex+=f*dx;ey+=f*dy;}return [ex,ey];}
+function solve(A,b){
+ const n=b.length;let a=A.map((row,i)=>[...row,b[i]]);
+ for(let j=0;j<n;j++){let k=j;for(let i=j+1;i<n;i++)if(Math.abs(a[i][j])>Math.abs(a[k][j]))k=i;
+  [a[j],a[k]]=[a[k],a[j]];if(Math.abs(a[j][j])<1e-13)throw Error("Singuläres Plattenmodell");
+  for(let i=j+1;i<n;i++){let f=a[i][j]/a[j][j];a[i][j]=0;for(let m=j+1;m<=n;m++)a[i][m]-=f*a[j][m];}}
+ let x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=a[i][n];for(let j=i+1;j<n;j++)s-=a[i][j]*x[j];x[i]=s/a[i][i];}return x;
+}
+function lerpArray(x,ys,vals){let i=1;while(i<ys.length-1&&ys[i]<x)i++;const d=ys[i]-ys[i-1];return d>0?vals[i-1]+(vals[i]-vals[i-1])*(x-ys[i-1])/d:vals[i];}
+class StripCapacitor{
+ constructor(gap,sign=1,n=36){
+  this.gap=gap;this.sign=sign;this.h=H;this.n=n;this.a=[];this.b=[];this.x=[];this.w=[];
+  const edges=Array.from({length:n+1},(_,i)=>-H*Math.cos(Math.PI*i/n));
+  for(const x of [-gap/2,gap/2])for(let i=0;i<n;i++){this.a.push(edges[i]);this.b.push(edges[i+1]);this.x.push(x);this.w.push(edges[i+1]-edges[i]);}
+  const s=2*n,A=Array.from({length:s+2},()=>Array(s+2).fill(0)),rhs=Array(s+2).fill(0);
+  for(let i=0;i<s;i++){const y=(this.a[i]+this.b[i])/2;for(let j=0;j<s;j++){const dx=Math.abs(this.x[i]-this.x[j]);const f=t=>t*Math.log(Math.max(Math.hypot(dx,t),1e-15))-t+dx*Math.atan2(t,dx);A[i][j]=-(f(this.b[j]-y)-f(this.a[j]-y));}A[i][s+(i<n?0:1)]=-1;A[s+(i<n?0:1)][i]=this.w[i];}
+  rhs[s]=sign;rhs[s+1]=-sign;const sol=solve(A,rhs);this.lam=sol.slice(0,s);this.potential=sol.slice(s);
+ }
+ field(p){let ex=0,ey=0;for(let i=0;i<this.x.length;i++){const dx=p[0]-this.x[i],ya=this.a[i]-p[1],yb=this.b[i]-p[1],ad=Math.max(Math.abs(dx),1e-12);ex+=this.lam[i]*Math.sign(dx)*(Math.atan2(yb,ad)-Math.atan2(ya,ad));ey+=this.lam[i]*.5*Math.log(Math.max(dx*dx+ya*ya,1e-24)/Math.max(dx*dx+yb*yb,1e-24));}return [ex,ey];}
+ seeds(positive=true,count=24){
+  const n=this.n,k=(this.sign>0)===positive?0:n,x=this.x[k],a=this.a.slice(k,k+n),b=this.b.slice(k,k+n),density=a.map((v,i)=>Math.abs(this.lam[k+i])*(b[i]-v));
+  let weights=[[],[]];for(let i=0;i<n;i++){const y=(a[i]+b[i])/2,s=positive?1:-1;let r=Math.max(0,s*this.field([x+.015,y])[0]),l=Math.max(0,-s*this.field([x-.015,y])[0]);let f=r/Math.max(r+l,1e-14);weights[0].push(density[i]*(1-f));weights[1].push(density[i]*f);}
+  const sum=a=>a.reduce((x,y)=>x+y,0);const nl=Math.round(count*sum(weights[0])/sum(density));let result=[];
+  for(let j=0;j<2;j++){const w=weights[j],m=j===0?nl:count-nl;if(!m||sum(w)<1e-14)continue;let cumulative=[0];for(const v of w)cumulative.push(cumulative.at(-1)+v);for(let i=0;i<m;i++)result.push([x+(j===0?-.015:.015),lerpArray((i+.5)/m*cumulative.at(-1),cumulative,[a[0],...b])]);}return result;
+ }
+}
+function unit(field,p,d){let e=field(p),n=Math.max(norm(e),1e-14);return [d*e[0]/n,d*e[1]/n];}
+function trace(field,seeds,direction,circles=[],plates=[],maxSteps=900){
+ let result=[];
+ for(const seed of seeds){let a=seed.slice(),path=[a];
+  for(let step=0;step<maxSteps;step++){
+   let k1=unit(field,a,direction),k2=unit(field,add(a,k1,STEP/2),direction),k3=unit(field,add(a,k2,STEP/2),direction),k4=unit(field,add(a,k3,STEP),direction);
+   let b=[a[0]+STEP/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]),a[1]+STEP/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])];
+   for(const [px,low,high] of plates){if(Math.abs(k1[0])<1e-12)continue;let t=(px-a[0])/(STEP*k1[0]),y=a[1]+t*STEP*k1[1];if(t>=0&&t<=1&&y>=low&&y<=high)b=add(a,k1,STEP);}
+   let dv=minus(b,a),best=2,kind=null;
+   for(const [cx,cy,r] of circles){let rel=minus(a,[cx,cy]),aa=dot(dv,dv),bb=2*dot(rel,dv),cc=dot(rel,rel)-r*r,disc=bb*bb-4*aa*cc;if(aa>1e-15&&disc>=0){let t=(-bb-Math.sqrt(disc))/(2*aa);if(t>=0&&t<=1&&t<best){best=t;kind="charge";}}}
+   for(const [px,low,high] of plates){if(Math.abs(dv[0])<1e-12)continue;let t=(px-a[0])/dv[0],y=a[1]+t*dv[1];if(t>=0&&t<=1&&y>=low&&y<=high&&t<best){best=t;kind="plate";}}
+   for(let j=0;j<2;j++)if(Math.abs(b[j])>=LIM&&Math.abs(dv[j])>1e-12){let t=(Math.sign(b[j])*LIM-a[j])/dv[j];if(t>=0&&t<=1&&t<best){best=t;kind="boundary";}}
+   if(kind){path.push(add(a,dv,best));if(path.length>2)result.push({path,direction,kind});break;}
+   if(norm(dv)<STEP*.2||!b.every(Number.isFinite)||dot(k1,k4)<.65)break;
+   path.push(b);a=b;
+  }
+ }return result;
+}
+function pointSeeds(c){let [x,y,q]=c,n=8*Math.abs(q);return Array.from({length:n},(_,i)=>[x+(R+.015)*Math.cos(2*Math.PI*i/n),y+(R+.015)*Math.sin(2*Math.PI*i/n)]);}
+function pointLines(charges){
+ const field=p=>coulomb(p,charges),pos=charges.filter(c=>c[2]>0),neg=charges.filter(c=>c[2]<0);
+ function seeds(c){let s=pointSeeds(c);if(charges.length===2&&charges[0][2]*charges[1][2]>0&&Math.abs(charges[0][2])===Math.abs(charges[1][2])){const other=charges[0]===c?charges[1]:charges[0],v=minus(other,c),n=norm(v);s=s.filter(p=>dot(minus(p,c),v)/n<(R+.015)*.99999);}return s;}
+ let lines=trace(field,pos.flatMap(seeds),1,neg.map(c=>[c[0],c[1],R]));
+ let rev=trace(field,neg.flatMap(seeds),-1,pos.map(c=>[c[0],c[1],R]));return lines.concat(rev.filter(l=>!pos.length||l.kind==="boundary"));
+}
+function groundedField(p,real){return p[0]<PLANE?[0,0]:coulomb(p,[real,[2*PLANE-real[0],real[1],-real[2]]]);}
+function groundedLines(real){return trace(p=>groundedField(p,real),pointSeeds(real),Math.sign(real[2]),[],[[PLANE,-LIM,LIM]]);}
+function idealLines(gap,sign){return Array.from({length:17},(_,i)=>{const y=-H+.15+i*(2*H-.3)/16;return {path:[[-sign*gap/2,y],[sign*gap/2,y]],direction:1,kind:"plate"};});}
+function finiteLines(cap){const plates=[[-cap.gap/2,-H,H],[cap.gap/2,-H,H]],f=p=>cap.field(p);return trace(f,cap.seeds(),1,[],plates).concat(trace(f,cap.seeds(false),-1,[],plates).filter(l=>l.kind==="boundary"));}
+function modelTests(){
+ let passed=0;const test=(name,fn)=>{if(!fn())throw Error("Modelltest: "+name);passed++;},near=(a,b,t=1e-7)=>Math.abs(a-b)<t;
+ test("Coulomb",()=>near(coulomb([2,0],[[0,0,1]])[0],.25));
+ test("Feldnullpunkt",()=>norm(coulomb([0,0],[[-2,0,1],[2,0,1]]))<1e-12);
+ test("positive Überschussladung",()=>pointLines(PRESETS["Ungleich groß (+2Q / −Q)"]).some(l=>l.direction===1&&l.kind==="boundary"));
+ test("negative Überschussladung",()=>pointLines(PRESETS["Ungleich groß (+Q / −2Q)"]).some(l=>l.direction===-1&&l.kind==="boundary"));
+ test("Endpunkte",()=>Object.values(PRESETS).every(cs=>pointLines(cs).every(l=>{let p=l.path.at(-1);return l.kind==="boundary"?near(Math.max(...p.map(Math.abs)),LIM):cs.some(c=>c[2]*l.direction<0&&near(norm(minus(p,c)),R));})));
+ test("Kein Knick an Feldnullpunkt",()=>[-1,1].every(q=>pointLines([[-2,0,q],[2,0,q]]).every(l=>l.path.slice(2).every((p,i)=>{let a=minus(l.path[i+1],l.path[i]),b=minus(p,l.path[i+1]);return dot(a,b)/(norm(a)*norm(b))>.75;}))));
+ test("Ideales Feld",()=>[-1,1].every(s=>idealLines(3,s).every(l=>(l.path[1][0]-l.path[0][0])*s>0&&l.path[0][1]===l.path[1][1])));
+ test("Metallplatte senkrecht",()=>near(groundedField([PLANE,1],[1,0,1])[1],0)&&groundedField([PLANE,1],[1,0,1])[0]<0);
+ test("Leiterinneres",()=>norm(groundedField([-3,1],[1,0,1]))===0);
+ test("Spiegelladung Endpunkt",()=>[-1,1].every(q=>{let ls=groundedLines([2,0,q]);return ls.some(l=>l.kind==="plate")&&ls.filter(l=>l.kind==="plate").every(l=>near(l.path.at(-1)[0],PLANE));}));
+ let cap=new StripCapacitor(3.2),n=cap.n;
+ test("Plattenladungen",()=>near(cap.lam.slice(0,n).reduce((s,v,i)=>s+v*cap.w[i],0),1)&&near(cap.lam.slice(n).reduce((s,v,i)=>s+v*cap.w[n+i],0),-1));
+ test("Symmetrie",()=>{const a=cap.field([0,1]),b=cap.field([0,-1]);return a[0]>0&&near(a[0],b[0])&&near(a[1],-b[1]);});
+ test("Randfeld und Platten",()=>{let ls=finiteLines(cap);return ls.length>12&&ls.some(l=>l.kind==="plate"&&Math.abs(l.path[0][1])<2&&Math.abs(l.path.at(-1)[1])<2)&&ls.every(l=>["plate","boundary"].includes(l.kind));});
+ test("Plattenoberfläche",()=>[0,1].every(y=>{let e=cap.field([-1.59,y]);return Math.abs(e[1])<.04*Math.abs(e[0]);}));
+ test("Grenzfälle Abstand und Polung",()=>[1,5.8].every(g=>[-1,1].every(s=>{let c=new StripCapacitor(g,s);return c.field([0,0])[0]*s>0&&finiteLines(c).some(l=>l.kind==="plate");})));
+ return passed;
+}
+</script>
+<script id="interface">
 "use strict";
 const $=id=>document.getElementById(id),canvas=$("plot"),ctx=canvas.getContext("2d");
-const min=-5,max=5,soft=.09,step=.06,steps=360,plateMin=-3.6,plateMax=3.6;
-let mode="point",points=[],plates=[{x:-2.2,q:1},{x:2.2,q:-1}],single={x:-2.2,q:1},mixed={x:2,y:0,q:-1},selected=null,dragging=false,scheduled=false;
-const sx=x=>(x-min)/(max-min)*800,sy=y=>(max-y)/(max-min)*800,wx=x=>min+x/800*(max-min),wy=y=>max-y/800*(max-min);
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function allCharges(){if(mode==="point")return points;if(mode==="capacitor")return plates.flatMap(p=>Array.from({length:31},(_,i)=>({x:p.x,y:plateMin+(plateMax-plateMin)*i/30,q:p.q/31})));return [...Array.from({length:31},(_,i)=>({x:single.x,y:plateMin+(plateMax-plateMin)*i/30,q:single.q/31})),mixed];}
-function field(x,y,charges){let ex=0,ey=0;for(const c of charges){const dx=x-c.x,dy=y-c.y,r2=dx*dx+dy*dy+soft*soft,f=c.q/(r2*Math.sqrt(r2));ex+=f*dx;ey+=f*dy;}const norm=Math.hypot(ex,ey);return norm>1e-12?[ex/norm,ey/norm]:[0,0];}
-function integrate(x,y,charges,direction,targets){const path=[[x,y]];for(let j=0;j<steps;j++){const a=field(x,y,charges),b=field(x+direction*step*a[0]/2,y+direction*step*a[1]/2,charges),c=field(x+direction*step*b[0]/2,y+direction*step*b[1]/2,charges),d=field(x+direction*step*c[0],y+direction*step*c[1],charges);const nx=x+direction*step*(a[0]+2*b[0]+2*c[0]+d[0])/6,ny=y+direction*step*(a[1]+2*b[1]+2*c[1]+d[1])/6;if(!Number.isFinite(nx+ny)||Math.hypot(nx-x,ny-y)<1e-7)break;x=nx;y=ny;path.push([x,y]);if(x<min||x>max||y<min||y>max)break;if(j>3&&targets.some(t=>Math.hypot(x-t.x,y-t.y)<.18))break;if(mode!=="point"&&j>3){const opposite=mode==="capacitor"?plates.filter(p=>p.q*direction<0):[single].filter(p=>p.q*direction<0);if(opposite.some(p=>Math.abs(x-p.x)<.075&&y>=plateMin&&y<=plateMax))break;}}return path;}
-function arrow(path,direction){if(path.length<12)return;const j=Math.floor(path.length*.57),a=path[j-2],b=path[j+2];if(!a||!b)return;const theta=Math.atan2(sy(b[1])-sy(a[1]),sx(b[0])-sx(a[0]))+(direction<0?Math.PI:0),x=sx(path[j][0]),y=sy(path[j][1]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-10*Math.cos(theta-.48),y-10*Math.sin(theta-.48));ctx.moveTo(x,y);ctx.lineTo(x-10*Math.cos(theta+.48),y-10*Math.sin(theta+.48));ctx.stroke();}
-function line(path,direction){if(path.length<5)return;ctx.beginPath();path.forEach(([x,y],i)=>i?ctx.lineTo(sx(x),sy(y)):ctx.moveTo(sx(x),sy(y)));ctx.stroke();arrow(path,direction);}
-function drawLines(){const charges=allCharges();if(!charges.length)return;ctx.strokeStyle="#54829e";ctx.lineWidth=1.4;const positive=charges.some(c=>c.q>0),direction=positive?1:-1;
-if(mode==="point"){const sources=points.filter(p=>p.q*direction>0),targets=points.filter(p=>p.q*direction<0);for(const p of sources){const count=Math.max(8,Math.round(Math.abs(p.q)*12));for(let i=0;i<count;i++){const a=2*Math.PI*i/count;line(integrate(p.x+.25*Math.cos(a),p.y+.25*Math.sin(a),charges,direction,targets),direction);}}}
-else{const sources=mode==="capacitor"?plates.filter(p=>p.q*direction>0):[single].filter(p=>p.q*direction>0);const targets=mode==="mixed"&&mixed.q*direction<0?[mixed]:[];for(const p of sources){const opposite=mode==="capacitor"?plates.find(v=>v!==p&&v.q*p.q<0):null;const sides=opposite?[Math.sign(opposite.x-p.x)]:[-1,1];for(const side of sides)for(let i=0;i<23;i++){const y=plateMin+.16+(plateMax-plateMin-.32)*i/22;line(integrate(p.x+side*.13,y,charges,direction,targets),direction);}}
-if(mode==="mixed"&&mixed.q*direction>0){const count=12*Math.abs(mixed.q);for(let i=0;i<count;i++){const a=2*Math.PI*i/count;line(integrate(mixed.x+.25*Math.cos(a),mixed.y+.25*Math.sin(a),charges,direction,[]),direction);}}}
+const presetNames=Object.keys(PRESETS);for(const name of presetNames){let o=document.createElement("option");o.value=name;o.textContent=name.replaceAll("Q","𝑄");$("preset").append(o);}
+const defaultPreset=presetNames[2],copy=c=>c.map(x=>x.slice());
+let mode="point",charges=copy(PRESETS[defaultPreset]),real=[2,0,-1],selected=null,probePos=[0,1.4],capSign=1,cap=null,lines=[],drag=null,job=null;
+$("preset").value=defaultPreset;
+const checked=name=>Number(document.querySelector('input[name="'+name+'"]:checked').value);
+const check=(name,value)=>{document.querySelector('input[name="'+name+'"][value="'+value+'"]').checked=true;};
+const gap=()=>Number($("gap").value);
+const pointScale=100, X=x=>(x+LIM)*pointScale,Y=y=>(LIM-y)*pointScale;
+const colors={pos:"#cf3a3b",neg:"#2667b1",line:"#233e52"};
+function arrow(a,b,color,width=2.2,size=10){let ax=X(a[0]),ay=Y(a[1]),bx=X(b[0]),by=Y(b[1]),angle=Math.atan2(by-ay,bx-ax);ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx-size*Math.cos(angle-.46),by-size*Math.sin(angle-.46));ctx.lineTo(bx-size*Math.cos(angle+.46),by-size*Math.sin(angle+.46));ctx.closePath();ctx.fill();}
+function drawLine(l){
+ const path=l.path;ctx.beginPath();for(let i=0;i<path.length;i++){let p=path[i];i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]));}ctx.strokeStyle=colors.line;ctx.lineWidth=1.65;ctx.stroke();
+ let distances=[0];for(let i=1;i<path.length;i++)distances.push(distances.at(-1)+norm(minus(path[i],path[i-1])));let len=distances.at(-1);if(len<.28)return;
+ const at=s=>[lerpArray(s,distances,path.map(p=>p[0])),lerpArray(s,distances,path.map(p=>p[1]))];let mid=len*.54,d=Math.min(.13,len*.15),a=at(mid-d),b=at(mid+d);if(l.direction<0)[a,b]=[b,a];arrow(a,b,colors.line,1.8,11);
 }
-function charge(c,sel){const x=sx(c.x),y=sy(c.y);ctx.beginPath();ctx.arc(x,y,17,0,Math.PI*2);ctx.fillStyle=c.q>0?"#d33b42":"#2877b8";ctx.fill();ctx.lineWidth=sel?4:1.5;ctx.strokeStyle=sel?"#111":"#fff";ctx.stroke();ctx.fillStyle="#fff";ctx.font="bold 23px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(c.q>0?"+":"−",x,y-1);ctx.font="14px system-ui";ctx.fillStyle="#19344b";ctx.fillText((c.q>0?"+":"−")+(Math.abs(c.q)===1?"":" "+Math.abs(c.q))+"𝑄",x,y+36);}
-function plate(p,sel){const x=sx(p.x);ctx.lineWidth=sel?12:8;ctx.strokeStyle=sel?"#172e42":p.q>0?"#d33b42":"#2877b8";ctx.beginPath();ctx.moveTo(x,sy(plateMin));ctx.lineTo(x,sy(plateMax));ctx.stroke();if(sel){ctx.lineWidth=7;ctx.strokeStyle=p.q>0?"#d33b42":"#2877b8";ctx.stroke();}ctx.fillStyle="#fff";ctx.font="bold 18px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";for(let y=plateMin+.4;y<plateMax;y+=1)ctx.fillText(p.q>0?"+":"−",x,sy(y));}
-function draw(){scheduled=false;ctx.clearRect(0,0,800,800);ctx.fillStyle="#fff";ctx.fillRect(0,0,800,800);ctx.strokeStyle="#e1e8ed";ctx.lineWidth=1;ctx.strokeRect(1,1,798,798);if($("lines").checked)drawLines();if(mode==="point")points.forEach(p=>charge(p,selected===p));else if(mode==="capacitor")plates.forEach(p=>plate(p,selected===p));else{plate(single,selected===single);charge(mixed,selected===mixed);}}
-function redraw(){if(!scheduled){scheduled=true;requestAnimationFrame(draw);}}
-function select(c){selected=c;if(c){$("polarity").value=String(Math.sign(c.q));$("amount").value=String(clamp(Math.abs(c.q),1,3));}$("remove").disabled=mode!=="point"||!selected;$("clear").disabled=mode!=="point";$("status").textContent=c?"Ausgewählt: "+(c.q>0?"+":"−")+Math.abs(c.q)+" 𝑄":mode==="point"?"Freie Fläche antippen, um eine Ladung zu setzen.":"Platte oder Punktladung antippen, um sie zu ändern.";redraw();}
-function reset(){points=[];plates=[{x:-2.2,q:1},{x:2.2,q:-1}];single={x:-2.2,q:1};mixed={x:2,y:0,q:-1};select(mode==="point"?null:mode==="capacitor"?plates[0]:mixed);}
-function coords(e){const r=canvas.getBoundingClientRect(),size=Math.min(r.width,r.height);return {x:wx((e.clientX-r.left)*800/r.width),y:wy((e.clientY-r.top)*800/r.height)};}
-function hit(x,y){if(mode==="point")return points.findLast(p=>Math.hypot(p.x-x,p.y-y)<.36)||null;if(mode==="capacitor")return plates.find(p=>Math.abs(p.x-x)<.45&&y>=plateMin-.3&&y<=plateMax+.3)||null;if(Math.hypot(mixed.x-x,mixed.y-y)<.4)return mixed;return Math.abs(single.x-x)<.45&&y>=plateMin-.3&&y<=plateMax+.3?single:null;}
-canvas.addEventListener("pointerdown",e=>{const {x,y}=coords(e);let c=hit(x,y);if(!c&&mode==="point"){c={x:clamp(x,min+.2,max-.2),y:clamp(y,min+.2,max-.2),q:Number($("polarity").value)*Number($("amount").value)};points.push(c);}select(c);dragging=!!c&&(mode==="point"||c===mixed);if(dragging)canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener("pointermove",e=>{if(!dragging||!selected)return;const {x,y}=coords(e);const nx=clamp(x,min+.2,max-.2),ny=clamp(y,min+.2,max-.2);if(mode==="point"&&points.some(p=>p!==selected&&Math.hypot(p.x-nx,p.y-ny)<.42))return;selected.x=mode==="mixed"?Math.max(single.x+.45,nx):nx;selected.y=ny;redraw();});
-for(const type of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(type,()=>{dragging=false;redraw();});
-$("mode").addEventListener("change",()=>{mode=$("mode").value;reset();});
-for(const id of ["polarity","amount"])$(id).addEventListener("change",()=>{if(selected){selected.q=Number($("polarity").value)*Number($("amount").value);select(selected);}});
-$("lines").addEventListener("change",redraw);
-$("remove").addEventListener("click",()=>{if(mode==="point"&&selected){points=points.filter(p=>p!==selected);select(null);}});
-$("clear").addEventListener("click",()=>{points=[];select(null);});
-$("reset").addEventListener("click",reset);
-reset();
+function circle(x,y,r,fill,stroke,width=1){ctx.beginPath();ctx.arc(X(x),Y(y),r*pointScale,0,2*Math.PI);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+function txt(str,x,y,fill="#19344b",font="20px system-ui",align="center"){ctx.font=font;ctx.textAlign=align;ctx.textBaseline="middle";ctx.fillStyle=fill;ctx.fillText(str,X(x),Y(y));}
+function drawCharge(c,sel){let [x,y,q]=c;circle(x,y,R,q>0?colors.pos:colors.neg,sel?"#172c3a":"white",sel?4:2);txt(q>0?"+":"−",x,y,"white","bold 28px system-ui");
+ let label=(q>0?"+":"−")+(Math.abs(q)===1?"":Math.abs(q))+"𝑄";ctx.font="22px system-ui";let w=ctx.measureText(label).width+8;ctx.fillStyle="rgba(255,255,255,.9)";ctx.fillRect(X(x)-w/2,Y(y-.39)-14,w,28);txt(label,x,y-.39,"#19344b","22px system-ui");}
+function vector(){
+ if(mode==="point"){if(charges.some(c=>norm(minus(probePos,c))<=R))return null;return coulomb(probePos,charges);}
+ if(mode==="ground"){if(norm(minus(probePos,real))<=R||Math.abs(probePos[0]-PLANE)<.05)return null;return groundedField(probePos,real);}
+ const g=gap();if(Math.abs(Math.abs(probePos[0])-g/2)<.06&&Math.abs(probePos[1])<=H)return null;
+ if(cap)return cap.field(probePos);return Math.abs(probePos[0])<g/2&&Math.abs(probePos[1])<H?[capSign,0]:null;
+}
+function redraw(){
+ ctx.clearRect(0,0,1000,1000);ctx.fillStyle="#fff";ctx.fillRect(0,0,1000,1000);
+ if(mode==="ground"){ctx.fillStyle="#e1e6e9";ctx.fillRect(0,0,X(PLANE),1000);}
+ if($("show").checked)lines.forEach(drawLine);
+ if(mode==="point")charges.forEach((c,i)=>drawCharge(c,selected===i));
+ else if(mode==="cap"){const g=gap();for(let [x,s] of [[-g/2,capSign],[g/2,-capSign]]){ctx.strokeStyle=s>0?colors.pos:colors.neg;ctx.lineWidth=15;ctx.beginPath();ctx.moveTo(X(x),Y(-H));ctx.lineTo(X(x),Y(H));ctx.stroke();for(let i=0;i<7;i++)txt(s>0?"+":"−",x,-H+.3+i*(2*H-.6)/6,"white","bold 21px system-ui");}}
+ else{ctx.strokeStyle="#566773";ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(X(PLANE),0);ctx.lineTo(X(PLANE),1000);ctx.stroke();txt("Geerdete",-3.6,.38,"#435361","23px system-ui");txt("Metallplatte",-3.6,0,"#435361","23px system-ui");txt("𝜑 = 0",-3.6,-.38,"#435361","23px system-ui");drawCharge(real,selected===0);}
+ let msg;
+ if($("probe").checked){const v=vector();circle(...probePos,.09,"#f4ad30","#9c5700",2);if(v===null)msg="Probeladung außerhalb des gültigen Feldbereichs oder auf einer Ladung / Elektrode.";else if(norm(v)<1e-10)msg="Am Messpunkt: Feldstärke null.";else{const s=checked("probe-sign"),end=add(probePos,v,s*.85/norm(v));arrow(probePos,end,"#108453",3.5,15);let x=clamp(end[0]+.13,-4.55,4.35),y=clamp(end[1]-.12,-4.7,4.7);txt("𝑭ₑₗ",x,y,"#108453","italic 24px system-ui","left");msg="Kraft auf "+(s>0?"positive":"negative")+" Probeladung. Pfeil zeigt nur die Richtung, nicht den Betrag.";}}
+ else if(drag==="charge"||drag==="real")msg="Feldlinien werden beim Loslassen neu berechnet.";
+ else if(mode==="point")msg="Freie Fläche anklicken: neue Ladung. Vorhandene Ladung anklicken und ziehen: verschieben. Der Bildrand begrenzt nur den sichtbaren Ausschnitt.";
+ else if(mode==="cap")msg=$("fringe").checked?"Gleich große, entgegengesetzte Plattenladungen. Randfelder im 2D-Schnittmodell langer Leiterstreifen.":"Ideales homogenes Feld zwischen den Platten; Randfelder werden vernachlässigt.";
+ else msg="Geerdete, ideal unendlich ausgedehnte Metallplatte. Punktladung verschieben. Feldlinien treffen senkrecht auf die Oberfläche.";
+ if($("status").textContent!==msg)$("status").textContent=msg;$("delete").disabled=selected===null;
+}
+function recalculate(){
+ if(job!==null){cancelAnimationFrame(job);job=null;}
+ cap=mode==="cap"&&$("fringe").checked?new StripCapacitor(gap(),capSign):null;
+ if(!$("show").checked)lines=[];else if(mode==="point")lines=pointLines(charges);else if(mode==="cap")lines=cap?finiteLines(cap):idealLines(gap(),capSign);else lines=groundedLines(real);redraw();
+}
+function select(i){selected=i;const c=mode==="ground"?real:charges[i];if(c){check("polarity",Math.sign(c[2]));check("amount",Math.abs(c[2]));}}
+function switchMode(){mode=document.querySelector('input[name="mode"]:checked').value;drag=null;selected=null;$("point-controls").hidden=mode!=="point";$("charge-controls").hidden=mode==="cap";$("cap-controls").hidden=mode!=="cap";if(mode==="ground")select(0);recalculate();}
+function changeCharge(){let q=checked("polarity")*checked("amount");if(mode==="ground")real[2]=q;else if(mode==="point"&&selected!==null){charges[selected][2]=q;$("preset").value="Freier Versuch";}recalculate();}
+function coords(e){const r=canvas.getBoundingClientRect();return [clamp((e.clientX-r.left)/r.width*10-LIM,-LIM+R+.04,LIM-R-.04),clamp(LIM-(e.clientY-r.top)/r.height*10,-LIM+R+.04,LIM-R-.04)];}
+canvas.addEventListener("pointerdown",e=>{
+ if(e.button!==0)return;const p=coords(e);
+ if($("probe").checked){drag="probe";probePos=p;redraw();}
+ else if(mode==="point"){let i=charges.findIndex(c=>norm(minus(p,c))<.36);if(i>=0){select(i);drag="charge";redraw();}
+ else{if(charges.length>=10){$("status").textContent="Maximal zehn Punktladungen. Bitte zuerst eine Ladung löschen.";return;}if(charges.some(c=>norm(minus(p,c))<.47))return;charges.push([...p,checked("polarity")*checked("amount")]);select(charges.length-1);drag="charge";$("preset").value="Freier Versuch";recalculate();}}
+ else if(mode==="ground"&&norm(minus(p,real))<.4){select(0);drag="real";redraw();}
+ if(drag)canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove",e=>{
+ if(!drag)return;const p=coords(e);
+ if(drag==="probe"){probePos=p;redraw();}
+ else if(drag==="charge"&&selected!==null){if(charges.some((c,i)=>i!==selected&&norm(minus(p,c))<.47))return;charges[selected][0]=p[0];charges[selected][1]=p[1];$("preset").value="Freier Versuch";lines=[];redraw();}
+ else if(drag==="real"){real[0]=Math.max(PLANE+.45,p[0]);real[1]=p[1];lines=[];redraw();}
+});
+function release(){if(drag){drag=null;recalculate();}}
+canvas.addEventListener("pointerup",release);canvas.addEventListener("pointercancel",release);canvas.addEventListener("lostpointercapture",release);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){drag=null;selected=null;recalculate();}});
+document.querySelectorAll('input[name="mode"]').forEach(el=>el.addEventListener("change",switchMode));
+document.querySelectorAll('input[name="polarity"],input[name="amount"]').forEach(el=>el.addEventListener("change",changeCharge));
+document.querySelectorAll('input[name="probe-sign"]').forEach(el=>el.addEventListener("change",redraw));
+$("preset").addEventListener("change",()=>{charges=copy(PRESETS[$("preset").value]);selected=null;recalculate();});
+$("delete").addEventListener("click",()=>{if(mode==="point"&&selected!==null){charges.splice(selected,1);selected=null;$("preset").value="Freier Versuch";recalculate();}});
+$("clear").addEventListener("click",()=>{charges=[];selected=null;$("preset").value="Freier Versuch";recalculate();});
+$("show").addEventListener("change",recalculate);$("probe").addEventListener("change",redraw);$("fringe").addEventListener("change",recalculate);
+$("flip").addEventListener("click",()=>{capSign=-capSign;recalculate();});
+$("gap").addEventListener("input",()=>{$("gap-value").value=gap().toFixed(1).replace(".",",");if(job!==null)cancelAnimationFrame(job);job=requestAnimationFrame(()=>{job=null;recalculate();});});
+$("reset").addEventListener("click",()=>{charges=copy(PRESETS[defaultPreset]);$("preset").value=defaultPreset;real=[2,0,-1];capSign=1;probePos=[0,1.4];$("gap").value=3.2;$("gap-value").value="3,2";$("fringe").checked=true;$("show").checked=true;$("probe").checked=false;switchMode();});
+recalculate();
 </script></body></html>
