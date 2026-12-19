@@ -4,7 +4,7 @@ Stand: 19.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 
 ## Physikalische Simulationen in Unterrichtsreihenfolge
 
-21 eigenständige Simulationen (18 skriptbezogene und 3 verbindliche Vertiefungen), davon 01 als vorhandene Ausgangsversion. Die Nummer 01 und ihr Pfad bleiben unverändert, auch wenn sie in der Unterrichtsfolge nach 02 steht. Die Ladungsmessung mit dem Fadenpendel (Kapitel 1.3) entfällt. Die Nummerierung 01–18 bleibt bestehen; Vertiefungen erhalten 19–21.
+20 eigenständige Simulationen (17 skriptbezogene und 3 verbindliche Vertiefungen; 09 in 08 integriert), davon 01 als vorhandene Ausgangsversion. Die Nummer 01 und ihr Pfad bleiben unverändert, auch wenn sie in der Unterrichtsfolge nach 02 steht. Die Ladungsmessung mit dem Fadenpendel (Kapitel 1.3) entfällt. Die Nummerierung 01–18 bleibt bestehen; 09 entfällt als eigenständige Simulation und wird in 08 integriert. Vertiefungen erhalten 19–21.
 
 | Nr. | Skriptkapitel | Skriptseiten | Simulation | Schwerpunkt / geplante Funktion | Status |
 |---|---|---|---|---|---|
@@ -15,8 +15,8 @@ Stand: 19.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 | 05 | 1.9 | 1-45–1-51 | Elektrische Spannung und Überführungsarbeit | U = ΔW/q; Arbeit entlang unterschiedlicher Wege zwischen zwei Punkten im elektrostatischen Feld (auch frei definierbarer Weg mit interaktiv bearbeitbaren Wegpunkten), Vorzeichen bei ±q, U = Ed im homogenen Feld; Auseinanderziehen geladener Platten bei Q konstant gegenüber U konstant; optional Gewitter-Kontext als Anwendungsaufgabe. | Python und HTML implementiert; je 15 automatisierte Tests, simulierte DOM-Bedienprüfungen und 100 numerische Python/HTML-Vergleichsfälle bestanden; HTML-Praxistest offen |
 | 06 | 1.10 | 1-52–1-54 | Potenzial, Äquipotenziallinien und Potenzialsonden | Idealisierte Flammensonde und Wasserwannen-Analogie; eine Sonde mit frei wählbarem Bezugspunkt oder zwei unabhängig bewegliche Sonden; φ(x)-Diagramm, Äquipotenziallinien, U_AB = φ_B − φ_A mit eindeutig definierter Messrichtung. | Python und HTML implementiert, einschließlich Punktladungen und 3D-Potenziallandschaft; 14 Python- und 16 HTML-Modell-/Eingabetests, simulierte Bedienprüfungen sowie 120 numerische Python/HTML-Vergleichsfälle bestanden; HTML-Praxistest offen |
 | 07 | 1.10 | 1-55–1-61 | Potenziale und Spannungen in Schaltungen | Ideale Spannungsquellen in Reihe mit umkehrbarer Polung, Massepunkt, Schalter und frei wählbare Messpunkte; Potenzialverlauf mit freier Wegwahl, Alternativwegen und Umläufen, Multimeter, Übungsmodus; Potenziale frei schwebender Knoten nicht willkürlich festlegen. | Python und HTML implementiert (fünf Schaltungen, 22 Python- und 17 HTML-Tests, simulierte DOM-Bedienprüfung und 200 Python/HTML-Vergleichsfälle bestanden); HTML vom Nutzer freigegeben |
-| 08 | 1.11 | 1-62–1-67 | Flächenladungsdichte und Feldstärke im Kondensator | Ladungslöffel als Modell, Q(A), Q(U), Q(d), Q(1/d); jeweils andere Parameter konstant halten; σ = Q/A, σ = ε₀E (Vakuum/Luft-Näherung), Bestimmung von ε₀ anhand angezeigter Größen. | Python und HTML implementiert (sechs Untersuchungen, je 12 Modelltests, simulierte HTML-Bedienprüfung, 160 Python/HTML-Vergleichsfälle mit je sechs Diagrammen bestanden); Praxistests offen |
-| 09 | 1.12 | 1-68 | Kapazität eines Plattenkondensators | C = Q/U, C = ε₀A/d; veränderbare Fläche, Abstand und Spannung, Vergleich verschiedener Kondensatoren, Q-U-Diagramm mit C als Steigung. Abgrenzung zu 08: geometrische Kapazität statt Herleitung der Feldkonstante. | Geplant |
+| 08 | 1.11–1.12 | 1-62–1-68 | Plattenkondensator – Ladung, Feldstärke und Kapazität | Ladungslöffel als Modell, Q(A), Q(U), Q(d), Q(1/d); jeweils andere Parameter konstant halten; σ = Q/A, σ = ε₀E (Vakuum/Luft-Näherung), Bestimmung von ε₀ anhand angezeigter Größen; Kapazitätsvergleich bis zu drei Plattenkondensatoren, Q-U-Diagramm mit C als Steigung, Steigungsdreieck. | Python und HTML implementiert (sieben Untersuchungen, 14 Python-Tests, zusätzliche HTML-Kapazitätstests, simulierte Bedienprüfung, je 160 Python/HTML-Vergleichsfälle für die ursprünglichen Diagramme und den Kapazitätsvergleich); Praxistests offen |
+| 09 | 1.12 | 1-68 | Kapazität eines Plattenkondensators | In Simulation 08 integriert; keine separate Simulation. | Entfällt |
 | 10 | 1.12 | 1-69–1-73 | Dielektrikum und Polarisation | Einfügen/Entfernen eines idealen vollständig füllenden Dielektrikums; Polarisation und Gegenfeld (qualitativ), εᵣ, C, Q, E, U; Vergleich angeschlossene Spannungsquelle (U konstant) und isolierter Kondensator (Q konstant). | Geplant |
 | 11 | 1.13 | 1-74–1-84 | Reihen- und Parallelschaltung von Kondensatoren | Verschiedene C, Ladungstrennung, Teilspannungen, Gesamtladung und Ersatzkapazität; Vergleich mit Widerständen, gemischte Schaltungen und Übungsmodus; idealisierte anfangs ungeladene Kondensatoren. | Geplant |
 | 12 | 1.14 | 1-85–1-87 | Energie im Kondensatorfeld | W = ½CU², Fläche unter U(Q), Energiedichte; Energie bei Geometrie- und Materialänderung für U bzw. Q konstant; Energieaustausch mit Quelle und mechanische Arbeit unterscheiden. | Geplant |
@@ -43,13 +43,13 @@ Die folgenden Punkte werden als fachliche Erweiterungen der passenden Simulation
 - 01 Elektrische Feldlinien: freie Anordnung mehrerer Punktladungen und vorbereitete Versuchsanordnungen.
 - 03 Leiter und Abschirmung: geerdete und isolierte Leiter, Hohlraum mit eingeschlossener Ladung.
 - 06 Potenzial: zusätzlich Punktladungen, Dipole und Ladungskombinationen; optionale dreidimensionale Potenziallandschaft.
-- 09 Kapazität: optional Kugel-, Zylinder- und Drehkondensator.
+- 08 Kapazität: optional Kugel-, Zylinder- und Drehkondensator.
 - 10 Dielektrikum: teilweise eingeschobenes Material und unterschiedliche Anordnungen.
 - 12 Kondensatorenergie: Kraft auf teilweise eingeschobenes Dielektrikum unter konsistenter Berücksichtigung der Randbedingungen und der Energiebilanz.
 - 15 Coulomb-Feld: Vergleich mit dem Gravitationsfeld.
 - 16 Superposition: freier Experimentierbaukasten für beliebig angeordnete Punktladungen, quantitative Vektorauswertung statt eines zweiten Feldlinieneditors.
 
-## Optionale spätere Simulationen (nicht Teil der 21)
+## Optionale spätere Simulationen (nicht Teil der 20)
 
 - Technische Anwendungen elektrostatischer Felder: Lackieren, Elektrofilter, Laserdrucker/Kopierer und elektrostatische Stofftrennung als idealisierte Modellansichten.
 - Bandgenerator und Influenzmaschine: Ladungstrennung, Ladungstransport, Aufbau einer Potenzialdifferenz und Energieumwandlung.
@@ -107,5 +107,5 @@ Zurückgestellt. Physikalische Modell-Simulationen der Praktikumsthemen sind Bes
 
 ## Nächster Schritt
 
-1. Simulation 08 im Browser praktisch prüfen; anschließend Python-Version 09 – Kapazität eines Plattenkondensators entwickeln. HTML-Praxistests 02 bis 06 bleiben offen.
+1. Simulation 08 im Browser praktisch prüfen; anschließend Python-Version 10 – Dielektrikum und Polarisation entwickeln. HTML-Praxistests 02 bis 06 bleiben offen.
 2. GitHub Pages aktivieren bzw. Veröffentlichung prüfen; zentrale Portalverlinkung und QR-Codes nach Freigabe aktualisieren, alte URLs erhalten.
