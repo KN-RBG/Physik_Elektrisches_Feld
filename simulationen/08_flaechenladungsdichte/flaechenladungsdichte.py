@@ -1,4 +1,4 @@
-"""Flächenladungsdichte und Feldstärke – Kursstufe 1.11.
+"""Plattenkondensator – Ladung, Feldstärke und Kapazität – Kursstufe 1.11/1.12.
 Idealmodell des Plattenkondensators (Vakuum/Luft-Näherung).
 Python 3, Tkinter, NumPy, Matplotlib. --test: Modell- und Darstellungstests.
 """
@@ -21,8 +21,10 @@ from PIL import Image, ImageColor
 
 EPS0=8.8541878128e-12
 BLUE="#1765a3";RED="#c83d42";GREEN="#14804a";PURPLE="#8854a1";ORANGE="#d97727";INK="#344550";GRAY="#87949d"
-MODES=("Ladungsentnahme (Ladungslöffel)","Ladung in Abhängigkeit von der Fläche","Ladung in Abhängigkeit von der Spannung","Ladung in Abhängigkeit vom Plattenabstand","Ladung in Abhängigkeit von 1/d","Flächenladungsdichte und Feldstärke")
-LIMITS={"area":(50,600,1),"voltage":(0,250,1),"gap":(1,10,.1),"sample":(1,25,.1),"sx":(0,100,1),"sy":(0,100,1)}
+MODES=("Ladungsentnahme (Ladungslöffel)","Ladung in Abhängigkeit von der Fläche","Ladung in Abhängigkeit von der Spannung","Ladung in Abhängigkeit vom Plattenabstand","Ladung in Abhängigkeit von 1/d","Flächenladungsdichte und Feldstärke","Kapazitätsvergleich")
+COMPARE_DEFAULT={"area2":250.,"gap2":4.,"area3":500.,"gap3":2.}
+COMPARE_COLORS=(BLUE,GREEN,PURPLE)
+LIMITS={"area2":(50,600,1),"gap2":(1,10,.1),"area3":(50,600,1),"gap3":(1,10,.1),"area":(50,600,1),"voltage":(0,250,1),"gap":(1,10,.1),"sample":(1,25,.1),"sx":(0,100,1),"sy":(0,100,1)}
 def fmt(x,n=2):
     if x is None or not math.isfinite(float(x)):return "nicht bestimmt"
     if abs(x)<.5*10**(-n):x=0.
@@ -48,6 +50,8 @@ class Model:
     sx:float=50.        # position within allowed center interval in %
     sy:float=50.
     plate:int=1         # +1 or -1
+    @property
+    def Cpf(self):return EPS0*self.area*1e-4/(self.gap*1e-3)*1e12
     @property
     def E(self):return self.voltage/(self.gap*1e-3)   # V/m
     @property
@@ -91,6 +95,43 @@ class Model:
         if mode==2:return self.Qn/self.voltage if self.voltage else None
         if mode in (3,4):return self.Qn*self.gap
         return self.eps
+def comparison(m,params,enabled=(True,True)):
+    return [(i,n,COMPARE_COLORS[i-1]) for i,n,on in [
+        (1,m,True),(2,replace(m,area=params["area2"],gap=params["gap2"]),enabled[0]),
+        (3,replace(m,area=params["area3"],gap=params["gap3"]),enabled[1])] if on]
+
+def draw_comparison(side,front,ax,models,reveal):
+    side.clear();side.set_title("Geometrie der Kondensatoren",loc="left",fontweight="bold",fontsize=12)
+    side.set_xlim(0,3);side.set_ylim(0,3);side.axis("off")
+    for i,m,col in models:
+        x=i-.5;w=.83*math.sqrt(m.area/600);d=.33+.70*(m.gap-1)/9
+        side.text(x,2.65,rf"$C_{{{i}}}$",ha="center",color=col,fontsize=13,fontweight="bold")
+        for y,pc in [(1.8+d/2,RED),(1.8-d/2,BLUE)]:
+            side.plot([x-w/2,x+w/2],[y,y],color=pc,lw=5,solid_capstyle="butt")
+        side.text(x,.85,rf"$A_{{{i}}}$ = "+fmt(m.area,0)+r" cm$^2$",ha="center",fontsize=10)
+        side.text(x,.52,rf"$d_{{{i}}}$ = "+fmt(m.gap,1)+" mm",ha="center",fontsize=10)
+    side.text(1.5,.12,"Plattenbreite und Abstand schematisch",ha="center",fontsize=9,color=GRAY)
+    front.clear();front.set_title("Kapazität und Ladung",loc="left",fontweight="bold",fontsize=12);front.set_xlim(0,1);front.set_ylim(0,1);front.axis("off")
+    front.text(.5,.85,r"$C=\frac{\varepsilon_0 A}{d}$",ha="center",fontsize=15)
+    front.text(.05,.73,"Kondensator",fontsize=10);front.text(.57,.73,r"$C$ / pF",ha="right",fontsize=10);front.text(.96,.73,r"$Q$ / nC",ha="right",fontsize=10)
+    for row,(i,m,col) in enumerate(models):
+        y=.58-.15*row
+        front.text(.05,y,rf"$C_{{{i}}}$",color=col,fontsize=13);front.text(.57,y,fmt(m.Cpf,2),ha="right",color=col,fontsize=12);front.text(.96,y,fmt(m.Qn,3),ha="right",color=col,fontsize=12)
+    front.text(.5,.08,r"Gleiche Spannung $U$ = "+fmt(models[0][1].voltage,0)+" V",ha="center",fontsize=11)
+    ax.clear();ax.set_title("Kapazität als Steigung im Q-U-Diagramm",loc="left",fontweight="bold",fontsize=12)
+    ax.set_xlabel(r"$U$ / V");ax.set_ylabel(r"$Q$ / nC");ax.grid(alpha=.25)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x,p:tick(x)));ax.yaxis.set_major_formatter(FuncFormatter(lambda x,p:tick(x)))
+    ax.xaxis.set_major_locator(MaxNLocator(7));ax.yaxis.set_major_locator(MaxNLocator(5))
+    high=max(m.Cpf*.25 for _,m,_ in models);ax.set_xlim(0,258);ax.set_ylim(-.12*high,1.15*high)
+    for i,m,col in models:
+        ax.plot([0,250],[0,m.Cpf*.25],color=col,lw=2.2,ls=("-","--","-.")[i-1],label=rf"$C_{{{i}}}$ = "+fmt(m.Cpf,2)+" pF")
+        ax.scatter([m.voltage],[m.Qn],color=col,s=42,zorder=4,edgecolor="white",linewidth=.7)
+    if reveal:
+        m=models[0][1];u=175;q=m.Cpf*u/1000
+        ax.plot([0,u,u],[0,0,q],ls=":",color=BLUE,lw=1.6)
+        ax.text(u/2,-.055*high,r"$\Delta U$",ha="center",va="center",color=BLUE,fontsize=10)
+        ax.text(u+4,q/2,r"$\Delta Q_1$",va="center",color=BLUE,fontsize=10,bbox=dict(facecolor="white",edgecolor="none",alpha=.92,pad=1))
+    ax.legend(loc="upper left",fontsize=9,framealpha=.95)
 # --- mathtext in Tk, no LaTeX installation needed ---
 # Matplotlib MathText: echte typografische Indizes, ohne externe LaTeX-Installation.
 _MATH_PARSER=MathTextParser("agg")
@@ -226,13 +267,13 @@ def quotient_label(m,mode):
 
 class App:
     def __init__(self,root):
-        self.root=root;root.title("Flächenladungsdichte und Feldstärke – Physik Kursstufe");root.geometry("1350x860");root.minsize(1000,690)
-        self.mode=tk.IntVar(value=0);self.vars={k:tk.DoubleVar(value=v) for k,v in vars(Model()).items() if k!="plate"};self.plate=tk.IntVar(value=1)
+        self.root=root;root.title("Plattenkondensator – Ladung, Feldstärke und Kapazität");root.geometry("1350x860");root.minsize(1000,690)
+        self.mode=tk.IntVar(value=0);self.vars={k:tk.DoubleVar(value=v) for k,v in vars(Model()).items() if k!="plate"};self.plate=tk.IntVar(value=1);self.vars.update({k:tk.DoubleVar(value=v) for k,v in COMPARE_DEFAULT.items()});self.enabled=[tk.BooleanVar(value=True),tk.BooleanVar(value=True)]
         self.field=tk.BooleanVar(value=True);self.charges=tk.BooleanVar(value=True);self.reveal=tk.BooleanVar(value=False)
         self.status=tk.StringVar();self.note=tk.StringVar();self.constant=tk.StringVar();self.quot=tk.StringVar()
         self.readings=[tk.StringVar() for _ in range(4)];self.job=None;self.drag=False
         self.build();self.change_mode()
-    def model(self):return Model(**{k:v.get() for k,v in self.vars.items()},plate=self.plate.get())
+    def model(self):return Model(**{k:v.get() for k,v in self.vars.items() if k not in COMPARE_DEFAULT},plate=self.plate.get())
     def slider(self,parent,key,title,unit):
         lo,hi,step=LIMITS[key];var=self.vars[key];row=ttk.Frame(parent);row.pack(fill="x",pady=(4,0));MathLabel(row,text=title).pack(side="left")
         sv=tk.StringVar(value=fmt(var.get(),1));MathLabel(row,text=unit).pack(side="right",padx=(3,0))
@@ -261,30 +302,38 @@ class App:
         controls.bind("<Configure>",lambda e:sc.configure(scrollregion=sc.bbox("all")));sc.bind("<Configure>",lambda e:sc.itemconfigure(win,width=e.width))
         sc.bind("<MouseWheel>",lambda e:sc.yview_scroll(-1 if e.delta>0 else 1,"units"));sc.bind("<Button-4>",lambda e:sc.yview_scroll(-1,"units"));sc.bind("<Button-5>",lambda e:sc.yview_scroll(1,"units"))
         choice=ttk.LabelFrame(controls,text="Untersuchung",padding=7);choice.pack(fill="x",pady=3)
-        titles=("1 · Ladungsentnahme","2 · Fläche und Ladung","3 · Spannung und Ladung","4 · Abstand und Ladung","5 · Kehrwert des Plattenabstands","6 · Flächenladungsdichte und Feldstärke")
+        titles=("1 · Ladungsentnahme","2 · Fläche und Ladung","3 · Spannung und Ladung","4 · Abstand und Ladung","5 · Kehrwert des Plattenabstands","6 · Flächenladungsdichte und Feldstärke","7 · Kapazität – Kondensatoren vergleichen")
         self.combo=ttk.Combobox(choice,values=titles,state="readonly");self.combo.current(0);self.combo.pack(fill="x");self.combo.bind("<<ComboboxSelected>>",self.change_mode)
         ttk.Label(choice,textvariable=self.constant,wraplength=300,foreground=BLUE).pack(anchor="w",pady=3)
-        param=ttk.LabelFrame(controls,text="Kondensator",padding=7);param.pack(fill="x",pady=3)
+        param=ttk.LabelFrame(controls,text="Kondensator",padding=7);self.param=param;param.pack(fill="x",pady=3)
         self.slider(param,"area",r"Plattenfläche $A$",r"$\mathrm{cm^2}$")
         self.slider(param,"voltage",r"Spannung $U$","V")
         self.slider(param,"gap",r"Plattenabstand $d$","mm")
+        self.compareframe=ttk.LabelFrame(controls,text="Weitere Kondensatoren",padding=7)
+        self.comparewidgets=[]
+        for i in (2,3):
+            ttk.Checkbutton(self.compareframe,text=f"Kondensator {i} anzeigen",variable=self.enabled[i-2],command=self.toggle_compare).pack(anchor="w")
+            block=ttk.Frame(self.compareframe);block.pack(fill="x")
+            self.slider(block,f"area{i}",rf"Fläche $A_{{{i}}}$",r"$\mathrm{cm^2}$")
+            self.slider(block,f"gap{i}",rf"Abstand $d_{{{i}}}$","mm")
+            self.comparewidgets.append(block)
         self.sampleframe=ttk.LabelFrame(controls,text="Ladungslöffel",padding=7)
         self.slider(self.sampleframe,"sample",r"Teilfläche $A'$",r"$\mathrm{cm^2}$")
         self.slider(self.sampleframe,"sx",r"Position $x$","%");self.slider(self.sampleframe,"sy",r"Position $y$","%")
         ttk.Label(self.sampleframe,text="Position auch direkt auf der Platte wählbar.",wraplength=300).pack(anchor="w")
         self.display=ttk.LabelFrame(controls,text="Darstellung und Auswertung",padding=7);self.display.pack(fill="x",pady=3)
-        row=ttk.Frame(self.display);row.pack(fill="x");ttk.Label(row,text="Platte (Draufsicht):").pack(anchor="w")
+        self.normaldisplay=ttk.Frame(self.display);self.normaldisplay.pack(fill="x");row=ttk.Frame(self.normaldisplay);row.pack(fill="x");ttk.Label(row,text="Platte (Draufsicht):").pack(anchor="w")
         ttk.Radiobutton(row,text="positiv",variable=self.plate,value=1,command=self.schedule).pack(side="left")
         ttk.Radiobutton(row,text="negativ",variable=self.plate,value=-1,command=self.schedule).pack(side="left")
-        ttk.Checkbutton(self.display,text="Feldlinien anzeigen",variable=self.field,command=self.schedule).pack(anchor="w")
-        ttk.Checkbutton(self.display,text="Ladungszeichen anzeigen",variable=self.charges,command=self.schedule).pack(anchor="w")
-        ttk.Checkbutton(self.display,text="Quotient / Produkt anzeigen",variable=self.reveal,command=self.schedule).pack(anchor="w")
+        ttk.Checkbutton(self.normaldisplay,text="Feldlinien anzeigen",variable=self.field,command=self.schedule).pack(anchor="w")
+        ttk.Checkbutton(self.normaldisplay,text="Ladungszeichen anzeigen",variable=self.charges,command=self.schedule).pack(anchor="w")
+        self.revealcheck=ttk.Checkbutton(self.display,text="Quotient / Produkt anzeigen",variable=self.reveal,command=self.schedule);self.revealcheck.pack(anchor="w")
         MathLabel(self.display,textvariable=self.quot,size=10,color=GREEN).pack(anchor="w",pady=3)
         ttk.Button(self.display,text="Ausgangszustand",command=self.reset).pack(fill="x",pady=3)
         ttk.Label(controls,textvariable=self.status,foreground="#a14d16",wraplength=300).pack(fill="x")
         plot=ttk.Frame(main);plot.pack(side="right",fill="both",expand=True)
-        ttk.Label(plot,text="Flächenladungsdichte und Feldstärke",font=("TkDefaultFont",15,"bold")).pack(anchor="w",pady=(0,5))
-        result=ttk.Frame(plot,padding=(0,3));result.pack(fill="x")
+        ttk.Label(plot,text="Plattenkondensator – Ladung, Feldstärke und Kapazität",font=("TkDefaultFont",15,"bold")).pack(anchor="w",pady=(0,5))
+        result=ttk.Frame(plot,padding=(0,3));self.result=result;result.pack(fill="x")
         for i,(name,col) in enumerate([("Ladung einer Platte",INK),("Flächenladungsdichte (Betrag)",INK),("Feldstärke (Betrag)",GREEN),("Entnommene Ladung",ORANGE)]):
             result.columnconfigure(i,weight=1);head=ttk.Label(result,text=name,foreground=col,font=("TkDefaultFont",9));head.grid(row=0,column=i,sticky="w",padx=(0,12))
             value=MathLabel(result,textvariable=self.readings[i],size=12,color=col,weight="bold");value.grid(row=1,column=i,sticky="w",padx=(0,12))
@@ -295,18 +344,37 @@ class App:
         gs=self.fig.add_gridspec(2,2,height_ratios=[1.15,1]);self.side=self.fig.add_subplot(gs[0,0]);self.front=self.fig.add_subplot(gs[0,1]);self.graph=self.fig.add_subplot(gs[1,:])
         self.canvas=FigureCanvasTkAgg(self.fig,master=plot);self.canvas.get_tk_widget().pack(fill="both",expand=True)
         self.canvas.mpl_connect("button_press_event",self.press);self.canvas.mpl_connect("motion_notify_event",self.move);self.canvas.mpl_connect("button_release_event",lambda e:setattr(self,"drag",False))
+    def toggle_compare(self):
+        for i,block in enumerate(self.comparewidgets):
+            for widget in block.winfo_children():
+                for child in ([widget]+widget.winfo_children()):
+                    if isinstance(child,(ttk.Scale,ttk.Entry)):child.state(["!disabled" if self.enabled[i].get() else "disabled"])
+        self.schedule()
     def change_mode(self,event=None):
         self.mode.set(self.combo.current());mode=self.mode.get()
-        self.sampleframe.pack_forget()
+        self.sampleframe.pack_forget();self.compareframe.pack_forget()
+        if mode==6:
+            self.param.configure(text="Kondensator 1 / gemeinsame Spannung")
+            self.compareframe.pack(fill="x",pady=3,before=self.display)
+            self.normaldisplay.pack_forget();self.result.pack_forget()
+            self.revealcheck.configure(text="Steigungsdreieck für Kondensator 1")
+        else:
+            self.param.configure(text="Kondensator")
+            self.normaldisplay.pack(fill="x",before=self.revealcheck)
+            self.result.pack(fill="x",before=self.canvas.get_tk_widget())
+            self.revealcheck.configure(text="Quotient / Produkt anzeigen")
         if mode==0:self.sampleframe.pack(fill="x",pady=3,before=self.display)
         for w in self.samplewidgets:
             if mode==0:w.grid()
             else:w.grid_remove()
-        self.constant.set(("Verändere die Position bei gleicher Teilfläche.","Verändere A; U und d bleiben auf der Kurve konstant.","Verändere U; A und d bleiben auf der Kurve konstant.","Verändere d; A und U bleiben auf der Kurve konstant.","Verändere d; A und U bleiben auf der Kurve konstant.","Verändere U oder d, um E zu variieren.")[mode])
+        self.constant.set(("Verändere die Position bei gleicher Teilfläche.","Verändere A; U und d bleiben auf der Kurve konstant.","Verändere U; A und d bleiben auf der Kurve konstant.","Verändere d; A und U bleiben auf der Kurve konstant.","Verändere d; A und U bleiben auf der Kurve konstant.","Verändere U oder d, um E zu variieren.","Vergleiche bei gemeinsamer Spannung die Steigungen für unterschiedliche Geometrien.")[mode])
         self.reveal.set(False);self.schedule()
     def reset(self):
         for k,v in vars(Model()).items():
             if k in self.vars:self.vars[k].set(v)
+        for k,v in COMPARE_DEFAULT.items():self.vars[k].set(v)
+        for v in self.enabled:v.set(True)
+        self.toggle_compare()
         self.plate.set(1);self.field.set(True);self.charges.set(True);self.reveal.set(False);self.status.set("");self.schedule()
     def schedule(self):
         if self.job is not None:self.root.after_cancel(self.job)
@@ -321,6 +389,12 @@ class App:
         self.schedule()
     def redraw(self):
         self.job=None;m=self.model();mode=self.mode.get()
+        if mode==6:
+            models=comparison(m,{k:self.vars[k].get() for k in COMPARE_DEFAULT},tuple(v.get() for v in self.enabled))
+            draw_comparison(self.side,self.front,self.graph,models,self.reveal.get())
+            self.quot.set(r"$C_1=\frac{\Delta Q_1}{\Delta U}=$ "+fmt(m.Cpf,2)+" pF" if self.reveal.get() else "")
+            self.note.set("Vergleiche die Steigungen bei gleicher Spannung: Je größer die Kapazität, desto größer die Ladung einer Platte. Die Kapazität hängt von der Geometrie ab, nicht von der Spannung. Auch bei U = 0 ist die Kapazität definiert. Idealmodell ohne Randfelder.")
+            self.canvas.draw_idle();return
         draw_side(self.side,m,self.field.get(),self.charges.get());draw_front(self.front,m,mode,self.charges.get());draw_graph(self.graph,m,mode,self.reveal.get())
         self.readings[0].set(r"$Q =$ "+fmt(m.Qn,2)+" nC")
         self.readings[1].set(r"$\sigma =$ "+fmt(m.sn,4)+r" $\mathrm{nC/cm^2}$")
@@ -369,6 +443,20 @@ def tests():
                 for mode in range(6):
                     draw_side(x,m,True,True);draw_front(y,m,mode,True);draw_graph(z,m,mode,True);f.canvas.draw()
                     self.assertGreater(len(math_png(quotient_label(m,mode))),100)
+        def test_comparison(self):
+            m=Model();models=comparison(m,COMPARE_DEFAULT)
+            self.assertAlmostEqual(models[1][1].Cpf,m.Cpf/2);self.assertAlmostEqual(models[2][1].Cpf,m.Cpf*2)
+            self.assertAlmostEqual(m.Qn,m.Cpf*m.voltage/1000)
+            self.assertEqual(len(comparison(m,COMPARE_DEFAULT,(False,False))),1)
+            self.assertEqual(replace(m,voltage=0).Cpf,m.Cpf)
+        def test_compare_graph(self):
+            from matplotlib.backends.backend_agg import FigureCanvasAgg
+            f=Figure(figsize=(9,6));FigureCanvasAgg(f);x=f.add_subplot(221);y=f.add_subplot(222);z=f.add_subplot(212)
+            for m in (Model(),Model(voltage=0),Model(area=600,gap=1,voltage=250)):
+                draw_comparison(x,y,z,comparison(m,COMPARE_DEFAULT),True);f.canvas.draw()
+                self.assertEqual(len(z.collections),3)
+            draw_comparison(x,y,z,comparison(Model(),COMPARE_DEFAULT,(False,False)),False);f.canvas.draw()
+            self.assertEqual(len(z.collections),1)
         def test_math(self):
             for text in (r"$Q_0 =$ 0,10 nC",r"$\sigma =$ 0,0221 $\mathrm{nC/cm^2}$",quotient_label(Model(),5)):
                 im=Image.open(BytesIO(math_png(text)));self.assertGreater(im.width,10)
