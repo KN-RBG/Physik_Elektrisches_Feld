@@ -235,7 +235,7 @@ def draw_circuit(ax,c,sol,a,b,show=True,current=True):
                 route=[(x+.31*side,y),(gx,y),(gx,gy)]
             ax.plot(*np.array(route).T,color=GREEN,lw=1.5)
             for k,w in enumerate((.39,.26,.12)):ax.plot([gx-w/2,gx+w/2],[gy-.08*k]*2,color=GREEN,lw=1.5)
-    ax.text(.02,-.04,"Blau: Sonde A (−)    Rot: Sonde B (+)    Grün: Bezugspunkt / Stromrichtung",transform=ax.transAxes,fontsize=9,color=INK)
+    ax.text(.02,-.04,"Blau: A (COM)    Rot: B (V)    Grün: Masse / Stromrichtung",transform=ax.transAxes,fontsize=9,color=INK)
 def draw_profile(ax,sol,path,show,a,b):
     ax.clear();ax.set_title("Potenziale entlang des gewählten Wegs",loc="left",fontweight="bold",fontsize=12)
     ax.set_ylabel(r"$\varphi$ / V");ax.set_xlabel("Knoten (Wegfolge, kein Längenmaßstab)");xs=np.arange(len(path))
@@ -300,17 +300,17 @@ class App:
         f=ttk.Frame(self.param);self.frames["ratio"]=f;self.slider(f,"ratio","Abgriff",1,99,1,"%")
         for i in range(1,3):
             f=ttk.Frame(self.param);self.frames["s"+str(i)]=f;math_check(f,f"Schalter $S_{{{i}}}$ geschlossen",variable=self.vars["s"+str(i)],command=self.schedule).pack(anchor="w")
-        probe=ttk.LabelFrame(controls,text="Messpunkte und Bezug",padding=7);probe.pack(fill="x",pady=3);self.selectors={}
-        for key,title,var,col in [("ground",r"Masse ($\varphi = 0\,\mathrm{V}$)",self.ground,GREEN),("a","Sonde A (−)",self.a,BLUE),("b","Sonde B (+)",self.b,RED)]:
+        probe=ttk.LabelFrame(controls,text="Multimeter-Anschlüsse und Masse",padding=7);probe.pack(fill="x",pady=3);self.selectors={}
+        for key,title,var,col in [("ground",r"Masse ($\varphi = 0\,\mathrm{V}$)",self.ground,GREEN),("a","Multimeter A (COM)",self.a,BLUE),("b","Multimeter B (V)",self.b,RED)]:
             row=ttk.Frame(probe);row.pack(fill="x",pady=1);ttk.Radiobutton(row,variable=self.role,value=key).pack(side="left");MathLabel(row,text=title,color=col).pack(side="left")
             cb=ttk.Combobox(row,textvariable=var,state="readonly",width=5);cb.pack(side="right");cb.bind("<<ComboboxSelected>>",lambda e:self.schedule());self.selectors[key]=cb
         ttk.Label(probe,text="Auswahl links aktivieren, dann auf einen Knoten im Schaltbild klicken.",wraplength=300).pack(anchor="w")
-        ttk.Button(probe,text="Sonden A und B tauschen",command=self.swap).pack(fill="x",pady=2)
+        ttk.Button(probe,text="Messleitungen A und B tauschen",command=self.swap).pack(fill="x",pady=2)
         ttk.Label(probe,text="Weg für Potenzialdiagramm").pack(anchor="w");self.pathcombo=ttk.Combobox(probe,textvariable=self.path,state="readonly");self.pathcombo.pack(fill="x");self.pathcombo.bind("<<ComboboxSelected>>",lambda e:self.schedule())
         disp=ttk.LabelFrame(controls,text="Darstellung",padding=7);disp.pack(fill="x",pady=3)
         ttk.Checkbutton(disp,text="Stromrichtung anzeigen",variable=self.currents,command=self.render).pack(anchor="w")
         ttk.Checkbutton(disp,text="Übungsmodus (Werte ausblenden)",variable=self.practice,command=self.schedule).pack(anchor="w")
-        self.ex=ttk.Frame(disp);ttk.Label(self.ex,text="Berechne die Spannung von A nach B.").pack(anchor="w")
+        self.ex=ttk.Frame(disp);ttk.Label(self.ex,text="Berechne die Spannung B (V) gegen A (COM).",wraplength=280).pack(anchor="w")
         row=ttk.Frame(self.ex);row.pack(fill="x");MathLabel(row,text=r"$U_{\mathrm{AB}} =$").pack(side="left");ans=ttk.Entry(row,textvariable=self.answer,width=9);ans.pack(side="left");ans.bind("<Return>",lambda e:self.check());ttk.Label(row,text="V").pack(side="left")
         ttk.Checkbutton(self.ex,text="nicht bestimmt",variable=self.unknown).pack(anchor="w");row=ttk.Frame(self.ex);row.pack(fill="x")
         ttk.Button(row,text="Prüfen",command=self.check).pack(side="left",fill="x",expand=True);ttk.Button(row,text="Lösung zeigen",command=self.show_solution).pack(side="left",fill="x",expand=True)
@@ -321,7 +321,7 @@ class App:
         ttk.Label(plot,text="Potenziale und Spannungen in Schaltungen",font=("TkDefaultFont",15,"bold")).pack(anchor="w",pady=(0,3))
         readout=ttk.Frame(plot,padding=(0,4));readout.pack(fill="x",pady=(0,5))
         for col in range(3):readout.columnconfigure(col,weight=1,uniform="readings")
-        ttk.Label(readout,text="Voltmeter",foreground=INK,font=("TkDefaultFont",10,"bold")).grid(row=0,column=0,sticky="w")
+        ttk.Label(readout,text="Multimeter – Gleichspannung",foreground=INK,font=("TkDefaultFont",10,"bold")).grid(row=0,column=0,sticky="w")
         MathLabel(readout,textvariable=self.result,size=14,weight="bold").grid(row=1,column=0,columnspan=3,sticky="w",pady=(0,7))
         ttk.Separator(readout).grid(row=2,column=0,columnspan=3,sticky="ew",pady=(0,5))
         for i,col in enumerate((BLUE,RED,GREEN)):
@@ -379,7 +379,7 @@ class App:
         def val(x):return fmt(x)+" V" if x is not None else "nicht bestimmt"
         pa,pb,u=sol.potential(a),sol.potential(b),sol.voltage(a,b)
         self.result.set(r"$U_{\mathrm{AB}} = \varphi_{\mathrm{B}} - \varphi_{\mathrm{A}} =$ "+(val(u) if show else "?"))
-        for var,label in zip(self.potential_titles,(f"Sonde A (−) · Knoten {a}",f"Sonde B (+) · Knoten {b}",f"Masse · Knoten {self.ground.get()}")):var.set(label)
+        for var,label in zip(self.potential_titles,(f"A (COM) · Knoten {a}",f"B (V) · Knoten {b}",f"Masse · Knoten {self.ground.get()}")):var.set(label)
         for var,value,prefix in zip(self.potential_values,(val(pa) if show else "?  V",val(pb) if show else "?  V","0,00 V"),(r"$\varphi_{\mathrm{A}} =$ ",r"$\varphi_{\mathrm{B}} =$ ",r"$\varphi =$ ")):var.set(prefix+value)
         resistors=[(i,e) for i,e in enumerate(c.edges) if e.kind=="resistor"]
         for j,(title,widget) in enumerate(self.current_widgets):
@@ -388,7 +388,7 @@ class App:
                 self.current_values[j].set(fmt(sol.currents[i]*1000,2)+" mA" if show else "?  mA")
                 title.grid();widget.grid()
             else:title.grid_remove();widget.grid_remove()
-        self.note.set(c.note+"\nIdealmodell: Leitungen und geschlossene Schalter widerstandslos; Voltmeter ohne Belastung. Stromwerte beziehen sich auf die angegebene Richtung.");self.canvas.draw_idle()
+        self.note.set(c.note+"\nIdealmodell: Leitungen und geschlossene Schalter widerstandslos; Multimeter im Spannungsmessbereich ohne Belastung. Stromwerte beziehen sich auf die angegebene Richtung.");self.canvas.draw_idle()
 
 def tests():
     import unittest
