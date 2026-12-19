@@ -3,6 +3,8 @@ Python 3, NumPy, Matplotlib, Tkinter. Aufruf mit --test für Modelltests.
 Ideale Gleichspannungsquellen, Leitungen, Schalter, lineare Widerstände.
 """
 import math
+import base64
+from io import BytesIO
 import re
 import sys
 import tkinter as tk
@@ -13,6 +15,9 @@ from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.patches import Rectangle, Circle
 from matplotlib.ticker import FuncFormatter, MaxNLocator
+from matplotlib.mathtext import MathTextParser
+from matplotlib.font_manager import FontProperties
+from PIL import Image, ImageColor
 
 BLUE="#1765a3"; RED="#c83d42"; GREEN="#14804a"; PURPLE="#8854a1"; INK="#344550"; GRAY="#87949d"
 MODES=("Spannungsquellen in Reihe","Reihenschaltung von Widerständen","Parallelschaltung mit Schaltern","Spannungsteiler (Potentiometer)","Getrennte Schaltungsteile")
@@ -63,12 +68,12 @@ class Model:
         if self.mode==0:
             return Circuit(dict(A=(1,3),B=(4,3),C=(7,3),D=(10,3)),[src("A","B",1),src("B","C",2),src("C","D",3)],{"A – B – C – D":list("ABCD")},"Entlang einer Quelle steigt das Potenzial vom Minus- zum Pluspol um den Betrag der Quellenspannung. Der Stromkreis ist offen.")
         if self.mode==1:
-            return Circuit(dict(A=(1,1),B=(1,5),C=(5.5,5),D=(10,5),E=(10,1)),[src("A","B",1),res("B","C",1),res("C","D",2),res("D","E",3),sw("E","A",1)],{"Umlauf A – B – C – D – E – A":list("ABCDEA")},"Bei geschlossenem Schalter gilt für den Umlauf: Summe der vorzeichenbehafteten Potenzialänderungen = 0. Bei offenem Schalter ist I = 0.")
+            return Circuit(dict(A=(1,1),B=(1,5),C=(5.5,5),D=(10,5),E=(10,1)),[src("A","B",1),res("B","C",1),res("C","D",2),res("D","E",3),sw("E","A",1)],{"Umlauf A – B – C – D – E – A":list("ABCDEA")},"Bei geschlossenem Schalter gilt für den Umlauf: Summe der vorzeichenbehafteten Potenzialänderungen = 0. Bei offenem Schalter fließt kein Strom.")
         if self.mode==2:
-            return Circuit(dict(A=(1,1),B=(1,5),C=(5,5),D=(9,5),E=(5,3),F=(9,3),G=(5,1),H=(9,1)),[src("A","B",1),wire("B","C"),wire("C","D"),res("C","E",1),res("D","F",2),sw("E","G",1),sw("F","H",2),wire("A","G"),wire("G","H")],{"Zweig 1: A – B – C – E – G – A":list("ABCEGA"),"Zweig 2: A – B – C – D – F – H – G – A":list("ABCDFHGA")},"Bei offenem Zweig fällt am Widerstand keine Spannung ab (I = 0). Die gesamte Zweigspannung liegt am geöffneten Schalter.")
+            return Circuit(dict(A=(1,1),B=(1,5),C=(5,5),D=(9,5),E=(5,3),F=(9,3),G=(5,1),H=(9,1)),[src("A","B",1),wire("B","C"),wire("C","D"),res("C","E",1),res("D","F",2),sw("E","G",1),sw("F","H",2),wire("A","G"),wire("G","H")],{"Zweig 1: A – B – C – E – G – A":list("ABCEGA"),"Zweig 2: A – B – C – D – F – H – G – A":list("ABCDFHGA")},"Bei offenem Zweig fällt am Widerstand keine Spannung ab (kein Stromfluss). Die gesamte Zweigspannung liegt am geöffneten Schalter.")
         if self.mode==3:
-            return Circuit(dict(A=(1,1),B=(1,5),C=(9,5),D=(9,3),E=(9,1)),[src("A","B",1),wire("B","C"),res("C","D",1,self.r1*(1-self.ratio/100)),res("D","E",2,self.r1*self.ratio/100),wire("E","A")],{"Umlauf A – B – C – D – E – A":list("ABCDEA")},"Unbelasteter Spannungsteiler: R₁ und R₂ sind Teilwiderstände eines Potentiometers mit konstantem Gesamtwiderstand. Der Abgriff D ist verschiebbar (1–99 %).")
-        return Circuit(dict(A=(1,3),B=(4,3),C=(7,3),D=(10,3)),[src("A","B",1),sw("B","C",1),src("C","D",2)],{"A – B – C – D":list("ABCD")},"Ist S₁ offen, haben beide Teile keinen gemeinsamen elektrischen Bezug. Nur Spannungen innerhalb desselben Teils sind bestimmt.")
+            return Circuit(dict(A=(1,1),B=(1,5),C=(9,5),D=(9,3),E=(9,1)),[src("A","B",1),wire("B","C"),res("C","D",1,self.r1*(1-self.ratio/100)),res("D","E",2,self.r1*self.ratio/100),wire("E","A")],{"Umlauf A – B – C – D – E – A":list("ABCDEA")},"Unbelasteter Spannungsteiler: Die beiden Teilwiderstände gehören zu einem Potentiometer mit konstantem Gesamtwiderstand. Der Abgriff D ist verschiebbar (1–99 %).")
+        return Circuit(dict(A=(1,3),B=(4,3),C=(7,3),D=(10,3)),[src("A","B",1),sw("B","C",1),src("C","D",2)],{"A – B – C – D":list("ABCD")},"Ist der Schalter offen, haben beide Teile keinen gemeinsamen elektrischen Bezug. Nur Spannungen innerhalb desselben Teils sind bestimmt.")
 
 class Solution:
     """MNA pro Zusammenhangskomponente. Eine lokale Hilfsnull je Insel
@@ -112,8 +117,53 @@ class Solution:
     def voltage(self,a,b):
         return self.local[b]-self.local[a] if self.group[a]==self.group[b] else None
 
+# Matplotlib MathText: echte typografische Indizes, ohne externe LaTeX-Installation.
+_MATH_PARSER=MathTextParser("agg")
 def mathlabel(s):
-    return r"$"+s[0]+"_{"+s[1:]+"}$" if len(s)>1 else s
+    if len(s)<=1:return "$"+s+"$"
+    sub=s[1:]
+    if sub.isalpha():sub=r"\mathrm{"+sub+"}"
+    return "$"+s[0]+"_{"+sub+"}$"
+
+def math_png(text,size=10,color=INK,dpi=96,weight="normal"):
+    parsed=_MATH_PARSER.parse(text,dpi=dpi,prop=FontProperties(size=size,weight=weight))
+    alpha=np.asarray(parsed.image,dtype=np.uint8)
+    rgba=np.empty((*alpha.shape,4),dtype=np.uint8)
+    rgba[:,:,:3]=ImageColor.getrgb(color);rgba[:,:,3]=alpha
+    out=BytesIO();Image.fromarray(rgba).save(out,format="PNG")
+    return out.getvalue()
+
+def math_photo(parent,text,size=10,color=INK,weight="normal"):
+    dpi=parent.winfo_fpixels("1i")
+    return tk.PhotoImage(master=parent,data=base64.b64encode(math_png(text,size,color,dpi,weight)).decode("ascii"))
+
+class MathLabel(ttk.Label):
+    def __init__(self,parent,text="",textvariable=None,size=10,color=INK,weight="normal",**kwargs):
+        super().__init__(parent,**kwargs)
+        self._math_size=size;self._math_color=color;self._math_weight=weight
+        self._math_var=textvariable;self._math_value=None;self._math_image=None;self._math_trace=None
+        if textvariable is not None:
+            self._math_trace=textvariable.trace_add("write",self._refresh)
+            self._refresh()
+        else:self._set_math(text)
+    def _refresh(self,*_):self._set_math(self._math_var.get())
+    def _set_math(self,text):
+        if text==self._math_value:return
+        self._math_value=text
+        if not text:
+            self.configure(image="",text="");self._math_image=None;return
+        self._math_image=math_photo(self,text,self._math_size,self._math_color,self._math_weight)
+        self.configure(image=self._math_image,text="")
+    def destroy(self):
+        if self._math_trace:self._math_var.trace_remove("write",self._math_trace)
+        super().destroy()
+
+def math_check(parent,text,**kwargs):
+    widget=ttk.Checkbutton(parent,**kwargs)
+    widget._math_image=math_photo(widget,text)
+    widget.configure(image=widget._math_image,compound="left")
+    return widget
+
 def draw_circuit(ax,c,sol,a,b,show=True,current=True):
     ax.clear();ax.set_title("Schaltbild",loc="left",fontweight="bold",fontsize=13);ax.set_aspect("equal",adjustable="box");ax.set_xlim(-.85,12.05);ax.set_ylim(-.55,6.55);ax.axis("off")
     for i,e in enumerate(c.edges):
@@ -216,7 +266,7 @@ class App:
         self.job=None;self.build();self.change_mode()
     def model(self):return Model(mode=self.mode.get(),**{k:v.get() for k,v in self.vars.items()})
     def slider(self,parent,key,title,lo,hi,step,unit):
-        var=self.vars[key];row=ttk.Frame(parent);row.pack(fill="x",pady=(3,0));ttk.Label(row,text=title).pack(side="left")
+        var=self.vars[key];row=ttk.Frame(parent);row.pack(fill="x",pady=(3,0));MathLabel(row,text=title).pack(side="left")
         sv=tk.StringVar(value=fmt(var.get(),1));ttk.Label(row,text=unit).pack(side="right",padx=(3,0));entry=ttk.Entry(row,width=7,justify="right",textvariable=sv);entry.pack(side="right")
         def sync(*_):sv.set(fmt(var.get(),1))
         var.trace_add("write",sync)
@@ -226,7 +276,7 @@ class App:
             sync();self.schedule()
         def commit(event=None):
             try:v=parse(sv.get(),lo,hi,step)
-            except ValueError as exc:self.status.set(title+": "+str(exc));sync()
+            except ValueError as exc:self.status.set(title.split("$")[0].strip()+": "+str(exc));sync()
             else:self.status.set("");apply(v)
             if event is not None and event.keysym=="Return":entry.selection_range(0,"end");return "break"
         def change(v):self.status.set("");apply(v)
@@ -245,14 +295,14 @@ class App:
         self.param=ttk.LabelFrame(controls,text="Schaltungsparameter",padding=7);self.param.pack(fill="x",pady=3)
         self.frames={}
         for i in range(1,4):
-            f=ttk.Frame(self.param);self.frames["u"+str(i)]=f;self.slider(f,"u"+str(i),f"Quellenspannung 𝑈{i}",0,12,.1,"V");ttk.Checkbutton(f,text=f"Quelle {i} umpolen",variable=self.vars["p"+str(i)],command=self.schedule).pack(anchor="w")
-            f=ttk.Frame(self.param);self.frames["r"+str(i)]=f;self.slider(f,"r"+str(i),f"Widerstand 𝑅{i}",10,1000,1,"Ω")
+            f=ttk.Frame(self.param);self.frames["u"+str(i)]=f;self.slider(f,"u"+str(i),f"Quellenspannung $U_{{{i}}}$",0,12,.1,"V");ttk.Checkbutton(f,text=f"Quelle {i} umpolen",variable=self.vars["p"+str(i)],command=self.schedule).pack(anchor="w")
+            f=ttk.Frame(self.param);self.frames["r"+str(i)]=f;self.slider(f,"r"+str(i),f"Widerstand $R_{{{i}}}$",10,1000,1,"Ω")
         f=ttk.Frame(self.param);self.frames["ratio"]=f;self.slider(f,"ratio","Abgriff",1,99,1,"%")
         for i in range(1,3):
-            f=ttk.Frame(self.param);self.frames["s"+str(i)]=f;ttk.Checkbutton(f,text=f"Schalter S{i} geschlossen",variable=self.vars["s"+str(i)],command=self.schedule).pack(anchor="w")
+            f=ttk.Frame(self.param);self.frames["s"+str(i)]=f;math_check(f,f"Schalter $S_{{{i}}}$ geschlossen",variable=self.vars["s"+str(i)],command=self.schedule).pack(anchor="w")
         probe=ttk.LabelFrame(controls,text="Messpunkte und Bezug",padding=7);probe.pack(fill="x",pady=3);self.selectors={}
-        for key,title,var,col in [("ground","Masse (φ = 0 V)",self.ground,GREEN),("a","Sonde A (−)",self.a,BLUE),("b","Sonde B (+)",self.b,RED)]:
-            row=ttk.Frame(probe);row.pack(fill="x",pady=1);ttk.Radiobutton(row,variable=self.role,value=key).pack(side="left");ttk.Label(row,text=title,foreground=col).pack(side="left")
+        for key,title,var,col in [("ground",r"Masse ($\varphi = 0\,\mathrm{V}$)",self.ground,GREEN),("a","Sonde A (−)",self.a,BLUE),("b","Sonde B (+)",self.b,RED)]:
+            row=ttk.Frame(probe);row.pack(fill="x",pady=1);ttk.Radiobutton(row,variable=self.role,value=key).pack(side="left");MathLabel(row,text=title,color=col).pack(side="left")
             cb=ttk.Combobox(row,textvariable=var,state="readonly",width=5);cb.pack(side="right");cb.bind("<<ComboboxSelected>>",lambda e:self.schedule());self.selectors[key]=cb
         ttk.Label(probe,text="Auswahl links aktivieren, dann auf einen Knoten im Schaltbild klicken.",wraplength=300).pack(anchor="w")
         ttk.Button(probe,text="Sonden A und B tauschen",command=self.swap).pack(fill="x",pady=2)
@@ -261,7 +311,7 @@ class App:
         ttk.Checkbutton(disp,text="Stromrichtung anzeigen",variable=self.currents,command=self.render).pack(anchor="w")
         ttk.Checkbutton(disp,text="Übungsmodus (Werte ausblenden)",variable=self.practice,command=self.schedule).pack(anchor="w")
         self.ex=ttk.Frame(disp);ttk.Label(self.ex,text="Berechne die Spannung von A nach B.").pack(anchor="w")
-        row=ttk.Frame(self.ex);row.pack(fill="x");ttk.Label(row,text="𝑈_AB =").pack(side="left");ans=ttk.Entry(row,textvariable=self.answer,width=9);ans.pack(side="left");ans.bind("<Return>",lambda e:self.check());ttk.Label(row,text="V").pack(side="left")
+        row=ttk.Frame(self.ex);row.pack(fill="x");MathLabel(row,text=r"$U_{\mathrm{AB}} =$").pack(side="left");ans=ttk.Entry(row,textvariable=self.answer,width=9);ans.pack(side="left");ans.bind("<Return>",lambda e:self.check());ttk.Label(row,text="V").pack(side="left")
         ttk.Checkbutton(self.ex,text="nicht bestimmt",variable=self.unknown).pack(anchor="w");row=ttk.Frame(self.ex);row.pack(fill="x")
         ttk.Button(row,text="Prüfen",command=self.check).pack(side="left",fill="x",expand=True);ttk.Button(row,text="Lösung zeigen",command=self.show_solution).pack(side="left",fill="x",expand=True)
         ttk.Label(self.ex,textvariable=self.feedback,wraplength=300).pack(anchor="w")
@@ -272,14 +322,14 @@ class App:
         readout=ttk.Frame(plot,padding=(0,4));readout.pack(fill="x",pady=(0,5))
         for col in range(3):readout.columnconfigure(col,weight=1,uniform="readings")
         ttk.Label(readout,text="Voltmeter",foreground=INK,font=("TkDefaultFont",10,"bold")).grid(row=0,column=0,sticky="w")
-        ttk.Label(readout,textvariable=self.result,foreground=INK,font=("TkDefaultFont",14,"bold")).grid(row=1,column=0,columnspan=3,sticky="w",pady=(0,7))
+        MathLabel(readout,textvariable=self.result,size=14,weight="bold").grid(row=1,column=0,columnspan=3,sticky="w",pady=(0,7))
         ttk.Separator(readout).grid(row=2,column=0,columnspan=3,sticky="ew",pady=(0,5))
         for i,col in enumerate((BLUE,RED,GREEN)):
             ttk.Label(readout,textvariable=self.potential_titles[i],foreground=col,font=("TkDefaultFont",10)).grid(row=3,column=i,sticky="w")
-            ttk.Label(readout,textvariable=self.potential_values[i],font=("TkDefaultFont",12,"bold")).grid(row=4,column=i,sticky="w",pady=(1,5))
+            MathLabel(readout,textvariable=self.potential_values[i],size=12,weight="bold").grid(row=4,column=i,sticky="w",pady=(1,5))
         self.current_widgets=[]
         for i in range(3):
-            title=ttk.Label(readout,textvariable=self.current_titles[i],foreground=INK,font=("TkDefaultFont",10))
+            title=MathLabel(readout,textvariable=self.current_titles[i],size=10)
             val=ttk.Label(readout,textvariable=self.current_values[i],font=("TkDefaultFont",11))
             title.grid(row=5,column=i,sticky="w",pady=(3,0));val.grid(row=6,column=i,sticky="w")
             self.current_widgets.append((title,val))
@@ -328,13 +378,13 @@ class App:
         draw_circuit(self.ax,c,sol,a,b,show,self.currents.get());draw_profile(self.prof,sol,c.paths[self.path.get()],show,a,b)
         def val(x):return fmt(x)+" V" if x is not None else "nicht bestimmt"
         pa,pb,u=sol.potential(a),sol.potential(b),sol.voltage(a,b)
-        self.result.set("𝑈_AB = φ(B) − φ(A) = "+(val(u) if show else "?"))
+        self.result.set(r"$U_{\mathrm{AB}} = \varphi_{\mathrm{B}} - \varphi_{\mathrm{A}} =$ "+(val(u) if show else "?"))
         for var,label in zip(self.potential_titles,(f"Sonde A (−) · Knoten {a}",f"Sonde B (+) · Knoten {b}",f"Masse · Knoten {self.ground.get()}")):var.set(label)
-        for var,value in zip(self.potential_values,(val(pa) if show else "?  V",val(pb) if show else "?  V","0,00 V")):var.set(value)
+        for var,value,prefix in zip(self.potential_values,(val(pa) if show else "?  V",val(pb) if show else "?  V","0,00 V"),(r"$\varphi_{\mathrm{A}} =$ ",r"$\varphi_{\mathrm{B}} =$ ",r"$\varphi =$ ")):var.set(prefix+value)
         resistors=[(i,e) for i,e in enumerate(c.edges) if e.kind=="resistor"]
         for j,(title,widget) in enumerate(self.current_widgets):
             if j<len(resistors):
-                i,e=resistors[j];self.current_titles[j].set(f"Strom durch {e.label} ({e.a} → {e.b})")
+                i,e=resistors[j];self.current_titles[j].set(f"Strom durch {mathlabel(e.label)} ({e.a} → {e.b})")
                 self.current_values[j].set(fmt(sol.currents[i]*1000,2)+" mA" if show else "?  mA")
                 title.grid();widget.grid()
             else:title.grid_remove();widget.grid_remove()
@@ -379,6 +429,12 @@ def tests():
                 c=Model(mode=mode,s1=False).circuit();s=Solution(c,"A")
                 for show in (True,False):
                     draw_circuit(x,c,s,"A",list(c.nodes)[-1],show);draw_profile(y,s,next(iter(c.paths.values())),show,"A",list(c.nodes)[-1]);f.canvas.draw()
+        def test_math_labels(self):
+            labels=[r"$U_{\mathrm{AB}} = \varphi_{\mathrm{B}} - \varphi_{\mathrm{A}} =$ 2,00 V",r"Quellenspannung $U_1$",r"Strom durch $R_2$ (C → E)",r"Schalter $S_1$ geschlossen",r"$\varphi_{\mathrm{A}} =$ nicht bestimmt"]
+            for label in labels:
+                im=Image.open(BytesIO(math_png(label)))
+                self.assertEqual(im.mode,"RGBA");self.assertGreater(im.width,10)
+                self.assertGreater(im.getchannel("A").getextrema()[1],0)
         def test_input(self):
             self.assertEqual(parse("3,2",0,12,.1),3.2)
             for val in ("nan","13","1,2.3",""):
