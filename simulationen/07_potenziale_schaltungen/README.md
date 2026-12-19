@@ -21,4 +21,8 @@ Ideale Quellen, Leitungen, Schalter und unbelastetes Voltmeter; lineare ohmsche 
 
 Python 3 mit NumPy, Matplotlib und Tkinter (Pillow als Matplotlib-Abhängigkeit). Größen und Indizes werden mit MathText dargestellt, ohne externe LaTeX-Installation. Start: `python potenziale_schaltungen.py`. Tests: `python potenziale_schaltungen.py --test`.
 
-Stand: Python implementiert, 22 automatisierte Modell-, Eingabe- und Grafiktests bestanden; interaktiver Desktop-Praxistest und HTML-Version offen. Aufnahme ins zentrale Portal nach HTML-Fertigstellung.
+## HTML
+
+[HTML-Simulation öffnen](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/07_potenziale_schaltungen/)
+
+Stand: Python und HTML implementiert; 22 Python- und 17 HTML-Modell-/Eingabetests, simulierte DOM-Bedienprüfung und 200 numerische Python/HTML-Vergleichsfälle bestanden. Live-Praxistest im Browser offen. Zentrales Portal einschließlich QR-Code aktualisiert.
