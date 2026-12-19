@@ -92,7 +92,7 @@ Keine Duplikation dieser Simulationen. Kapitel 1.1 ist Wiederholung und zunächs
 - Feldlinien: richtige Richtung, plausible Start- und Endpunkte, Randfälle und Neutralpunkte prüfen. Keine künstlich im freien Raum endenden Linien (außer Bildrand bzw. geeigneter Grenzfall).
 - Vor Freigabe: fachliche Prüfung, Grenzfälle, Bedienbarkeit, Layout bei üblichen Bildschirmgrößen, Vergleich Python/HTML und reale Praxistests.
 - Bestehende Simulationen zum Längsfeld, Querfeld und zur Braun’schen Röhre bleiben im Magnetfeldprojekt und werden nur verlinkt.
-- Veröffentlichung über GitHub Pages; anschließend Verlinkung im zentralen Portal mit QR-Codes. Alte URLs für bestehende Arbeitsblätter beibehalten.
+- Veröffentlichung über GitHub Pages und verbindliche Aktualisierung des zentralen Portals (`KN-RBG/Physik_Simulationen`) **bei jeder fertiggestellten Simulation bzw. aktualisierten öffentlichen Version**: unmittelbar nach der HTML-Erstellung/Veröffentlichung die passenden Python- und HTML-Links in `daten/simulationen.json` eintragen bzw. ersetzen, QR-Code (Anzeige und SVG-Download) auf die aktuelle Browser-URL ausrichten, Prüfstatus korrekt angeben und die sichtbare Kachel sowie beide Links und QR-Ziel kontrollieren. Bestehende IDs und alte URLs für Arbeitsblätter erhalten; veraltete Browser-Versionen nach Möglichkeit mit Weiterleitung auf die aktuelle Version versehen. Noch nicht abgeschlossene Python-Erprobungen bleiben auf der Projektübersicht verlinkt; zentrale Portalaufnahme spätestens mit der HTML-Version. Änderungen an veröffentlichten Dateien berücksichtigen; keine parallelen alten Kacheln.
 
 ## Fachliche Modellentscheidungen
 
