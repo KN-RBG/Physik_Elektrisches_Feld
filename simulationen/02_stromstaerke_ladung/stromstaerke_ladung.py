@@ -6,6 +6,8 @@ stetig, aber im Allgemeinen nicht differenzierbar.
 """
 import math
 import sys
+import re
+from decimal import Decimal, ROUND_HALF_UP
 import tkinter as tk
 from tkinter import ttk
 from dataclasses import dataclass, field
@@ -25,6 +27,17 @@ def fmt(x, decimals=2):
     if abs(x) < .5*10**(-decimals):
         x = 0.
     return f"{x:.{decimals}f}".replace(".", ",")
+
+
+def parse_entry(raw, low, high, decimals):
+    """Dezimalkomma oder Dezimalpunkt; keine Einheiten oder Sonderwerte."""
+    raw=raw.strip()
+    if not re.fullmatch(r"[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)",raw):
+        raise ValueError("Bitte eine Zahl eingeben.")
+    value=float(raw.replace(",","."))
+    if not math.isfinite(value) or not low<=value<=high:
+        raise ValueError(f"Wert zwischen {fmt(low,decimals)} und {fmt(high,decimals)} eingeben.")
+    return float(Decimal(raw.replace(",",".")).quantize(Decimal(1).scaleb(-decimals),rounding=ROUND_HALF_UP))
 
 
 def tick(x, _=None):
@@ -245,7 +258,8 @@ class App:
         self.showMean=tk.BooleanVar(value=True)
         self.showTangent=tk.BooleanVar(value=True)
         self.showTriangles=tk.BooleanVar(value=True)
-        self.labels={}
+        self.entries={}
+        self.entry_status=tk.StringVar(value="")
         self.drag=None
         self.job=None
         self.syncing=False
@@ -257,14 +271,47 @@ class App:
         frame.pack(fill="x",pady=(1,3))
         line=ttk.Frame(frame);line.pack(fill="x")
         ttk.Label(line,text=label).pack(side="left")
-        sv=tk.StringVar()
-        ttk.Label(line,textvariable=sv).pack(side="right")
-        self.labels[key]=(sv,var,unit,0 if step>=1 else (2 if step<.1 else 1))
+        # Eingabefelder und Regler verwenden eine Auflösung von 0,01
+        # (Tastgrad: ganze Prozentpunkte).
+        dec=0 if unit=="%" else 2
+        sv=tk.StringVar(value=fmt(var.get(),dec))
+        ttk.Label(line,text=unit,width=2).pack(side="right",padx=(3,0))
+        entry=ttk.Entry(line,textvariable=sv,width=7,justify="right")
+        entry.pack(side="right")
+        self.entries[key]=entry
+        def sync(*_):
+            sv.set(fmt(var.get(),dec))
+        var.trace_add("write",sync)
+        def apply(value):
+            v=round(max(low,min(high,value)),dec)
+            if abs(var.get()-v)>1e-10:var.set(v)
+            sync()
+            (command or self.schedule)()
+        def commit(event=None):
+            try:
+                v=parse_entry(sv.get(),low,high,dec)
+            except ValueError as exc:
+                self.entry_status.set(label+": "+str(exc))
+                sync()
+                if event is not None and event.keysym=="Return":
+                    entry.selection_range(0,"end")
+                    return "break"
+                return
+            self.entry_status.set("")
+            apply(v)
+            if event is not None and event.keysym=="Return":
+                entry.selection_range(0,"end")
+                return "break"
+        def escape(_):
+            sync();self.entry_status.set("")
+            return "break"
         def change(value):
             if self.syncing:return
-            v=round(float(value)/step)*step
-            if abs(var.get()-v)>1e-9:var.set(v)
-            (command or self.schedule)()
+            self.entry_status.set("")
+            apply(float(value))
+        entry.bind("<Return>",commit)
+        entry.bind("<FocusOut>",commit)
+        entry.bind("<Escape>",escape)
         ttk.Scale(frame,variable=var,from_=low,to=high,command=change).pack(fill="x")
         return frame
 
@@ -309,6 +356,8 @@ class App:
         for label,var in [("Integralfläche",self.showArea),("Mittlere Stromstärke",self.showMean),("Tangente an 𝑄(𝑡)",self.showTangent),("Steigungsdreiecke",self.showTriangles)]:
             ttk.Checkbutton(view,text=label,variable=var,command=self.schedule).pack(anchor="w")
         ttk.Button(view,text="Ausgangszustand",command=self.reset).pack(fill="x",pady=(4,0))
+        ttk.Label(controls,textvariable=self.entry_status,foreground="#a14d16",wraplength=275,justify="left").pack(fill="x")
+        ttk.Label(controls,text="Zahl eingeben und mit Enter bestätigen.",wraplength=275,justify="left").pack(fill="x")
         result=ttk.LabelFrame(controls,text="Auswertung",padding=7)
         result.pack(fill="x",pady=3)
         self.result=tk.StringVar()
@@ -349,6 +398,7 @@ class App:
 
     def reset(self):
         self.syncing=True
+        self.entry_status.set("")
         for var,v in [(self.offset,2),(self.amp,3),(self.period,2.5),(self.duty,50),(self.q0,0),(self.a,1),(self.b,6),(self.cursor,4)]:
             var.set(v)
         self.model.nodes=np.array(DEFAULT_NODES,dtype=float)
@@ -368,8 +418,6 @@ class App:
         self.model.period=self.period.get()
         self.model.duty=self.duty.get()/100
         self.model.q0=self.q0.get()
-        for sv,var,unit,dec in self.labels.values():
-            sv.set(f"{fmt(var.get(),dec)} {unit}")
         a,b,t=self.a.get(),self.b.get(),self.cursor.get()
         avg=self.model.mean(a,b)
         average="— (Δt = 0)" if avg is None else fmt(avg)+" A"
@@ -394,14 +442,14 @@ class App:
                 self.drag=index
                 return
         self.drag="cursor"
-        self.cursor.set(round(float(np.clip(e.xdata,0,TMAX))*20)/20)
+        self.cursor.set(round(float(np.clip(e.xdata,0,TMAX)),2))
         self.schedule()
 
     def move(self,e):
         if self.drag is None or e.inaxes not in self.axes or e.xdata is None:
             return
         if self.drag=="cursor":
-            self.cursor.set(round(float(np.clip(e.xdata,0,TMAX))*20)/20)
+            self.cursor.set(round(float(np.clip(e.xdata,0,TMAX)),2))
         elif e.inaxes==self.axes[0] and e.ydata is not None:
             self.model.nodes[self.drag]=round(float(np.clip(e.ydata,-6,6))*10)/10
         self.schedule()
@@ -413,6 +461,15 @@ class App:
 def tests():
     import unittest
     class Model(unittest.TestCase):
+        def test_entry(self):
+            self.assertEqual(parse_entry("2,35",-5,5,2),2.35)
+            self.assertEqual(parse_entry("-2.35",-5,5,2),-2.35)
+            self.assertEqual(parse_entry(" 0,005 ",-5,5,2),.01)
+            self.assertEqual(parse_entry("55",10,90,0),55)
+            for raw in ("","nan","inf","6","1,2.3","3 A"):
+                with self.assertRaises(ValueError):
+                    parse_entry(raw,-5,5,2)
+
         def test_constant(self):
             m=Current(offset=2)
             self.assertAlmostEqual(m.delta_q(1,6),10)
@@ -474,3 +531,4 @@ if __name__=="__main__":
         root=tk.Tk()
         App(root)
         root.mainloop()
+
