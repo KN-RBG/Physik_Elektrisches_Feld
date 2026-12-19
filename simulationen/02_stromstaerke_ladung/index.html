@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stromstärke und Ladung – Physik Kursstufe</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:#fff;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}main{max-width:1450px;margin:1rem auto;display:grid;grid-template-columns:310px minmax(0,1fr);gap:1rem;padding:0 1rem;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.85rem}fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 .65rem;padding:.5rem .65rem;min-width:0}legend{font-weight:600;padding:0 .25rem}label{display:block;margin:.22rem 0;cursor:pointer}input[type=checkbox]{accent-color:#1765a3;margin:0 .45rem 0 0}input[type=range]{width:100%;accent-color:#1765a3;margin:0;display:block}select,button{font:inherit;border:1px solid #afc2d0;border-radius:5px;color:#19344b;background:#eef5fa;padding:.4rem .6rem;width:100%}button{cursor:pointer;margin-top:.4rem}button:hover{background:#dcebf4}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #1765a3;outline-offset:2px}.row{display:flex;justify-content:space-between;align-items:center;gap:.4rem;font-size:.92rem}output{font-variant-numeric:tabular-nums;white-space:nowrap}h2{font-size:1.08rem;margin:0}.plot-title{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;flex-wrap:wrap;margin:.1rem .15rem 0}.plot-title .formula{font-size:.98rem}.formula{font-family:Georgia,"Times New Roman",serif}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.1;margin:0 .15em}.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .12em .08em}.frac>span:last-child{padding:.08em .12em 0}.over{text-decoration:overline}.plot{width:100%;height:clamp(240px,32vh,385px);display:block;touch-action:none}.keys{display:flex;gap:.5rem 1.1rem;flex-wrap:wrap;align-items:center;font-size:.88rem;margin:.5rem .15rem 0}.key{display:inline-flex;align-items:center;gap:.35rem}.line{display:inline-block;width:25px;border-top:2px dashed currentColor}.purple{color:#8854a1}.orange{color:#db7330}.result{margin:0;display:grid;grid-template-columns:1fr auto;gap:.2rem .4rem;font-size:.91rem}.result dt,.result dd{margin:0}.result dd{text-align:right;font-variant-numeric:tabular-nums}#jumpnote{font-size:.85rem;color:#a14d16;margin:.35rem 0 0}.small{font-size:.85rem;color:#506579;margin:.4rem 0 0}.warning{display:none}[hidden]{display:none!important}.sep{border-top:1px solid var(--border);margin:.5rem 0 .65rem}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:0 .6rem;gap:.6rem}.plot-panel{grid-row:1}.warning{display:block}.plot{height:260px}.panel{padding:.65rem}}
+</style></head>
+<body><header><a href="../../index.html">← Elektrisches Feld</a><h1>Stromstärke und Ladung</h1></header>
+<main><section class="panel" aria-label="Steuerung">
+<fieldset><legend>Stromverlauf</legend><label for="mode">Verlauf</label><select id="mode"><option value="constant">Konstant</option><option value="pulse">Rechteckimpulse</option><option value="sine">Sinusförmig</option><option value="free">Freier Stromverlauf</option></select>
+<div id="offset-row"><label class="row" for="offset"><span><i>I</i><sub>0</sub> (Grundstrom)</span><output id="offset-value"></output></label><input id="offset" type="range" min="-5" max="5" step=".1" value="2"></div>
+<div id="amp-row"><label class="row" for="amp"><span>Amplitude / Impulshöhe</span><output id="amp-value"></output></label><input id="amp" type="range" min="-5" max="5" step=".1" value="3"></div>
+<div id="period-row"><label class="row" for="period"><span>Periodendauer <i>T</i></span><output id="period-value"></output></label><input id="period" type="range" min=".5" max="5" step=".1" value="2.5"></div>
+<div id="duty-row"><label class="row" for="duty">Tastgrad <output id="duty-value"></output></label><input id="duty" type="range" min="10" max="90" step="5" value="50"></div>
+<p class="small" id="free-note" hidden>Blaue Stützpunkte im oberen Diagramm nach oben oder unten ziehen.</p>
+<label class="row" for="q0"><span>Anfangsladung <i>Q</i>(0)</span><output id="q0-value"></output></label><input id="q0" type="range" min="-10" max="10" step=".5" value="0">
+</fieldset>
+<fieldset><legend>Auswertungsintervall</legend>
+<label class="row" for="a"><span><i>t</i><sub>1</sub></span><output id="a-value"></output></label><input id="a" type="range" min="0" max="10" step=".1" value="1">
+<label class="row" for="b"><span><i>t</i><sub>2</sub></span><output id="b-value"></output></label><input id="b" type="range" min="0" max="10" step=".1" value="6">
+<label class="row" for="cursor"><span>Messzeit <i>t</i></span><output id="cursor-value"></output></label><input id="cursor" type="range" min="0" max="10" step=".05" value="4">
+</fieldset>
+<fieldset><legend>Darstellung</legend>
+<label><input id="area" type="checkbox" checked>Integralfläche</label>
+<label><input id="mean" type="checkbox" checked>Mittlere Stromstärke</label>
+<label><input id="tangent" type="checkbox" checked>Tangente an <i>Q</i>(<i>t</i>)</label>
+<label><input id="triangles" type="checkbox" checked>Steigungsdreiecke</label>
+<button id="reset">Ausgangszustand</button></fieldset>
+<fieldset><legend>Auswertung</legend><dl class="result"><dt><i>I</i>(<i>t</i>)</dt><dd id="r-i"></dd><dt><i>Q</i>(<i>t</i>)</dt><dd id="r-q"></dd><dt>Δ<i>t</i></dt><dd id="r-dt"></dd><dt>Δ<i>Q</i></dt><dd id="r-dq"></dd><dt>Mittlerer Strom <i class="over">I</i></dt><dd id="r-mean"></dd></dl><p id="jumpnote" hidden>Stromsprung: Tangente nicht definiert.</p></fieldset>
+</section>
+<section class="panel plot-panel" aria-label="Diagramme">
+<div class="plot-title"><h2>Stromstärke</h2><span class="formula">Δ<i>Q</i> = ∫<sub><i>t</i>₁</sub><sup><i>t</i>₂</sup> <i>I</i>(<i>t</i>) d<i>t</i></span></div>
+<div class="keys"><span class="key purple" id="mean-key"><span class="line"></span><i class="over">I</i></span><span class="key" id="area-key"><span style="color:#1765a3">■ positive Fläche</span> <span style="color:#d97727">■ negative Fläche</span></span></div>
+<canvas id="iplot" class="plot" aria-label="Stromstärke I in Ampere über der Zeit t in Sekunden"></canvas>
+<div class="sep"></div>
+<div class="plot-title"><h2>Ladung</h2><span class="formula"><i>I</i>(<i>t</i>) = <span class="frac"><span>d<i>Q</i></span><span>d<i>t</i></span></span></span></div>
+<div class="keys"><span class="key purple" id="secant-key"><span class="line"></span>Sekante: <span class="formula"><i class="over">I</i> = <span class="frac"><span>Δ<i>Q</i></span><span>Δ<i>t</i></span></span></span></span><span class="key orange" id="tangent-key"><span class="line"></span>Tangente: <span class="formula"><i>I</i>(<i>t</i>) = <span class="frac"><span>d<i>Q</i></span><span>d<i>t</i></span></span> = <span class="frac"><span>Δ<i>Q</i><sub>T</sub></span><span>Δ<i>t</i><sub>T</sub></span></span></span></span></div>
+<canvas id="qplot" class="plot" aria-label="Ladung Q in Coulomb über der Zeit t in Sekunden"></canvas>
+<p class="small">Messzeit durch Klicken oder Ziehen im Diagramm wählen. <i>Q</i>(<i>t</i>) ist die vorzeichenbehaftete Nettoladung.</p>
+<p class="small warning">Für die komfortable Bearbeitung empfiehlt sich ein Computer oder Tablet.</p>
+</section></main>
+<script id="physics">
+"use strict";
+const TMAX=10, DEFAULT_NODES=[0,1,2,2,0,-2,-1,1,3,1,0];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+class Current {
+ constructor(options={}){Object.assign(this,{mode:"constant",offset:2,amp:3,period:2.5,duty:.5,q0:0,nodes:[...DEFAULT_NODES]},options);}
+ i(t){if(this.mode==="constant")return this.offset;if(this.mode==="pulse"){let p=(t/this.period)%1;if(1-p<1e-11)p=0;return this.offset+this.amp*(p<this.duty-1e-11?1:0);}if(this.mode==="sine")return this.offset+this.amp*Math.sin(2*Math.PI*t/this.period);let j=clamp(Math.floor(t),0,9);return this.nodes[j]+(this.nodes[j+1]-this.nodes[j])*(t-j);}
+ integral(t){if(this.mode==="constant")return this.offset*t;if(this.mode==="pulse"){let n=Math.floor(t/this.period+1e-12),r=clamp(t-n*this.period,0,this.period);return this.offset*t+this.amp*(n*this.period*this.duty+Math.min(r,this.period*this.duty));}if(this.mode==="sine"){let w=2*Math.PI/this.period;return this.offset*t+this.amp/w*(1-Math.cos(w*t));}let j=clamp(Math.floor(t),0,9),dt=t-j,sum=0;for(let k=0;k<j;k++)sum+=(this.nodes[k]+this.nodes[k+1])/2;return sum+this.nodes[j]*dt+(this.nodes[j+1]-this.nodes[j])*dt*dt/2;}
+ q(t){return this.q0+this.integral(t);}
+ delta(a,b){return this.integral(b)-this.integral(a);}
+ mean(a,b){return b>a?this.delta(a,b)/(b-a):null;}
+ jump(t){if(this.mode!=="pulse"||Math.abs(this.amp)<1e-12)return false;let p=t/this.period%1;return Math.min(Math.abs(p),Math.abs(p-1),Math.abs(p-this.duty))<1e-8;}
+ segments(a=0,b=10){if(b<=a)return [];let xs=[a,b];if(this.mode==="pulse"){for(let k=Math.floor(a/this.period)-1;k<=Math.ceil(b/this.period)+1;k++)for(let v of [k*this.period,(k+this.duty)*this.period])if(v>a&&v<b)xs.push(v);xs.sort((x,y)=>x-y);return xs.slice(1).map((v,j)=>[[xs[j],this.i((v+xs[j])/2)],[v,this.i((v+xs[j])/2)]]);}
+ if(this.mode==="free"){for(let j=1;j<10;j++)if(j>a&&j<b)xs.push(j);xs.sort((x,y)=>x-y);let zeros=[];for(let j=1;j<xs.length;j++){let u=xs[j-1],v=xs[j],y=this.i(u),z=this.i(v);if(y*z<0)zeros.push(u+(v-u)*(-y)/(z-y));}xs.push(...zeros);}
+ if(this.mode==="sine"){let n=Math.ceil((b-a)*120);for(let j=1;j<n;j++)xs.push(a+(b-a)*j/n);if(Math.abs(this.amp)>1e-12&&Math.abs(this.offset/this.amp)<1){let alpha=Math.asin(-this.offset/this.amp);for(let k=-2;k<=Math.ceil(b/this.period)+2;k++)for(let ang of [alpha+2*Math.PI*k,Math.PI-alpha+2*Math.PI*k]){let t=ang*this.period/(2*Math.PI);if(t>a&&t<b)xs.push(t);}}}
+ return [xs.sort((x,y)=>x-y).map(x=>[x,this.i(x)])];}
+}
+function modelTests(){let n=0;const eq=(a,b,t=1e-7)=>Math.abs(a-b)<t,check=(name,v)=>{if(!v)throw Error(name);n++;};
+ let m=new Current();check("Konstant",eq(m.delta(1,6),10)&&eq(m.mean(1,6),2));m=new Current({offset:-3});check("Negativ",eq(m.delta(0,4),-12));m=new Current({q0:7});check("Anfangsladung",eq(m.q(0),7)&&eq(m.delta(0,2),4));
+ m=new Current({mode:"pulse",offset:-1,amp:4,period:2,duty:.25});check("Rechteckintegral",eq(m.delta(0,10),0)&&eq(m.delta(0,.5),1.5));m=new Current({mode:"pulse",period:2});check("Sprünge",m.jump(1)&&m.jump(2)&&!m.jump(.75)&&eq(m.i(1),m.offset)&&eq(m.i(2),m.offset+m.amp));
+ m=new Current({mode:"sine",offset:0,amp:3,period:2});check("Sinusintegral",eq(m.delta(0,2),0)&&eq(m.delta(0,1),6/Math.PI));m=new Current({mode:"free",nodes:Array.from({length:11},(_,i)=>i)});check("Freie Kurve",eq(m.delta(0,10),50)&&eq(m.delta(0,.5),.125));
+ let modes=["constant","pulse","sine","free"];check("Ableitung",modes.every(mode=>{let m=new Current({mode});return [.37,1.42,3.83,6.31,9.17].every(t=>m.jump(t)||eq((m.q(t+1e-5)-m.q(t-1e-5))/2e-5,m.i(t),1e-6));}));check("Nullintervall",m.mean(2,2)===null&&m.delta(2,2)===0);
+ check("Kurvenintegrale",modes.every(mode=>{let m=new Current({mode,offset:-1,amp:4}),sum=0;for(let seg of m.segments(.12,8.73))for(let j=1;j<seg.length;j++)sum+=(seg[j][0]-seg[j-1][0])*(seg[j][1]+seg[j-1][1])/2;return eq(sum,m.delta(.12,8.73),.001);}));m=new Current({mode:"sine",offset:0,amp:3,period:2});check("Netto vs. Betrag",eq(m.delta(0,2),0)&&m.delta(0,1)>0&&m.delta(1,2)<0);return n;}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),BLUE="#1765a3",GREEN="#14804a",PURPLE="#8854a1",ORANGE="#db7330";
+const fmt=(x,n=2)=>{if(Math.abs(x)<.5*10**(-n))x=0;return x.toFixed(n).replace(".",",");};
+const superscript=n=>String(n).replace(/[-0-9]/g,s=>"⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(s)]);
+function tick(x){if(Math.abs(x)<1e-10)return "0";if(Math.abs(x)>=1e5||Math.abs(x)<.001){let e=Math.floor(Math.log10(Math.abs(x)));return fmt(x/10**e,1)+"·10"+superscript(e);}return Number(x.toPrecision(8)).toString().replace(".",",");}
+const defaults={offset:2,amp:3,period:2.5,duty:50,q0:0,a:1,b:6,cursor:4};
+const units={offset:["A",1],amp:["A",1],period:["s",1],duty:["%",0],q0:["C",1],a:["s",1],b:["s",1],cursor:["s",2]};
+let nodes=[...DEFAULT_NODES],model=new Current(),frame=0;
+const val=k=>Number($(k).value),checked=k=>$(k).checked;
+function line(c,pts,color,width=1,dash=[]){if(!pts.length)return;c.beginPath();c.setLineDash(dash);c.strokeStyle=color;c.lineWidth=width;pts.forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([]);}
+function dot(c,x,y,color,r=4){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle="white";c.lineWidth=.8;c.stroke();}
+function niceStep(span){let raw=span/5,p=10**Math.floor(Math.log10(raw));return [1,2,2.5,5,10].find(v=>v*p>=raw)*p;}
+function plot(canvas,min,max,label,paint){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;let dpr=window.devicePixelRatio||1;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);let c=canvas.getContext("2d");c.scale(canvas.width/w,canvas.height/h);let l=56,r=w-17,top=12,bottom=h-43;
+ const X=t=>l+(r-l)*t/10,Y=q=>bottom-(bottom-top)*(q-min)/(max-min);
+ canvas.coords={l,r,top,bottom,X,Y,min,max};
+ c.fillStyle="#fff";c.fillRect(0,0,w,h);c.font="12px system-ui";c.fillStyle="#344550";c.textAlign="center";c.textBaseline="top";
+ for(let t=0;t<=10;t+=2){line(c,[[X(t),top],[X(t),bottom]],"#dce4e8");c.fillText(String(t),X(t),bottom+6);}
+ let step=niceStep(max-min);c.textAlign="right";c.textBaseline="middle";
+ for(let q=Math.ceil(min/step)*step;q<=max+step*1e-8;q+=step){line(c,[[l,Y(q)],[r,Y(q)]],Math.abs(q)<1e-10?"#9ba9b0":"#dce4e8");c.fillText(tick(q),l-7,Y(q));}
+ c.strokeStyle="#70828f";c.lineWidth=1;c.strokeRect(l,top,r-l,bottom-top);
+ c.font="15px system-ui";c.textAlign="center";c.textBaseline="middle";c.fillText("𝑡 / s",(l+r)/2,h-13);c.save();c.translate(13,(top+bottom)/2);c.rotate(-Math.PI/2);c.fillText(label,0,0);c.restore();
+ c.save();c.beginPath();c.rect(l,top,r-l,bottom-top);c.clip();paint(c,X,Y,l,r,top,bottom);c.restore();}
+function padded(values,minimum=.5,f=.17){let lo=Math.min(0,...values),hi=Math.max(0,...values),p=Math.max(minimum,f*(hi-lo));return [lo-p,hi+p];}
+function shade(c,segments,X,Y){for(let seg of segments){let group=[],sign=null;function fill(){if(group.length<2)return;c.fillStyle=sign>=0?"rgba(23,101,163,.22)":"rgba(219,115,48,.22)";c.beginPath();c.moveTo(X(group[0][0]),Y(0));for(let [t,i] of group)c.lineTo(X(t),Y(i));c.lineTo(X(group[group.length-1][0]),Y(0));c.closePath();c.fill();}for(let j=1;j<seg.length;j++){let [t0,i0]=seg[j-1],[t1,i1]=seg[j];let chunks=[[t0,i0,t1,i1]];if(i0*i1<0){let z=t0+(t1-t0)*(-i0)/(i1-i0);chunks=[[t0,i0,z,0],[z,0,t1,i1]];}for(let [u,y,v,z] of chunks){let st=y+z>=0?1:-1;if(sign!==st){fill();group=[[u,y]];sign=st;}if(!group.length)group.push([u,y]);group.push([v,z]);}}fill();}}
+function triangle(c,X,Y,l,r,top,bottom,x0,y0,x1,y1,color,tangent){if(x1<=x0)return;let yy=tangent?y1:y0,xx=tangent?x0:x1,zero=Math.abs(y1-y0)<1e-10;line(c,[[X(x0),Y(yy)],[X(x1),Y(yy)]],color,1.4,[5,3]);if(!zero)line(c,[[X(xx),Y(y0)],[X(xx),Y(y1)]],color,1.4,[5,3]);let up=tangent?y1>=y0:y1<y0;
+ function label(s,x,y,align){c.font="13px system-ui";c.textAlign="center";c.textBaseline="middle";let parts=s.split("_T"),sub=parts.length>1,sw=c.measureText(parts.join("")).width+(sub?7:0);x=clamp(x+(align||0)*(sw/2+6),l+sw/2+2,r-sw/2-2);y=clamp(y,top+9,bottom-9);c.fillStyle="rgba(255,255,255,.9)";c.fillRect(x-sw/2-2,y-8,sw+4,16);c.fillStyle=color;if(sub){c.textAlign="left";let start=x-sw/2;c.fillText(parts[0],start,y);let w0=c.measureText(parts[0]).width;c.font="9px system-ui";c.fillText("T",start+w0,y+4);c.font="13px system-ui";c.fillText(parts[1],start+w0+7,y);}else c.fillText(s,x,y);}
+ label(tangent?"Δ𝑡_T":"Δ𝑡",X((x0+x1)/2),Y(yy)+(up?-12:12));let right=xx<9.35&&!(tangent&&xx>.65);label((tangent?"Δ𝑄_T":"Δ𝑄")+(zero?" = 0":""),X(xx),Y((y0+y1)/2)+(zero?(up?12:-12):0),right?1:-1);}
+function redraw(){frame=0;const mode=$("mode").value;model=new Current({mode,offset:val("offset"),amp:val("amp"),period:val("period"),duty:val("duty")/100,q0:val("q0"),nodes});
+ for(const [k,[u,n]] of Object.entries(units))$(k+"-value").textContent=fmt(val(k),n)+" "+u;
+ $("offset-row").hidden=mode==="free";$("amp-row").hidden=$("period-row").hidden=mode==="free"||mode==="constant";$("duty-row").hidden=mode!=="pulse";$("free-note").hidden=mode!=="free";
+ const a=val("a"),b=val("b"),t=val("cursor"),mean=model.mean(a,b),i=model.i(t),q=model.q(t),jump=model.jump(t);
+ const area=checked("area"),showMean=checked("mean")&&b>a,showTangent=checked("tangent")&&!jump,tri=checked("triangles");
+ $("r-i").textContent=fmt(i)+" A";$("r-q").textContent=fmt(q)+" C";$("r-dt").textContent=fmt(b-a)+" s";$("r-dq").textContent=fmt(model.delta(a,b))+" C";$("r-mean").textContent=mean===null?"— (Δt = 0)":fmt(mean)+" A";$("jumpnote").hidden=!jump;$("mean-key").hidden=$("secant-key").hidden=!showMean;$("area-key").hidden=!area;$("tangent-key").hidden=!showTangent;
+ let segments=model.segments(),irange=mode==="free"?[-6.7,6.7]:padded(segments.flat().map(p=>p[1]),.7);
+ function guides(c,X,Y,l,r,top,bottom){if(area||checked("mean"))for(let v of [a,b])line(c,[[X(v),top],[X(v),bottom]],"#8495a2",1,[2,3]);line(c,[[X(t),top],[X(t),bottom]],"#a4adaf",1,[5,4]);}
+ plot($("iplot"),...irange,"𝐼 / A",(c,X,Y,l,r,top,bottom)=>{if(area)shade(c,model.segments(a,b),X,Y);guides(c,X,Y,l,r,top,bottom);let last=null;for(let seg of segments){let path=seg.map(([x,y])=>[X(x),Y(y)]);if(last)line(c,[last,path[0]],BLUE,2);line(c,path,BLUE,2.3);last=path[path.length-1];}if(showMean)line(c,[[X(a),Y(mean)],[X(b),Y(mean)]],PURPLE,2,[7,4]);if(mode==="free")nodes.forEach((v,j)=>dot(c,X(j),Y(v),BLUE,5));dot(c,X(t),Y(i),BLUE,4.5);});
+ let qs=Array.from({length:1501},(_,j)=>[j/150,model.q(j/150)]);let tx0=Math.max(0,t-1.6),tx1=Math.min(10,t+1.6);let v=qs.map(p=>p[1]);if(showTangent)v.push(q+i*(tx0-t),q+i*(tx1-t));let qr=padded(v,.05,.16);
+ plot($("qplot"),...qr,"𝑄 / C",(c,X,Y,l,r,top,bottom)=>{guides(c,X,Y,l,r,top,bottom);line(c,qs.map(([x,y])=>[X(x),Y(y)]),GREEN,2.3);if(showMean){let qa=model.q(a),qb=model.q(b);line(c,[[X(a),Y(qa)],[X(b),Y(qb)]],PURPLE,1.7,[2,3]);dot(c,X(a),Y(qa),PURPLE,3.5);dot(c,X(b),Y(qb),PURPLE,3.5);if(tri)triangle(c,X,Y,l,r,top,bottom,a,qa,b,qb,PURPLE,false);}if(showTangent){line(c,[[X(tx0),Y(q+i*(tx0-t))],[X(tx1),Y(q+i*(tx1-t))]],ORANGE,1.7,[6,4]);if(tri){let u=Math.max(0,t-.75),v=Math.min(10,t+.75);triangle(c,X,Y,l,r,top,bottom,u,q+i*(u-t),v,q+i*(v-t),ORANGE,true);}}dot(c,X(t),Y(q),GREEN,4.5);});
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(redraw);}
+for(let k of Object.keys(defaults))$(k).addEventListener("input",()=>{if(val("a")>val("b")){if(k==="a")$("b").value=val("a");else if(k==="b")$("a").value=val("b");}schedule();});
+for(let k of ["mode","area","mean","tangent","triangles"])$(k).addEventListener("change",schedule);
+$("reset").onclick=()=>{for(const [k,v] of Object.entries(defaults))$(k).value=v;for(let k of ["area","mean","tangent","triangles"])$(k).checked=true;nodes=[...DEFAULT_NODES];schedule();};
+for(let id of ["iplot","qplot"]){let canvas=$(id),drag=null;function pos(e){let rect=canvas.getBoundingClientRect();return [e.clientX-rect.left,e.clientY-rect.top];}
+function change(e){let p=canvas.coords;if(!p)return;let [x,y]=pos(e);if(drag==="cursor")$("cursor").value=clamp(Math.round((x-p.l)/(p.r-p.l)*10*20)/20,0,10);else if(drag!==null){nodes[drag]=Math.round(clamp(p.max-(y-p.top)/(p.bottom-p.top)*(p.max-p.min),-6,6)*10)/10;}schedule();}
+canvas.addEventListener("pointerdown",e=>{if(e.button!==0)return;let p=canvas.coords;if(!p)return;let [x,y]=pos(e);if(x<p.l-8||x>p.r+8||y<p.top-8||y>p.bottom+8)return;drag="cursor";if(id==="iplot"&&$("mode").value==="free"){let j=clamp(Math.round((x-p.l)/(p.r-p.l)*10),0,10);if(Math.hypot(x-p.X(j),y-p.Y(nodes[j]))<15)drag=j;}canvas.setPointerCapture(e.pointerId);if(drag==="cursor")change(e);e.preventDefault();});
+canvas.addEventListener("pointermove",e=>{if(drag!==null)change(e);});for(let evt of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(evt,()=>{drag=null;});
+}
+new ResizeObserver(schedule).observe($("iplot"));new ResizeObserver(schedule).observe($("qplot"));
+console.info("Modelltests bestanden:",modelTests());redraw();
+</script></body></html>
