@@ -1,6 +1,6 @@
 # Physikalische Simulationen
 
-Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und `index.html`. Entwicklung: Python → praktische Prüfung → HTML → Vergleich und Freigabe.
+Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und HTML-Startdatei (`simulation.html` bzw. `index.html`). Entwicklung: Python → praktische Prüfung → HTML → Vergleich und Freigabe.
 
 - [01 Elektrische Feldlinien](01_elektrische_feldlinien/README.md)
 - [02 Stromstärke und Ladung](02_stromstaerke_ladung/README.md) (Python und HTML verfügbar)
@@ -9,7 +9,7 @@ Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und `index.ht
 - [05 Elektrische Spannung und Überführungsarbeit](05_spannung_ueberfuehrungsarbeit/README.md) (Python und HTML verfügbar)
 - [06 Potenzial, Äquipotenziallinien und Potenzialsonden](06_potenzial_aequipotenzial/README.md) (Python und HTML verfügbar)
 - [07 Potenziale und Spannungen in Schaltungen](07_potenziale_schaltungen/README.md) (Python und HTML verfügbar; HTML freigegeben)
-- [08 Flächenladungsdichte und Feldstärke im Kondensator](08_flaechenladungsdichte/README.md) (Python verfügbar; HTML folgt)
+- [08 Flächenladungsdichte und Feldstärke im Kondensator](08_flaechenladungsdichte/README.md) (Python und HTML verfügbar)
 
 Die Entwicklungs- und Unterrichtsreihenfolge sind im Projektplan festgehalten. Die bestehende ID 01 bleibt erhalten.
 
