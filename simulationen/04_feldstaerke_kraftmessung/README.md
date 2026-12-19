@@ -2,6 +2,10 @@
 
 Kapitel 1.8 des Unterrichtsskripts, Kursstufe.
 
+## HTML
+
+[Browser-Simulation starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/04_feldstaerke_kraftmessung/). Eigenständige HTML-Datei ohne externe Bibliotheken.
+
 ## Python
 
 [Python-Datei herunterladen](feldstaerke_kraft.py). Benötigt Python 3, NumPy, Matplotlib und Tkinter. Start: `python feldstaerke_kraft.py`.
@@ -21,4 +25,4 @@ Modellgrenzen: Punktladungsnäherung für die Kugel; keine Rückwirkung auf die 
 
 ## Status
 
-Python implementiert; elf automatisierte Modell- und Eingabetests bestanden (`python feldstaerke_kraft.py --test`), statische Darstellungen geprüft. Interaktiver GUI-Praxistest und HTML-Version offen. Kein CSV-Export gemäß Projektstandard.
+Python implementiert; elf automatisierte Modell- und Eingabetests bestanden (`python feldstaerke_kraft.py --test`), statische Darstellungen geprüft. HTML implementiert; elf Modell-/Eingabetests sowie simulierte DOM-Bedienprüfungen bestanden; 80 numerische Python/HTML-Vergleichsfälle mit einer maximalen Abweichung unter 10⁻⁹. Browser-Praxistest des veröffentlichten Stands offen. Kein CSV-Export gemäß Projektstandard.
