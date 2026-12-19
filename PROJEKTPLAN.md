@@ -10,7 +10,7 @@ Stand: 18.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 |---|---|---|---|---|---|
 | 02 | 1.2 | 1-30–1-31 | Stromstärke und Ladung | Konstante, pulsierende und frei veränderliche Ströme; I(t), Q(t); vorzeichenbehaftete Fläche unter I(t), mittlere und momentane Stromstärke, Tangente an Q(t). | Python und HTML implementiert; je 11 Modelltests bestanden; HTML-Praxistest offen |
 | 01 | 1.4–1.6 | 1-34–1-39 | Elektrische Feldlinien | Vorhandene Version als Grundlage. Einzelne Punktladungen, gleich- und ungleichnamige Ladungen, verschiedene Beträge, Plattenkondensator, Punktladung und leitende Platte; Richtung und Dichte; Sondierung mit Kraftvektor; Feldlinien sind keine allgemeinen Teilchenbahnen. | Python und HTML vom Nutzer freigegeben; Browserprüfung erfolgreich (Cache-Problem behoben) |
-| 03 | 1.7 | 1-40 | Leiter, Influenz und elektrische Abschirmung | Isolierter Hohlraumleiter ohne Innenladung, Umverteilung von Oberflächenladungen, Feldüberlagerung und feldfreie Hohlräume im elektrostatischen Gleichgewicht; Modellvergleich mit stromdurchflossenem ohmschem Leiter (Feld im Inneren). | Geplant |
+| 03 | 1.7 | 1-40 | Leiter, Influenz und elektrische Abschirmung | Isolierter Hohlraumleiter ohne Innenladung, Umverteilung von Oberflächenladungen, Feldüberlagerung und feldfreie Hohlräume im elektrostatischen Gleichgewicht; Modellvergleich mit stromdurchflossenem ohmschem Leiter (Feld im Inneren). | Python implementiert – 11 Modell- und Eingabetests bestanden; statische Diagramme geprüft; GUI-Praxistest offen |
 | 04 | 1.8 | 1-41–1-44 | Elektrische Feldstärke und Kraftmessung | Ausgelenktes geladenes Pendel im Kondensator, verschiebbare Feldquelle, Randfeld, Kräfteparallelogramm, F_el = qE, exakte sowie Kleinwinkelnäherung; F(q)- und s(q)-Diagramme. | Geplant |
 | 05 | 1.9 | 1-45–1-51 | Elektrische Spannung und Überführungsarbeit | U = ΔW/q; Arbeit entlang unterschiedlicher Wege zwischen zwei Punkten im elektrostatischen Feld, Vorzeichen bei ±q, U = Ed im homogenen Feld; Auseinanderziehen geladener Platten bei Q konstant gegenüber U konstant; optional Gewitter-Kontext als Anwendungsaufgabe. | Geplant |
 | 06 | 1.10 | 1-52–1-54 | Potenzial, Äquipotenziallinien und Potenzialsonden | Idealisierte Flammensonde und Wasserwannen-Analogie; eine Sonde mit frei wählbarem Bezugspunkt oder zwei unabhängig bewegliche Sonden; φ(x)-Diagramm, Äquipotenziallinien, U_AB = φ_B − φ_A mit eindeutig definierter Messrichtung. | Geplant |
@@ -107,5 +107,5 @@ Zurückgestellt. Physikalische Modell-Simulationen der Praktikumsthemen sind Bes
 
 ## Nächster Schritt
 
-1. HTML-Version 02 – Stromstärke und Ladung praktisch testen und freigeben; danach Simulation 03 beginnen.
+1. Python-Version 03 – Leiter, Influenz und elektrische Abschirmung praktisch testen und freigeben; anschließend HTML erstellen. HTML-Praxistest von 02 bleibt offen.
 2. GitHub Pages aktivieren bzw. Veröffentlichung prüfen; zentrale Portalverlinkung und QR-Codes nach Freigabe aktualisieren, alte URLs erhalten.
