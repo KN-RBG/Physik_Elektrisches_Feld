@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flächenladungsdichte und Feldstärke – Physik Kursstufe</title><style>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Plattenkondensator – Ladung, Feldstärke und Kapazität</title><style>
 
 :root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:#fff;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}main{max-width:1530px;margin:1rem auto;display:grid;grid-template-columns:335px minmax(0,1fr);gap:1rem;padding:0 1rem;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.85rem;min-width:0}fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 .65rem;padding:.5rem .65rem;min-width:0}legend{font-weight:600;padding:0 .25rem}label{display:block;margin:.25rem 0;cursor:pointer}input[type=checkbox],input[type=radio]{accent-color:#1765a3;margin:0 .4rem 0 0}input[type=range]{width:100%;accent-color:#1765a3;margin:0;display:block}button,select{font:inherit;border:1px solid #afc2d0;border-radius:5px;color:#19344b;background:#eef5fa;padding:.4rem .6rem;width:100%;cursor:pointer;margin-top:.4rem}select{background:white;margin-top:.15rem;min-width:0}button:hover{background:#dcebf4}button:focus-visible,input:focus-visible,select:focus-visible,.node:focus-visible{outline:2px solid #1765a3;outline-offset:2px}.row{display:flex;justify-content:space-between;align-items:center;gap:.45rem;font-size:.92rem}.row select{width:auto}.num{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}.num input,input.answer{width:4.7rem;padding:.18rem .3rem;border:1px solid #afc2d0;border-radius:4px;font:inherit;color:#19344b;text-align:right;font-variant-numeric:tabular-nums;background:#fff}.num .unit{min-width:2.4em;font-size:.86rem}h2{font-size:1.1rem;margin:0 0 .55rem}.small{font-size:.84rem;color:#506579;margin:.4rem 0 0}[hidden]{display:none!important}.note{font-size:.88rem;margin:.75rem 0 0;color:#506579}.plot svg{display:block;width:100%;height:auto}.plot{padding:.75rem;margin-top:.8rem}.status{color:#a14d16;font-size:.85rem}.control{margin:.4rem 0 .65rem}.warning{display:none}.formula{font-size:1.3rem;font-weight:600;line-height:1.6;margin:0 0 .5rem;font-variant-numeric:tabular-nums}sub{font-size:.72em;vertical-align:-.28em;line-height:0}svg text{font-family:system-ui,sans-serif;fill:#253d50;font-size:13px}svg text.axis-label{font-size:14px}svg text.annotation{font-size:12px}svg .grid{stroke:#dbe4eb;stroke-width:1}svg .axis{stroke:#94a6b2;stroke-width:1}svg .border{stroke:#8196a6;fill:none}svg .curve{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.blue{color:#1765a3}.red{color:#c83d42}.green{color:#14804a}.purple{color:#8854a1}.node{cursor:pointer;outline:none}.node:hover .hit,.node:focus-visible .hit{stroke:#87949d;stroke-width:1.5}.buttons{display:flex;gap:.4rem}.buttons button{flex:1;min-width:0;font-size:.85rem}.summary{font-variant-numeric:tabular-nums}.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem .9rem;border-top:1px solid var(--border);padding-top:.6rem}.readouts .title{font-size:.9rem}.readouts .value{font-size:1.1rem;font-weight:600}.currents{margin-top:.65rem}.legend-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1rem;font-size:.84rem}.legend-row span:before{content:"";display:inline-block;width:.7em;height:.7em;border:2px solid currentColor;border-radius:50%;margin-right:.3em}.legend-row .route:before{border-radius:2px;background:#d6c5e2;border:none;width:1em}.route-result{font-size:.95rem;font-weight:600;margin:.35rem 0 0}.scroll-plot{overflow-x:auto}.scroll-plot svg{min-width:480px}
 @media(max-width:1100px){main{grid-template-columns:300px minmax(0,1fr)}.formula{font-size:1.15rem}}
@@ -9,32 +9,36 @@
 @media(max-width:1050px){.readouts.sample{grid-template-columns:repeat(2,minmax(0,1fr))}.readouts .title{min-height:0}.topplots{grid-template-columns:1fr}.topplots svg{max-height:300px}}
 @media(max-width:720px){.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.topplots .plot svg{max-height:none}.readouts .value{white-space:normal}}
 .orange{color:#d97727}.readouts .value{font-size:1.04rem}.readouts.sample .value{white-space:normal}
+
+#compare-controls .control{margin:.25rem 0 .45rem} #compare-controls label{font-size:.92rem}
 </style></head><body>
-<header><a href="../../index.html">← Elektrisches Feld</a><h1>Flächenladungsdichte und Feldstärke im Kondensator</h1></header>
+<header><a href="../../index.html">← Elektrisches Feld</a><h1>Plattenkondensator – Ladung, Feldstärke und Kapazität</h1></header>
 <main><section class="panel" aria-label="Steuerung">
 <fieldset><legend>Untersuchung</legend><label class="small" for="mode">Versuch auswählen</label><select id="mode"></select><p class="mode-explanation" id="constant"></p></fieldset>
-<fieldset><legend>Kondensator</legend><div id="parameters"></div></fieldset>
+<fieldset><legend id="primary-legend">Kondensator</legend><div id="parameters"></div></fieldset>
+<fieldset id="compare-controls" hidden><legend>Weitere Kondensatoren</legend><label class="green"><input type="checkbox" id="enabled2" checked>Kondensator 2 anzeigen</label><div id="compare2"></div><label class="purple"><input type="checkbox" id="enabled3" checked>Kondensator 3 anzeigen</label><div id="compare3"></div></fieldset>
 <fieldset id="sample-controls"><legend>Ladungslöffel</legend><div id="sampler"></div><p class="small">Position auch direkt auf der Platte wählbar.</p></fieldset>
-<fieldset><legend>Darstellung und Auswertung</legend><p class="small">Platte (Draufsicht)</p><div class="row"><label class="red"><input type="radio" name="plate" value="1" checked>positiv</label><label class="blue"><input type="radio" name="plate" value="-1">negativ</label></div>
-<label><input id="field" type="checkbox" checked>Feldlinien anzeigen</label><label><input id="charges" type="checkbox" checked>Ladungszeichen anzeigen</label>
-<label><input id="reveal" type="checkbox">Quotient / Produkt anzeigen</label><p class="quotient" id="quotient" hidden></p>
+<fieldset><legend>Darstellung und Auswertung</legend><div id="normal-display"><p class="small">Platte (Draufsicht)</p><div class="row"><label class="red"><input type="radio" name="plate" value="1" checked>positiv</label><label class="blue"><input type="radio" name="plate" value="-1">negativ</label></div>
+<label><input id="field" type="checkbox" checked>Feldlinien anzeigen</label><label><input id="charges" type="checkbox" checked>Ladungszeichen anzeigen</label></div>
+<label><input id="reveal" type="checkbox"><span id="reveal-text">Quotient / Produkt anzeigen</span></label><p class="quotient" id="quotient" hidden></p>
 <button id="reset">Ausgangszustand</button><p class="status" id="status" role="status" hidden></p></fieldset>
 <p class="small warning">Für eine gleichzeitige Ansicht aller Diagramme empfiehlt sich ein größerer Bildschirm.</p>
 </section>
 <section class="display" aria-label="Auswertung und Diagramme">
 <div class="panel summary"><div class="readouts sample" id="readouts"></div></div>
-<div class="topplots"><div class="panel plot"><h2>Kondensator (Seitenansicht)</h2><svg id="side" viewBox="0 0 400 255" role="img" aria-label="Seitenansicht des Plattenkondensators"></svg><p class="short-note">Abstand und Feldlinienzahl schematisch</p></div>
-<div class="panel plot"><h2>Plattenfläche (Draufsicht)</h2><svg id="front" viewBox="0 0 400 255" role="img" aria-label="Plattenfläche mit Ladungslöffel"></svg><p class="short-note">Ladungszeichen qualitativ, keine Teilchenzählung</p></div></div>
+<div class="topplots"><div class="panel plot"><h2 id="side-title">Kondensator (Seitenansicht)</h2><svg id="side" viewBox="0 0 400 255" role="img" aria-label="Seitenansicht des Plattenkondensators"></svg><p class="short-note" id="side-note">Abstand und Feldlinienzahl schematisch</p></div>
+<div class="panel plot"><h2 id="front-title">Plattenfläche (Draufsicht)</h2><svg id="front" viewBox="0 0 400 255" role="img" aria-label="Plattenfläche mit Ladungslöffel"></svg><p class="short-note" id="front-note">Ladungszeichen qualitativ, keine Teilchenzählung</p></div></div>
 <div class="panel plot"><h2 id="graph-title"></h2><div class="scroll-plot"><svg id="graph" viewBox="0 0 760 280" role="img" aria-label="Abhängigkeitsdiagramm"></svg></div></div>
 <p class="note" id="note"></p>
 </section></main>
 <script>
 "use strict";
 const EPS0=8.8541878128e-12,BLUE="#1765a3",RED="#c83d42",GREEN="#14804a",PURPLE="#8854a1",ORANGE="#d97727",INK="#344550",GRAY="#87949d";
-const DEFAULT={area:500,voltage:100,gap:4,sample:5,sx:50,sy:50,plate:1};
-const LIMITS={area:[50,600,1],voltage:[0,250,1],gap:[1,10,.1],sample:[1,25,.1],sx:[0,100,1],sy:[0,100,1]};
-const MODES=["1 · Ladungsentnahme","2 · Fläche und Ladung","3 · Spannung und Ladung","4 · Abstand und Ladung","5 · Kehrwert des Plattenabstands","6 · Flächenladungsdichte und Feldstärke"];
-const CONSTANTS=["Verändere die Position bei gleicher Teilfläche.","Verändere A; U und d bleiben auf der Kurve konstant.","Verändere U; A und d bleiben auf der Kurve konstant.","Verändere d; A und U bleiben auf der Kurve konstant.","Verändere d; A und U bleiben auf der Kurve konstant.","Verändere U oder d, um E zu variieren."];
+const DEFAULT={area:500,voltage:100,gap:4,sample:5,sx:50,sy:50,plate:1,area2:250,gap2:4,area3:500,gap3:2};
+const COMPARE_COLORS=[BLUE,GREEN,PURPLE];
+const LIMITS={area2:[50,600,1],gap2:[1,10,.1],area3:[50,600,1],gap3:[1,10,.1],area:[50,600,1],voltage:[0,250,1],gap:[1,10,.1],sample:[1,25,.1],sx:[0,100,1],sy:[0,100,1]};
+const MODES=["1 · Ladungsentnahme","2 · Fläche und Ladung","3 · Spannung und Ladung","4 · Abstand und Ladung","5 · Kehrwert des Plattenabstands","6 · Flächenladungsdichte und Feldstärke","7 · Kapazität – Kondensatoren vergleichen"];
+const CONSTANTS=["Verändere die Position bei gleicher Teilfläche.","Verändere A; U und d bleiben auf der Kurve konstant.","Verändere U; A und d bleiben auf der Kurve konstant.","Verändere d; A und U bleiben auf der Kurve konstant.","Verändere d; A und U bleiben auf der Kurve konstant.","Verändere U oder d, um E zu variieren.","Vergleiche bei gemeinsamer Spannung die Steigungen für unterschiedliche Geometrien."];
 const NOTES=[
  "Der Ladungslöffel nimmt in diesem Modell eine gleich große Teilfläche ab. Im homogenen Feld ist der Messwert unabhängig von der Position; die gewählte Platte bestimmt das Vorzeichen. Jede Messung bezieht sich auf den unveränderten Ausgangszustand.",
  "Verändere die Fläche bei gleichbleibender Spannung und gleichbleibendem Abstand. Vergleiche die Ladung einer Platte.",
@@ -56,6 +60,9 @@ function calculate(m){
  const side=Math.sqrt(m.area),half=Math.sqrt(m.sample)/2;
  return {...m,E,sigma,Q,Qn,sn,Ek,Q0,eps,center:[half+(side-2*half)*m.sx/100,half+(side-2*half)*m.sy/100]};
 }
+function comparison(m,enabled=[true,true]){
+  return [m,{...m,area:m.area2,gap:m.gap2},{...m,area:m.area3,gap:m.gap3}].map((n,j)=>({i:j+1,area:n.area,gap:n.gap,voltage:n.voltage,Cpf:EPS0*n.area*1e-4/(n.gap*1e-3)*1e12,Qn:calculate(n).Qn,color:COMPARE_COLORS[j]})).filter((n,j)=>j===0||enabled[j-1]);
+}
 function graph(m,mode){
  const c=calculate(m);let x,y,xm,ym;
  if(mode===0){x=lin(0,100,201);y=x.map(()=>c.Q0);xm=m.sx;ym=c.Q0;}
@@ -73,10 +80,10 @@ function positionFromPoint(m,x,y){
  const L=Math.sqrt(m.area),P=Math.sqrt(m.sample),offset=(Math.sqrt(600)-L)/2;
  return [Math.round(clamp((x-offset-P/2)/(L-P)*100,0,100)),Math.round(clamp((y-offset-P/2)/(L-P)*100,0,100))];
 }
-if(typeof module!=="undefined")module.exports={EPS0,DEFAULT,LIMITS,calculate,graph,quotient,positionFromPoint,parse,fmt};
+if(typeof module!=="undefined")module.exports={EPS0,DEFAULT,LIMITS,calculate,graph,quotient,positionFromPoint,parse,fmt,comparison};
 const $=id=>document.getElementById(id);
 let m={...DEFAULT},mode=0,drag=false,job=0;
-const SPECS={area:["Plattenfläche <i>A</i>","cm<sup>2</sup>"],voltage:["Spannung <i>U</i>","V"],gap:["Plattenabstand <i>d</i>","mm"],sample:["Teilfläche <i>A</i>′","cm<sup>2</sup>"],sx:["Position <i>x</i>","%"],sy:["Position <i>y</i>","%"]};
+const SPECS={area2:["Fläche <i>A</i><sub>2</sub>","cm<sup>2</sup>"],gap2:["Abstand <i>d</i><sub>2</sub>","mm"],area3:["Fläche <i>A</i><sub>3</sub>","cm<sup>2</sup>"],gap3:["Abstand <i>d</i><sub>3</sub>","mm"],area:["Plattenfläche <i>A</i>","cm<sup>2</sup>"],voltage:["Spannung <i>U</i>","V"],gap:["Plattenabstand <i>d</i>","mm"],sample:["Teilfläche <i>A</i>′","cm<sup>2</sup>"],sx:["Position <i>x</i>","%"],sy:["Position <i>y</i>","%"]};
 const GRAPH_TITLES=["Ladungsentnahme bei unterschiedlichen Positionen","Fläche und Ladung","Spannung und Ladung","Plattenabstand und Ladung","Kehrwert des Plattenabstands und Ladung","Flächenladungsdichte und Feldstärke"];
 const smath=s=>'<tspan font-style="italic">'+s+'</tspan>';
 const subscript=s=>'<tspan font-size="9" baseline-shift="sub">'+s+'</tspan>';
@@ -100,7 +107,7 @@ function sync(key){$(key+"-range").value=m[key];$(key+"-num").value=fmt(m[key],L
 function schedule(){if(job)return;job=requestAnimationFrame(()=>{job=0;draw();});}
 function initControls(){
  for(const [key,[lo,hi,step]] of Object.entries(LIMITS)){
-  const [title,unit]=SPECS[key],parent=["sample","sx","sy"].includes(key)?$("sampler"):$("parameters"),el=document.createElement("div");el.className="control";
+  const [title,unit]=SPECS[key],parent=["sample","sx","sy"].includes(key)?$("sampler"):key.endsWith("2")?$("compare2"):key.endsWith("3")?$("compare3"):$("parameters"),el=document.createElement("div");el.className="control";
   el.innerHTML='<div class="row"><label for="'+key+'-range">'+title+'</label><span class="num"><input id="'+key+'-num" inputmode="decimal" aria-label="'+title.replace(/<[^>]+>/g,"")+' in '+unit.replace(/<[^>]+>/g,"")+'"><span class="unit">'+unit+'</span></span></div><input id="'+key+'-range" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'">';
   parent.append(el);const range=$(key+"-range"),num=$(key+"-num");
   range.addEventListener("input",()=>{m[key]=Number(range.value);sync(key);status();schedule();});
@@ -170,9 +177,48 @@ function quotientHtml(c){
  if(mode<=4)return '<i>Q</i> · <i>d</i> = '+fmt(q,2)+' nC·mm';
  return '<i>ε</i><sub>0</sub> = <i>σ</i>/<i>E</i> = '+(q===null?'nicht bestimmt (<i>E</i> = 0)':fmt(q*1e12,3)+' · 10<sup>−12</sup> C/(V·m)');
 }
+function drawComparison(){
+ const models=comparison(m,[$("enabled2").checked,$("enabled3").checked]);
+ let side="",front=txt([200,25],smath("C")+" = "+smath("ε")+subscript("0")+smath("A")+"/"+smath("d"),"middle",'style="font-size:19px"');
+ front+=txt([20,72],"Kondensator","start")+txt([235,72],smath("C")+" / pF","end")+txt([380,72],smath("Q")+" / nC","end")+line([20,88],[380,88],GRAY,1);
+ models.forEach((n,j)=>{
+  const x=(n.i-.5)*400/3,w=108*Math.sqrt(n.area/600),d=28+80*(n.gap-1)/9,cy=104;
+  side+=txt([x,20],"Kondensator "+n.i,"middle",'style="font-size:12px;fill:'+n.color+';font-weight:bold"');
+  side+=line([x-w/2,cy-d/2],[x+w/2,cy-d/2],RED,5)+line([x-w/2,cy+d/2],[x+w/2,cy+d/2],BLUE,5);
+  side+=txt([x,190],smath("A")+subscript(n.i)+" = "+fmt(n.area,0)+" cm"+superscript("2"),"middle",'style="font-size:12px"')+txt([x,213],smath("d")+subscript(n.i)+" = "+fmt(n.gap,1)+" mm","middle",'style="font-size:12px"');
+  const y=114+j*40,sty='style="fill:'+n.color+';font-size:15px"';
+  front+=txt([20,y],smath("C")+subscript(n.i),"start",sty)+txt([235,y],fmt(n.Cpf,2),"end",sty)+txt([380,y],fmt(n.Qn,3),"end",sty);
+ });
+ front+=txt([200,244],"Gleiche Spannung "+smath("U")+" = "+fmt(m.voltage,0)+" V");
+ $("side").innerHTML=side;$("front").innerHTML=front;$("front").classList.toggle("drag-enabled",false);
+ const high=Math.max(...models.map(n=>n.Cpf*.25)),lo=-.12*high,hi=1.15*high;
+ const left=79,right=739,top=18,bottom=226,xx=u=>left+u/258*(right-left),yy=q=>bottom-(q-lo)/(hi-lo)*(bottom-top);
+ let out=rect(left,top,right-left,bottom-top,"none","#8196a6",1);
+ const ystep=niceStep(hi-lo);
+ for(let v=0;v<=hi+1e-12;v+=ystep){const y=yy(v);out+=line([left,y],[right,y],v===0?GRAY:"#dbe4eb",1)+txt([left-8,y],labelNum(v),"end");}
+ for(let v=0;v<=250;v+=50){const x=xx(v);out+=line([x,top],[x,bottom],"#dbe4eb",1)+txt([x,bottom+16],labelNum(v));}
+ out+=txt([16,(top+bottom)/2],smath("Q")+" / nC","middle",'class="axis-label" transform="rotate(-90 16 '+(top+bottom)/2+')"')+txt([(left+right)/2,266],smath("U")+" / V","middle",'class="axis-label"');
+ models.forEach(n=>{const dash=["",'stroke-dasharray="8 5"','stroke-dasharray="8 4 2 4"'][n.i-1];out+=line([xx(0),yy(0)],[xx(250),yy(n.Cpf*.25)],n.color,2.4,dash);out+=circle([xx(m.voltage),yy(n.Qn)],4.7,n.color);});
+ if($("reveal").checked){const u=175,q=models[0].Cpf*u/1000;out+=line([xx(0),yy(0)],[xx(u),yy(0)],BLUE,1.5,'stroke-dasharray="2 4"')+line([xx(u),yy(0)],[xx(u),yy(q)],BLUE,1.5,'stroke-dasharray="2 4"')+txt([xx(u/2),yy(0)+10],"Δ"+smath("U"),"middle",'style="fill:'+BLUE+'"')+txt([xx(u)+7,yy(q/2)],"Δ"+smath("Q")+subscript("1"),"start",'style="fill:'+BLUE+';paint-order:stroke;stroke:white;stroke-width:3px"');}
+ out+=rect(left+8,top+7,155,models.length*23+10,"white","#dbe4eb",1,'rx="4" fill-opacity=".92"');
+ models.forEach((n,j)=>{const y=top+22+j*23;out+=line([left+18,y],[left+42,y],n.color,2.2,["",'stroke-dasharray="8 5"','stroke-dasharray="8 4 2 4"'][n.i-1])+txt([left+49,y],smath("C")+subscript(n.i)+" = "+fmt(n.Cpf,2)+" pF","start",'style="font-size:12px"');});
+ $("graph-title").textContent="Kapazität als Steigung im Q-U-Diagramm";$("graph").innerHTML=out;
+ $("readouts").innerHTML=models.map(n=>'<div style="color:'+n.color+'"><div class="title">Kondensator '+n.i+'</div><div class="value"><i>C</i><sub>'+n.i+'</sub> = '+fmt(n.Cpf,2)+' pF</div></div>').join("");
+ $("quotient").hidden=!$("reveal").checked;$("quotient").innerHTML=$("reveal").checked?'<i>C</i><sub>1</sub> = Δ<i>Q</i><sub>1</sub>/Δ<i>U</i> = '+fmt(models[0].Cpf,2)+' pF':"";
+ $("note").textContent="Vergleiche die Steigungen bei gleicher Spannung: Je größer die Kapazität, desto größer die Ladung einer Platte. Die Kapazität hängt von der Geometrie ab, nicht von der Spannung. Auch bei U = 0 ist die Kapazität definiert. Idealmodell ohne Randfelder.";
+}
 function draw(){
  const c=calculate(m);$("constant").textContent=CONSTANTS[mode];$("sample-controls").hidden=mode!==0;
  $("readouts").classList.toggle("sample",mode===0);
+ const compare=mode===6;
+ $("compare-controls").hidden=!compare;$("normal-display").hidden=compare;
+ $("primary-legend").textContent=compare?"Kondensator 1 / gemeinsame Spannung":"Kondensator";
+ $("side-title").textContent=compare?"Geometrie der Kondensatoren":"Kondensator (Seitenansicht)";
+ $("front-title").textContent=compare?"Kapazität und Ladung":"Plattenfläche (Draufsicht)";
+ $("side-note").textContent=compare?"Plattenbreite und Abstand schematisch":"Abstand und Feldlinienzahl schematisch";
+ $("front-note").hidden=compare;$("reveal-text").textContent=compare?"Steigungsdreieck für Kondensator 1":"Quotient / Produkt anzeigen";
+ for(const i of [2,3])$("compare"+i).hidden=!$("enabled"+i).checked;
+ if(compare){drawComparison();return;}
  const values=[["Ladung einer Platte","<i>Q</i> = "+fmt(c.Qn,2)+" nC",""],["Flächenladungsdichte (Betrag)","<i>σ</i> = "+fmt(c.sn,4)+" nC/cm<sup>2</sup>",""],["Feldstärke (Betrag)","<i>E</i> = "+fmt(c.Ek,2)+" kV/m","green"]];
  if(mode===0)values.push(["Entnommene Ladung","<i>Q</i><sub>0</sub> = "+fmt(c.Q0,4)+" nC","orange"]);
  $("readouts").innerHTML=values.map(([title,val,col])=>'<div class="'+col+'"><div class="title">'+title+'</div><div class="value">'+val+'</div></div>').join("");
@@ -180,7 +226,7 @@ function draw(){
  $("note").textContent=NOTES[mode]+" Idealmodell: homogenes Feld, Randfelder vernachlässigt, Luft als Vakuum angenähert; Spannungsquelle angeschlossen, Ladungslöffel rückwirkungsfrei. Modellkurve ohne Messrauschen.";
  drawSide(c);drawFront(c);drawGraph();
 }
-function reset(){m={...DEFAULT};for(const key of Object.keys(LIMITS))sync(key);document.querySelector('input[name="plate"][value="1"]').checked=true;$("field").checked=true;$("charges").checked=true;$("reveal").checked=false;status();draw();}
+function reset(){m={...DEFAULT};for(const key of Object.keys(LIMITS))sync(key);document.querySelector('input[name="plate"][value="1"]').checked=true;$("field").checked=true;$("charges").checked=true;$("reveal").checked=false;$("enabled2").checked=true;$("enabled3").checked=true;status();draw();}
 function moveSample(e){
  const svg=$("front"),ctm=svg.getScreenCTM();if(!ctm)return;
  const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const z=p.matrixTransform(ctm.inverse());
@@ -190,7 +236,7 @@ function init(){
  MODES.forEach((s,i)=>{const o=document.createElement("option");o.value=i;o.textContent=s;$("mode").append(o);});$("mode").value=0;
  initControls();$("mode").addEventListener("change",e=>{mode=Number(e.target.value);$("reveal").checked=false;draw();});
  document.querySelectorAll('input[name="plate"]').forEach(el=>el.addEventListener("change",()=>{m.plate=Number(el.value);draw();}));
- for(const key of ["field","charges","reveal"])$(key).addEventListener("change",draw);
+ for(const key of ["field","charges","reveal","enabled2","enabled3"])$(key).addEventListener("change",draw);
  $("reset").addEventListener("click",reset);
  const svg=$("front");
  svg.addEventListener("pointerdown",e=>{if(mode===0&&e.button===0){drag=true;svg.setPointerCapture(e.pointerId);moveSample(e);}});
