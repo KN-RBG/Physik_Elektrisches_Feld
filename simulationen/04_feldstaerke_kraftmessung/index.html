@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrische Feldstärke und Kraftmessung – Physik Kursstufe</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:#fff;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}main{max-width:1530px;margin:1rem auto;display:grid;grid-template-columns:335px minmax(0,1fr);gap:1rem;padding:0 1rem;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.85rem;min-width:0}fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 .65rem;padding:.5rem .65rem;min-width:0}legend{font-weight:600;padding:0 .25rem}label{display:block;margin:.25rem 0;cursor:pointer}input[type=checkbox]{accent-color:#1765a3;margin:0 .4rem 0 0}input[type=range]{width:100%;accent-color:#1765a3;margin:0;display:block}button{font:inherit;border:1px solid #afc2d0;border-radius:5px;color:#19344b;background:#eef5fa;padding:.4rem .6rem;width:100%;cursor:pointer;margin-top:.4rem}button:hover{background:#dcebf4}button:focus-visible,input:focus-visible{outline:2px solid #1765a3;outline-offset:2px}.row{display:flex;justify-content:space-between;align-items:center;gap:.3rem;font-size:.92rem}.num{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}.num input{width:4.7rem;padding:.18rem .3rem;border:1px solid #afc2d0;border-radius:4px;font:inherit;color:#19344b;text-align:right;font-variant-numeric:tabular-nums;background:#fff}.num .unit{min-width:2.4em;font-size:.86rem}h2{font-size:1.08rem;margin:0 0 .35rem}.small{font-size:.85rem;color:#506579;margin:.4rem 0 0}[hidden]{display:none!important}.result{margin:0;display:grid;grid-template-columns:1fr auto;gap:.16rem .4rem;font-size:.91rem}.result dt,.result dd{margin:0}.result dd{text-align:right;font-variant-numeric:tabular-nums}.note{font-size:.88rem;margin:.55rem 0 0;color:#506579}.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.plot svg{display:block;width:100%;height:auto}.plot{padding:.75rem}.status{color:#a14d16;font-size:.85rem}.control{margin:.4rem 0 .65rem}.warning{display:none}.formula{font-size:.9rem;line-height:1.65;margin:.4rem 0 0}.formula sub,.result sub{font-size:.75em}svg text{font-family:system-ui,sans-serif;fill:#253d50;font-size:12px}svg text.axis-label{font-size:13px}svg text.legend{font-size:12px}svg text.annotation{font-size:12px}svg .grid{stroke:#dbe4eb;stroke-width:1}svg .axis{stroke:#94a6b2;stroke-width:1}svg .border{stroke:#8196a6;fill:none}svg .curve{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}svg .label-bg{paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}
+@media(max-width:1100px){main{grid-template-columns:300px minmax(0,1fr)}.plots{grid-template-columns:1fr}}@media(max-width:720px){main{grid-template-columns:1fr;padding:0 .6rem}.warning{display:block}.panel{padding:.65rem}}
+</style></head>
+<body><header><a href="../../index.html">← Elektrisches Feld</a><h1>Elektrische Feldstärke und Kraftmessung</h1></header>
+<main><section class="panel" aria-label="Steuerung">
+<fieldset><legend>Kondensator / Feld</legend><label><input id="fringe" type="checkbox">Randfeld berücksichtigen</label><div id="e0-control"></div><div id="shift-control" hidden></div><p class="small">Plattenabstand 32 cm · Plattenhöhe 28 cm</p></fieldset>
+<fieldset><legend>Pendelkugel</legend><div id="q-control"></div><div id="mass-control"></div><div id="length-control"></div></fieldset>
+<fieldset><legend>Darstellung</legend><label><input id="field" type="checkbox" checked>Feldvektoren</label><label><input id="forces" type="checkbox" checked>Kräfte an der Kugel</label><label><input id="para" type="checkbox" checked>Kräfteparallelogramm</label><label><input id="approx" type="checkbox" checked>Kleinwinkelnäherung</label><button id="reset" type="button">Ausgangszustand</button><p class="status" id="status" role="status" hidden></p></fieldset>
+<fieldset><legend>Auswertung</legend><dl class="result" id="results"></dl><p id="formula" class="formula"></p><p id="note" class="note"></p></fieldset>
+<p class="small warning">Für eine gleichzeitige Ansicht aller Diagramme empfiehlt sich ein größerer Bildschirm.</p>
+</section>
+<section class="plots" aria-label="Diagramme">
+<div class="panel plot"><h2>Geladene Pendelkugel</h2><svg id="scene" viewBox="0 0 480 365" role="img" aria-label="Pendel im elektrischen Feld"></svg></div>
+<div class="panel plot"><h2>Kräftegleichgewicht</h2><svg id="forceplot" viewBox="0 0 480 365" role="img" aria-label="Kräftevektoren und Kräfteparallelogramm"></svg></div>
+<div class="panel plot"><h2>Elektrische Kraft</h2><svg id="fcurve" viewBox="0 0 480 240" role="img" aria-label="Horizontale elektrische Kraft in Abhängigkeit von der Ladung"></svg></div>
+<div class="panel plot"><h2>Horizontale Auslenkung</h2><svg id="scurve" viewBox="0 0 480 240" role="img" aria-label="Auslenkung in Abhängigkeit von der Ladung"></svg></div>
+</section></main>
+<script>
+"use strict";
+const G=9.81, GAP=16, H=14;
+const C={blue:"#1765a3",red:"#c83d42",green:"#14804a",orange:"#d97727",purple:"#8854a1",gray:"#76858e",ink:"#344550"};
+const defaults={e0:30,q:10,mass:100,length:10,shift:0,fringe:false,field:true,forces:true,para:true,approx:true};
+const state={...defaults};
+const fmt=(x,n=2)=>(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n).replace(".",",");
+function tick(x){if(Math.abs(x)<1e-10)return "0";if(Math.abs(x)>=1e5||Math.abs(x)<.001){const e=Math.floor(Math.log10(Math.abs(x)));return fmt(x/10**e)+"·10"+String(e).replace(/[-0-9]/g,k=>"⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(k)]);}return Number(x.toPrecision(4)).toString().replace(".",",");}
+function parse(raw,lo,hi){const s=raw.trim();if(!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(s))throw Error("Bitte eine Zahl eingeben.");const v=Number(s.replace(",","."));if(!Number.isFinite(v)||v<lo||v>hi)throw Error("Zulässig: "+fmt(lo)+" bis "+fmt(hi)+".");return Math.sign(v)*Math.round((Math.abs(v)+1e-12)*100)/100;}
+function field(m,x,y){
+ if(!m.fringe)return [m.e0,0];
+ let ex=0,ey=0,lo=-9+m.shift-H,hi=-9+m.shift+H;
+ for(const [xp,sign] of [[-GAP,1],[GAP,-1]]){const dx=x-xp,ad=Math.max(Math.abs(dx),1e-10),a=lo-y,b=hi-y;ex+=sign*Math.sign(dx)*(Math.atan2(b,ad)-Math.atan2(a,ad));ey+=sign*.5*Math.log(Math.max(dx*dx+a*a,1e-18)/Math.max(dx*dx+b*b,1e-18));}
+ const k=m.e0/(4*Math.atan(H/GAP));return [k*ex,k*ey];
+}
+function torque(m,t,q){const [ex,ey]=field(m,m.length*Math.sin(t),-m.length*Math.cos(t));return q*(ex*Math.cos(t)+ey*Math.sin(t))-m.mass*G*Math.sin(t);}
+function equilibrium(m,q=m.q){if(!m.fringe)return Math.atan2(q*m.e0,m.mass*G);let lo=-Math.PI/2,hi=Math.PI/2;for(let i=0;i<52;i++){const t=(lo+hi)/2;if(torque(m,t,q)>0)lo=t;else hi=t;}return (lo+hi)/2;}
+function result(m,q=m.q){const t=equilibrium(m,q),x=m.length*Math.sin(t),y=-m.length*Math.cos(t),[ex,ey]=field(m,x,y),fx=q*ex,fy=q*ey,w=m.mass*G;return {t,x,y,ex,ey,fx,fy,w,s:Math.hypot(fx,w-fy)};}
+const by=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+function element(p,name,a={},txt){const el=document.createElementNS(NS,name);for(const [k,v] of Object.entries(a))el.setAttribute(k,v);if(txt!==undefined)el.textContent=txt;p.appendChild(el);return el;}
+function line(p,x1,y1,x2,y2,stroke,w=1,dash=""){return element(p,"line",{x1,y1,x2,y2,stroke,"stroke-width":w,...(dash?{"stroke-dasharray":dash}:{})});}
+function label(p,x,y,s,a={}){return element(p,"text",{x,y,...a},s);}
+function arrow(p,a,b,col,w=2,dash="",head=7){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<.15)return;const u=dx/l,v=dy/l,h=Math.min(head,l*.75),k=h*.42;line(p,...a,...b,col,w,dash);element(p,"path",{d:`M ${b[0]} ${b[1]} L ${b[0]-h*u+k*v} ${b[1]-h*v-k*u} L ${b[0]-h*u-k*v} ${b[1]-h*v+k*u} Z`,fill:col});}
+function niceStep(span,n=5){let v=span/n,p=10**Math.floor(Math.log10(v));return ([1,2,2.5,5,10].find(a=>a*p>=v)||10)*p;}
+function graph(svg,x0,x1,y0,y1,opts={}){
+ svg.replaceChildren();let l=64,r=460,t=opts.top??15,b=opts.bottom??320;
+ if(opts.equal){const sc=Math.min((r-l)/(x1-x0),(b-t)/(y1-y0)),w=(x1-x0)*sc,h=(y1-y0)*sc;const cx=(l+r)/2,cy=(t+b)/2;l=cx-w/2;r=cx+w/2;t=cy-h/2;b=cy+h/2;}
+ const X=x=>l+(x-x0)/(x1-x0)*(r-l),Y=y=>b-(y-y0)/(y1-y0)*(b-t),P=(x,y)=>[X(x),Y(y)];
+ const id=svg.id+"-clip";const defs=element(svg,"defs");element(element(defs,"clipPath",{id}),"rect",{x:l,y:t,width:r-l,height:b-t});
+ const xs=opts.xstep||niceStep(x1-x0),ys=opts.ystep||niceStep(y1-y0);
+ for(let x=Math.ceil((x0-1e-9)/xs)*xs;x<=x1+1e-9;x+=xs){line(svg,X(x),t,X(x),b,Math.abs(x)<1e-9?"#9eacb8":"#dbe4eb");label(svg,X(x),b+17,tick(x),{"text-anchor":"middle"});}
+ for(let y=Math.ceil((y0-1e-9)/ys)*ys;y<=y1+1e-9;y+=ys){line(svg,l,Y(y),r,Y(y),Math.abs(y)<1e-9?"#9eacb8":"#dbe4eb");label(svg,l-8,Y(y)+4,tick(y),{"text-anchor":"end"});}
+ element(svg,"rect",{x:l,y:t,width:r-l,height:b-t,class:"border"});
+ const xlabel=label(svg,(l+r)/2,b+34,"",{"text-anchor":"middle",class:"axis-label"});element(xlabel,"tspan",{"font-style":"italic"},opts.xvar||"");element(xlabel,"tspan",{}," / "+opts.xunit);
+ const ylabel=label(svg,0,0,"",{transform:`translate(${l-47} ${(t+b)/2}) rotate(-90)`,"text-anchor":"middle",class:"axis-label"});element(ylabel,"tspan",{"font-style":"italic"},opts.yvar||"");element(ylabel,"tspan",{}," / "+opts.yunit);
+ const g=element(svg,"g",{"clip-path":"url(#"+id+")"});return {svg,g,X,Y,P,l,r,t,b};
+}
+function forceLabel(g,x,y,sub,col,anchor="middle"){const a=label(g,x,y,"",{"text-anchor":anchor,class:"label-bg",style:"fill:"+col});element(a,"tspan",{"font-style":"italic"},"F⃗");element(a,"tspan",{"baseline-shift":"sub","font-size":9},sub);}
+function scene(m,r){
+ const center=m.fringe?-9+m.shift:-9,lo=center-H,hi=center+H,ymin=Math.min(-m.length-4,lo-3),ymax=Math.max(4,hi+3);
+ const a=graph(by("scene"),-22,22,ymin,ymax,{equal:true,xvar:"x",xunit:"cm",yvar:"y",yunit:"cm",top:20,bottom:316,xstep:10,ystep:10}),{g,P,X,Y}=a;
+ if(m.field&&Math.abs(m.e0)>1e-9){const n=Math.max(9,Math.floor((ymax-ymin)/2.6));for(let i=0;i<17;i++)for(let j=0;j<n;j++){const x=-21+i*42/16,y=ymin+1+j*(ymax-ymin-2)/(n-1);if(m.fringe?Math.abs(Math.abs(x)-GAP)<=.9:Math.abs(x)>=GAP-.6)continue;const [ex,ey]=field(m,x,y),s=1.6/Math.max(Math.abs(m.e0),Math.hypot(ex,ey),1e-8);const gr=element(g,"g",{opacity:.56});arrow(gr,P(x-ex*s/2,y-ey*s/2),P(x+ex*s/2,y+ey*s/2),C.blue,1,3.8);}}
+ for(const [xp,sign] of [[-GAP,1],[GAP,-1]]){const pol=sign*Math.sign(m.e0),c=pol>0?C.red:pol<0?C.blue:"#8495a2";line(g,...P(xp,lo),...P(xp,hi),c,6);for(let i=0;i<8;i++){const [x,y]=P(xp+(xp<0?-1.4:1.4),lo+1+i*(hi-lo-2)/7);label(g,x,y+4,pol>0?"+":pol<0?"−":"0",{"text-anchor":"middle",style:"fill:"+c});}}
+ line(g,...P(0,0),...P(0,-m.length),"#798b97",1.3,"4 4");line(g,...P(0,0),...P(r.x,r.y),C.ink,2);line(g,...P(-2.2,0),...P(2.2,0),C.ink,3);element(g,"circle",{cx:X(0),cy:Y(0),r:3,fill:C.ink});
+ if(Math.abs(r.t)>.012){const rad=Math.min(3,m.length*.35),pts=Array.from({length:25},(_,i)=>P(rad*Math.sin(r.t*i/24),-rad*Math.cos(r.t*i/24)));element(g,"polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:C.orange,"stroke-width":1.8});const [x,y]=P((rad+1)*Math.sin(r.t/2),-(rad+1)*Math.cos(r.t/2));label(g,x+(r.t>0?4:-4),y+3,"α",{"font-style":"italic","text-anchor":r.t>0?"start":"end",style:"fill:"+C.orange,class:"label-bg"});}
+ if(m.forces){const scale=3.2/Math.max(r.w,r.s,Math.hypot(r.fx,r.fy),1);for(const [fx,fy,c] of [[r.fx,r.fy,C.orange],[0,-r.w,C.green],[-r.fx,r.w-r.fy,C.purple]])arrow(g,P(r.x,r.y),P(r.x+fx*scale,r.y+fy*scale),c,2, "",7);}
+ const color=m.q>0?C.red:m.q<0?C.blue:"#8495a2";element(g,"circle",{cx:X(r.x),cy:Y(r.y),r:6,fill:color,stroke:"white","stroke-width":1});label(g,X(r.x),Y(r.y)+4,m.q>0?"+":m.q<0?"−":"0",{"text-anchor":"middle",style:"fill:white;font-weight:600;font-size:11px"});
+ if(Math.abs(r.x)>.15){const sy=-m.length-1.5;line(g,...P(0,-m.length),...P(0,sy),"#8495a2",1,"2 3");line(g,...P(r.x,r.y),...P(r.x,sy),"#8495a2",1,"2 3");arrow(g,P(0,sy),P(r.x,sy),C.blue,1.5,"",5);arrow(g,P(r.x,sy),P(0,sy),C.blue,1.5,"",5);label(g,X(r.x/2),Y(sy)+14,"s",{"font-style":"italic","text-anchor":"middle",style:"fill:"+C.blue,class:"label-bg"});}
+ label(a.svg,a.l+5,a.t+13,m.fringe?"Randfeld (Streifenmodell)":"Homogenes Feld (Idealmodell)",{class:"label-bg annotation"});
+}
+function forcePlot(m,r){
+ const {fx,fy,w,s}=r,scale=Math.max(w,s,Math.hypot(fx,fy),1),res=[fx,fy-w],ft=[-fx,w-fy],pad=.28*scale;
+ const a=graph(by("forceplot"),Math.min(-.84*scale,fx-pad,-fx-pad),Math.max(.84*scale,fx+pad,-fx+pad),Math.min(0,-w,fy,res[1],ft[1])-pad,Math.max(0,-w,fy,res[1],ft[1])+pad,{equal:true,xvar:"Fₓ",xunit:"µN",yvar:"Fᵧ",yunit:"µN",top:24,bottom:316}),{g,P}=a;
+ const O=P(0,0);
+ if(m.para&&Math.hypot(fx,fy)>1e-9){line(g,...P(fx,fy),...P(...res),C.green,1.4,"5 4");line(g,...P(0,-w),...P(...res),C.orange,1.4,"5 4");arrow(g,O,P(...res),C.gray,1.6,"5 4");const [x,y]=P(res[0],res[1]);forceLabel(g,x+(fx>=0?9:-9),y+14,"res",C.gray,fx>=0?"start":"end");}
+ arrow(g,O,P(0,-w),C.green,2.5);forceLabel(g,a.X(0)-7,a.Y(-w)+14,"G",C.green,"end");
+ if(Math.hypot(fx,fy)>1e-9){arrow(g,O,P(fx,fy),C.orange,2.5);forceLabel(g,a.X(fx)+(fx>=0?8:-8),a.Y(fy)-8,"el",C.orange,fx>=0?"start":"end");}
+ arrow(g,O,P(...ft),C.purple,2.5);forceLabel(g,a.X(ft[0])+(ft[0]>=0?8:-8),a.Y(ft[1])-7,"S",C.purple,ft[0]>=0?"start":"end");element(g,"circle",{cx:O[0],cy:O[1],r:3,fill:C.ink});
+ const eq=label(a.svg,65,13,"",{class:"annotation"});for(const [i,sub] of ["G","el","S"].entries()){if(i)element(eq,"tspan",{}," + ");element(eq,"tspan",{"font-style":"italic"},"F⃗");element(eq,"tspan",{"baseline-shift":"sub","font-size":9},sub);}element(eq,"tspan",{}," = 0");
+}
+function curve(m,r,id,type){
+ const samples=Array.from({length:161},(_,i)=>{const q=-20+i*.25,rr=result(m,q);return {q,y:type==="f"?rr.fx:rr.x,ref:type==="f"?q*m.e0:m.length*q*m.e0/(m.mass*G)};});
+ const show=type==="f"?m.fringe:m.approx,col=type==="f"?C.orange:C.blue,rc=type==="f"?C.gray:C.green;
+ const max=Math.max(type==="f"?10:.1,...samples.flatMap(a=>show?[Math.abs(a.y),Math.abs(a.ref)]:[Math.abs(a.y)])),lim=max*1.13;
+ const a=graph(by(id),-20,20,-lim,lim,{xvar:"q",xunit:"nC",yvar:type==="f"?"Fₑₗ,ₓ":"s",yunit:type==="f"?"µN":"cm",bottom:192,top:26,xstep:10}),{g,P}=a;
+ const poly=(key,color,dash="")=>element(g,"polyline",{points:samples.map(v=>P(v.q,v[key]).join(",")).join(" "),class:"curve",stroke:color,...(dash?{"stroke-dasharray":dash}:{})});
+ if(show)poly("ref",rc,"6 4");poly("y",col);const [x,y]=P(m.q,type==="f"?r.fx:r.x);element(g,"circle",{cx:x,cy:y,r:4.8,fill:col,stroke:"white","stroke-width":1});
+ line(a.svg,65,10,87,10,col,2.4);label(a.svg,92,14,type==="f"?"Fₑₗ,ₓ":"s (exakt)",{class:"legend"});if(show){line(a.svg,180,10,202,10,rc,2,"6 4");label(a.svg,208,14,type==="f"?"qE₀ (homogen)":m.fringe?"Kleinwinkel (homogen)":"Kleinwinkelnäherung",{class:"legend"});}
+}
+let pending=false;const controls={};
+const specs=[["e0","Feldstärke <i>E</i><sub>0</sub>",-60,60,"kV/m"],["shift","Feldquelle: Höhe",-24,24,"cm"],["q","Ladung <i>q</i>",-20,20,"nC"],["mass","Masse <i>m</i>",100,500,"mg"],["length","Fadenlänge <i>l</i>",4,12,"cm"]];
+function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;render();});}}
+function status(s){by("status").textContent=s;by("status").hidden=!s;}
+function buildControl([key,title,lo,hi,unit]){
+ const wrap=by(key+"-control");wrap.classList.add("control");wrap.innerHTML=`<div class="row"><label for="${key}-number">${title}</label><span class="num"><input id="${key}-number" type="text" inputmode="decimal" aria-label="${key} in ${unit}"><span class="unit">${unit}</span></span></div><input id="${key}-range" type="range" min="${lo}" max="${hi}" step="0.01" aria-label="${title.replace(/<[^>]+>/g,"")}">`;
+ const input=by(key+"-number"),range=by(key+"-range");const sync=()=>{input.value=fmt(state[key]);range.value=state[key];};controls[key]=sync;
+ const commit=()=>{try{state[key]=parse(input.value,lo,hi);status("");}catch(e){status(title.replace(/<[^>]+>/g,"")+": "+e.message);}sync();schedule();};
+ range.addEventListener("input",()=>{state[key]=Number(range.value);status("");sync();schedule();});input.addEventListener("blur",commit);input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();commit();input.select();}else if(e.key==="Escape"){sync();status("");}});sync();
+}
+function render(){
+ by("shift-control").hidden=!state.fringe;const r=result(state);scene(state,r);forcePlot(state,r);curve(state,r,"fcurve","f");curve(state,r,"scurve","s");
+ const F=(sub)=>"<i>F</i><sub>"+sub+"</sub>",E=sub=>"<i>E</i><sub>"+sub+"</sub>";
+ const data=[["<i>α</i>",r.t*180/Math.PI,"°"],["<i>s</i>",r.x,"cm"],[F("G"),r.w,"µN"],[F("el, x"),r.fx,"µN"],[F("el, y"),r.fy,"µN"],["|"+F("el")+"|",Math.hypot(r.fx,r.fy),"µN"],[F("S"),r.s,"µN"],[E("x"),r.ex,"kV/m"],[E("y"),r.ey,"kV/m"]];
+ if(state.q!==0)data.push(["|"+F("el")+"| / |<i>q</i>|",Math.hypot(r.fx,r.fy)/Math.abs(state.q),"kV/m"]);
+ by("results").innerHTML=data.map(([n,v,u])=>`<dt>${n}</dt><dd>${fmt(v)} ${u}</dd>`).join("")+(state.q===0?'<dt style="grid-column:1/-1">E aus F/q nicht bestimmbar (q = 0).</dt>':"");
+ const est=r.w*Math.tan(r.t);
+ by("formula").innerHTML=state.fringe?`<i>mg</i> · tan <i>α</i> = ${fmt(est)} µN<br>(nur bei <i>E</i><sub>y</sub> = 0 gleich ${F("el, x")})`:`${F("el, x")} = <i>mg</i> · tan <i>α</i> = ${fmt(est)} µN<br><i>s</i> = <i>l</i> sin <i>α</i><br><i>s</i> ≈ <i>lqE</i><sub>0</sub> / (<i>mg</i>) = ${fmt(state.length*state.q*state.e0/r.w)} cm`;
+ by("note").textContent=state.fringe?"Randfeld: gleichmäßig geladene, unendlich tiefe Streifen (2D-Näherung). E₀ ist die Feldstärke in der Plattenmitte. Der lokale Kraftvektor wird an der ausgelenkten Kugel berechnet.":"Homogenes Idealmodell: F⃗_el = qE⃗. Die Kleinwinkelnäherung gilt für kleine Beträge von α.";
+}
+function init(){specs.forEach(buildControl);for(const k of ["fringe","field","forces","para","approx"]){by(k).checked=state[k];by(k).addEventListener("change",()=>{state[k]=by(k).checked;schedule();});}by("reset").addEventListener("click",()=>{Object.assign(state,defaults);Object.values(controls).forEach(f=>f());for(const k of ["fringe","field","forces","para","approx"])by(k).checked=state[k];status("");schedule();});render();}
+if(typeof document!=="undefined")init();
+if(typeof module!=="undefined")module.exports={field,torque,equilibrium,result,parse,defaults};
+</script></body></html>
