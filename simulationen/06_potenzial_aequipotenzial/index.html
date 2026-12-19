@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potenzial, Äquipotenziallinien und Potenzialsonden – Physik Kursstufe</title><style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:#fff;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}main{max-width:1530px;margin:1rem auto;display:grid;grid-template-columns:335px minmax(0,1fr);gap:1rem;padding:0 1rem;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.85rem;min-width:0}fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 .65rem;padding:.5rem .65rem;min-width:0}legend{font-weight:600;padding:0 .25rem}label{display:block;margin:.25rem 0;cursor:pointer}input[type=checkbox]{accent-color:#1765a3;margin:0 .4rem 0 0}input[type=range]{width:100%;accent-color:#1765a3;margin:0;display:block}button{font:inherit;border:1px solid #afc2d0;border-radius:5px;color:#19344b;background:#eef5fa;padding:.4rem .6rem;width:100%;cursor:pointer;margin-top:.4rem}button:hover{background:#dcebf4}button:focus-visible,input:focus-visible{outline:2px solid #1765a3;outline-offset:2px}.row{display:flex;justify-content:space-between;align-items:center;gap:.3rem;font-size:.92rem}.num{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}.num input{width:4.7rem;padding:.18rem .3rem;border:1px solid #afc2d0;border-radius:4px;font:inherit;color:#19344b;text-align:right;font-variant-numeric:tabular-nums;background:#fff}.num .unit{min-width:2.4em;font-size:.86rem}h2{font-size:1.08rem;margin:0 0 .35rem}.small{font-size:.85rem;color:#506579;margin:.4rem 0 0}[hidden]{display:none!important}.result{margin:0;display:grid;grid-template-columns:1fr auto;gap:.16rem .4rem;font-size:.91rem}.result dt,.result dd{margin:0}.result dd{text-align:right;font-variant-numeric:tabular-nums}.note{font-size:.88rem;margin:.55rem 0 0;color:#506579}.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.plot svg{display:block;width:100%;height:auto}.plot{padding:.75rem}.status{color:#a14d16;font-size:.85rem}.control{margin:.4rem 0 .65rem}.warning{display:none}.formula{font-size:.9rem;line-height:1.65;margin:.4rem 0 0}.formula sub,.result sub{font-size:.75em}svg text{font-family:system-ui,sans-serif;fill:#253d50;font-size:12px}svg text.axis-label{font-size:13px}svg text.legend{font-size:12px}svg text.annotation{font-size:12px}svg .grid{stroke:#dbe4eb;stroke-width:1}svg .axis{stroke:#94a6b2;stroke-width:1}svg .border{stroke:#8196a6;fill:none}svg .curve{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}svg .label-bg{paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}
+@media(max-width:1100px){main{grid-template-columns:300px minmax(0,1fr)}.plots{grid-template-columns:1fr}}@media(max-width:720px){main{grid-template-columns:1fr;padding:0 .6rem}.warning{display:block}.panel{padding:.65rem}}
+
+
+input[type=radio]{accent-color:#1765a3;margin:0 .4rem 0 0}#scene{touch-action:none}button:disabled{opacity:.5;cursor:default}.summary{margin-bottom:.8rem;font-size:.95rem;font-variant-numeric:tabular-nums}.summary p{margin-top:.2rem}.plot h2{min-height:1.5em}.plot .small{margin-top:0}.control{margin:.25rem 0 .45rem}.display{min-width:0}.points{display:grid;grid-template-columns:1fr;gap:0}@media(min-width:1350px){.plots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.display{grid-row:1}.summary{font-size:.87rem}.plot h2{min-height:0}}
+
+select{width:100%;font:inherit;border:1px solid #afc2d0;border-radius:4px;padding:.3rem;color:#19344b;background:white}.probe-name{font-weight:600;margin:.45rem 0 .1rem}.green{color:#14804a}.purple{color:#8854a1}.orange{color:#d97727}.potential-plots{grid-template-columns:1.12fr 1fr;align-items:start}.field-panel{grid-row:span 2;align-self:stretch}#map{touch-action:none;cursor:grab}.rotatable{touch-action:none;cursor:grab}.color-key{display:flex;align-items:center;gap:.45rem;font-size:.8rem;margin-top:.5rem;font-variant-numeric:tabular-nums}.gradient{height:11px;flex:1;background:linear-gradient(90deg,#355cb5,#e2e4e7,#b92336);border:1px solid #b5c2cc}.plot h2{line-height:1.2}.summary{min-height:62px}@media(max-width:1100px){.potential-plots{grid-template-columns:1fr}.field-panel{grid-row:auto}}@media(max-width:720px){.display{grid-row:2}}
+</style></head><body><header><a href="../../index.html">← Elektrisches Feld</a><h1>Potenzial, Äquipotenziallinien und Potenzialsonden</h1></header>
+<main><section class="panel" aria-label="Steuerung">
+<fieldset><legend>Feldmodell</legend><div id="modes"></div>
+<div id="plate-controls"><div id="voltage-control"></div><label><input id="flame" type="checkbox" checked>Flammensonde aktiv</label></div>
+<div id="water-controls" hidden><div id="water-control"></div></div>
+<div id="point-controls" hidden><label for="preset">Ladungsanordnung</label><select id="preset"></select><div id="q1-control"></div><div id="q2-control"></div><div id="q3-control"></div></div></fieldset>
+<fieldset><legend>Sonden und Bezugspunkt</legend><label><input id="two" type="checkbox">Zwei unabhängige Sonden A und B</label>
+<div class="probe-name green">Bezugspunkt R (<i>φ</i> = 0 V)</div><div id="rx-control"></div><div id="ry-control"></div>
+<div id="a-controls" hidden><div class="probe-name orange">Sonde A</div><div id="ax-control"></div><div id="ay-control"></div></div>
+<div class="probe-name purple">Sonde B</div><div id="bx-control"></div><div id="by-control"></div><p class="small">R, A und B sind auch direkt im Feldbild verschiebbar.</p></fieldset>
+<fieldset><legend>Darstellung</legend><label><input id="equip" type="checkbox" checked>Äquipotenziallinien</label><label><input id="vectors" type="checkbox" checked>Feldvektoren</label><label><input id="colors" type="checkbox" checked>Potenzialfarben</label><label><input id="surface" type="checkbox">3D-Potenziallandschaft</label>
+<div id="surface-controls" hidden><div id="yaw-control"></div><div id="pitch-control"></div></div>
+<button id="reset" type="button">Ausgangszustand</button><p class="status" id="status" role="status" hidden></p></fieldset>
+<fieldset><legend>Auswertung</legend><dl class="result" id="results"></dl><p id="note" class="note"></p></fieldset>
+<p class="small warning">Für eine gleichzeitige Ansicht aller Diagramme empfiehlt sich ein größerer Bildschirm.</p>
+</section>
+<section class="display" aria-label="Diagramme und Auswertung">
+<div class="panel summary" id="summary" aria-live="polite"></div>
+<div class="plots potential-plots">
+<div class="panel plot field-panel"><h2 id="map-title">Plattenkondensator / Flammensonde</h2><svg id="map" viewBox="0 0 480 475" role="img" aria-label="Potenzialverteilung mit verschiebbaren Sonden"></svg><p class="small" id="map-help">R und die Sonde B können mit Maus oder Finger verschoben werden.</p><div id="color-key" class="color-key"><span id="color-min"></span><span class="gradient"></span><span id="color-max"></span></div></div>
+<div class="panel plot"><h2>Potenzialverlauf entlang x</h2><svg id="profile" viewBox="0 0 480 265" role="img" aria-label="Potenzialprofile entlang x"></svg></div>
+<div class="panel plot"><h2 id="low-title">Potenziale und Spannungsdifferenz</h2><svg id="low" viewBox="0 0 480 275" role="img" aria-label="Potenziale und Spannungsdifferenz"></svg><p class="small" id="surface-help" hidden>3D-Ansicht durch Ziehen oder die Winkelregler drehen. Die Höhe bei Punktladungen ist zur Übersicht begrenzt.</p></div>
+</div></section></main>
+<script>"use strict";
+const K=8.9875517923e9,D=20,CUT=.85,BLUE="#1765a3",RED="#c83d42",GREEN="#14804a",PURPLE="#8854a1",ORANGE="#d97727",INK="#344550",GRAY="#748894";
+const MODES=["Plattenkondensator / Flammensonde","Wasserwanne (Idealmodell)","Punktladungen"],PRESETS=["Einzelne Punktladung","Dipol","Gleichnamige Ladungen","Drei Punktladungen"];
+const defaults={mode:0,preset:1,voltage:4,water:30,q1:4,q2:-4,q3:3,rx:0,ry:0,ax:4,ay:-4,bx:10,by:3,two:false,flame:true,equip:true,vectors:true,colors:true,surface:false,yaw:-55,pitch:29};
+const state={...defaults};
+const unit=m=>m.mode===0?"kV":"V",divisor=m=>m.mode===0?1000:1,voltage=m=>m.mode===0?m.voltage*1000:m.water;
+function charges(m){if(m.preset===0)return [[10,0,m.q1]];if(m.preset===1||m.preset===2)return [[6,0,m.q1],[14,0,m.q2]];return [[5,-3,m.q1],[15,-3,m.q2],[10,5,m.q3]];}
+function raw(m,x,y){
+ if(m.mode!==2)return [voltage(m)*x/D,-voltage(m)/(D*.01),0];
+ let p=0,ex=0,ey=0;
+ for(const [cx,cy,q] of charges(m)){if(q===0)continue;const dx=(x-cx)*.01,dy=(y-cy)*.01,r=Math.hypot(dx,dy);if(r<CUT*.01)return [NaN,NaN,NaN];const f=K*q*1e-9;p+=f/r;ex+=f*dx/r**3;ey+=f*dy/r**3;}return [p,ex,ey];
+}
+const ref=m=>raw(m,m.rx,m.ry)[0];
+const phi=(m,x,y)=>raw(m,x,y)[0]-ref(m);
+const difference=m=>m.two?raw(m,m.bx,m.by)[0]-raw(m,m.ax,m.ay)[0]:phi(m,m.bx,m.by);
+function reading(m,x,y){if(m.mode===0&&!m.flame&&Math.abs(x)>1e-9&&Math.abs(x-D)>1e-9)return NaN;return phi(m,x,y);}
+function measuredDifference(m){if(m.mode===0&&!m.flame&&(!Number.isFinite(reading(m,m.bx,m.by))||(m.two&&!Number.isFinite(reading(m,m.ax,m.ay)))))return NaN;return difference(m);}
+function percentile(values,p){const a=values.filter(Number.isFinite).sort((a,b)=>a-b);if(!a.length)return NaN;const i=(a.length-1)*p/100,j=Math.floor(i);return a[j]+(a[Math.min(j+1,a.length-1)]-a[j])*(i-j);}
+function rawGrid(m,n){return Array.from({length:n},(_,j)=>Array.from({length:n},(_,i)=>raw(m,i*20/(n-1),-10+j*20/(n-1))[0]));}
+function gridValues(m,n){const r=ref(m),valid=Number.isFinite(r);return rawGrid(m,n).map(row=>row.map(v=>(v-(valid?r:0))/divisor(m)));}
+function contourSegments(v,lev){const n=v.length,segments=[];if(n<2)return segments;const step=20/(n-1);
+ for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){
+  const a=[v[j][i],v[j][i+1],v[j+1][i+1],v[j+1][i]];if(!a.every(Number.isFinite))continue;
+  const pts=[[i*step,-10+j*step],[(i+1)*step,-10+j*step],[(i+1)*step,-10+(j+1)*step],[i*step,-10+(j+1)*step]],cross=[];
+  for(let k=0;k<4;k++){const l=(k+1)%4;if((a[k]>=lev)===(a[l]>=lev))continue;const t=(lev-a[k])/(a[l]-a[k]);cross.push([k,[pts[k][0]+t*(pts[l][0]-pts[k][0]),pts[k][1]+t*(pts[l][1]-pts[k][1])]]);}
+  if(cross.length===2)segments.push([cross[0][1],cross[1][1]]);
+  if(cross.length===4){const center=a.reduce((s,x)=>s+x,0)/4;if((center>=lev)===(a[0]>=lev)){segments.push([cross[0][1],cross[1][1]],[cross[2][1],cross[3][1]]);}else segments.push([cross[0][1],cross[3][1]],[cross[1][1],cross[2][1]]);}
+ }return segments;
+}
+function bounded(x,y){return [Math.round(Math.max(0,Math.min(20,x))*100)/100,Math.round(Math.max(-10,Math.min(10,y))*100)/100];}
+function nearest(m,p,project,maxDist=14){let key=null,min=maxDist;const candidates=[["r",[m.rx,m.ry]],["b",[m.bx,m.by]],...(m.two?[["a",[m.ax,m.ay]]]:[])];for(const [k,v] of candidates){const pt=project(...v),d=Math.hypot(pt[0]-p[0],pt[1]-p[1]);if(d<=min){min=d;key=k;}}return key;}
+const fmt=(x,n=2)=>Number.isFinite(x)?(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n).replace(".",","):"—";
+function tick(x){if(Math.abs(x)<1e-10)return "0";if(Math.abs(x)>=1e5||Math.abs(x)<.001){const e=Math.floor(Math.log10(Math.abs(x)));return fmt(x/10**e)+"·10"+String(e).replace(/[-0-9]/g,k=>"⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(k)]);}return Number(x.toPrecision(4)).toString().replace(".",",");}
+function parse(raw,lo,hi){const s=raw.trim();if(!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(s))throw Error("Bitte eine Zahl eingeben.");const v=Number(s.replace(",","."));if(!Number.isFinite(v)||v<lo||v>hi)throw Error("Zulässig: "+fmt(lo)+" bis "+fmt(hi)+".");return Math.sign(v)*Math.round((Math.abs(v)+1e-12)*100)/100;}
+
+const by=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+function element(p,name,a={},txt){const el=document.createElementNS(NS,name);for(const [k,v] of Object.entries(a))el.setAttribute(k,v);if(txt!==undefined)el.textContent=txt;p.appendChild(el);return el;}
+function line(p,x1,y1,x2,y2,stroke,w=1,dash=""){return element(p,"line",{x1,y1,x2,y2,stroke,"stroke-width":w,...(dash?{"stroke-dasharray":dash}:{})});}
+function label(p,x,y,s,a={}){return element(p,"text",{x,y,...a},s);}
+function arrow(p,a,b,col,w=2,dash="",head=7){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<.15)return;const u=dx/l,v=dy/l,h=Math.min(head,l*.75),k=h*.42;line(p,...a,...b,col,w,dash);element(p,"path",{d:`M ${b[0]} ${b[1]} L ${b[0]-h*u+k*v} ${b[1]-h*v-k*u} L ${b[0]-h*u-k*v} ${b[1]-h*v+k*u} Z`,fill:col});}
+function niceStep(span,n=5){let v=span/n,p=10**Math.floor(Math.log10(v));return ([1,2,2.5,5,10].find(a=>a*p>=v)||10)*p;}
+function graph(svg,x0,x1,y0,y1,opts={}){
+ svg.replaceChildren();let l=64,r=460,t=opts.top??15,b=opts.bottom??320;
+ if(opts.equal){const sc=Math.min((r-l)/(x1-x0),(b-t)/(y1-y0)),w=(x1-x0)*sc,h=(y1-y0)*sc;const cx=(l+r)/2,cy=(t+b)/2;l=cx-w/2;r=cx+w/2;t=cy-h/2;b=cy+h/2;}
+ const X=x=>l+(x-x0)/(x1-x0)*(r-l),Y=y=>b-(y-y0)/(y1-y0)*(b-t),P=(x,y)=>[X(x),Y(y)];
+ const id=svg.id+"-clip";const defs=element(svg,"defs");element(element(defs,"clipPath",{id}),"rect",{x:l,y:t,width:r-l,height:b-t});
+ const xs=opts.xstep||niceStep(x1-x0),ys=opts.ystep||niceStep(y1-y0);
+ for(let x=Math.ceil((x0-1e-9)/xs)*xs;x<=x1+1e-9;x+=xs){if(!opts.hideY)line(svg,X(x),t,X(x),b,Math.abs(x)<1e-9?"#9eacb8":"#dbe4eb");label(svg,X(x),b+17,opts.xlabels?opts.xlabels[Math.round(x)]||"":tick(x),{"text-anchor":"middle",style:opts.xlabels?"font-size:11px":""});}
+ if(!opts.hideY)for(let y=Math.ceil((y0-1e-9)/ys)*ys;y<=y1+1e-9;y+=ys){line(svg,l,Y(y),r,Y(y),Math.abs(y)<1e-9?"#9eacb8":"#dbe4eb");label(svg,l-8,Y(y)+4,tick(y),{"text-anchor":"end"});}
+ element(svg,"rect",{x:l,y:t,width:r-l,height:b-t,class:"border"});
+ if(!opts.noXLabel){const xlabel=label(svg,(l+r)/2,b+34,"",{"text-anchor":"middle",class:"axis-label"});element(xlabel,"tspan",{"font-style":"italic"},opts.xvar||"");element(xlabel,"tspan",{},opts.xunit?" / "+opts.xunit:"");}
+ if(!opts.hideY){const ylabel=label(svg,0,0,"",{transform:`translate(${l-47} ${(t+b)/2}) rotate(-90)`,"text-anchor":"middle",class:"axis-label"});element(ylabel,"tspan",{"font-style":"italic"},opts.yvar||"");element(ylabel,"tspan",{},opts.yunit?" / "+opts.yunit:"");}
+ const g=element(svg,"g",{"clip-path":"url(#"+id+")"});return {svg,g,X,Y,P,l,r,t,b};
+}
+
+function color(v,lim){if(!Number.isFinite(v))return [255,255,255];let t=Math.max(-1,Math.min(1,v/lim)),base=[226,228,231],end=t<0?[53,92,181]:[185,35,54];return base.map((x,i)=>Math.round(x+Math.abs(t)*(end[i]-x)));}
+const rgb=(v,lim)=>"rgb("+color(v,lim).join(",")+")";
+function poly(g,pts,col,w=2,dash=""){if(pts.length<2)return;element(g,"polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:col,"stroke-width":w,"stroke-linecap":"round","stroke-linejoin":"round",...(dash?{"stroke-dasharray":dash}:{})});}
+function dot(g,p,r,c,stroke="white",sw=1){element(g,"circle",{cx:p[0],cy:p[1],r,fill:c,stroke,"stroke-width":sw});}
+function leg(svg,x,y,col,txt,dash=""){line(svg,x,y-4,x+21,y-4,col,2.4,dash);label(svg,x+26,y,txt,{class:"legend"});}
+function pointsPath(g,vals,col,w=2,dash=""){let run=[];for(const p of vals){if(p===null){poly(g,run,col,w,dash);run=[];}else run.push(p);}poly(g,run,col,w,dash);}
+let mapGraph=null,gridCache=null;
+function cachedGrid(m){const key=[m.mode,m.preset,m.voltage,m.water,m.q1,m.q2,m.q3].join("|");if(!gridCache||gridCache.key!==key)gridCache={key,v:rawGrid(m,121)};const r=ref(m);return gridCache.v.map(row=>row.map(v=>(v-(Number.isFinite(r)?r:0))/divisor(m)));}
+function mapPlot(m){
+ const a=graph(by("map"),0,D,-10,10,{equal:true,xvar:"x",xunit:"cm",yvar:"y",yunit:"cm",top:20,bottom:430,xstep:5,ystep:5});const {svg,g,P,X,Y}=a;mapGraph=a;
+ const v=cachedGrid(m),flat=v.flat().filter(Number.isFinite),lim=Math.max(percentile(flat.map(Math.abs),95)||0,.001),valid=Number.isFinite(ref(m));
+ if(m.colors){
+  // Raster colour field, with numerical contours drawn as vector paths on top.
+  const canvas=document.createElement("canvas"),n=v.length;canvas.width=n;canvas.height=n;const ctx=canvas.getContext("2d"),im=ctx.createImageData(n,n);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const c=color(v[n-1-j][i],lim),k=(j*n+i)*4;im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=190;}
+  ctx.putImageData(im,0,0);element(g,"image",{x:a.l,y:a.t,width:a.r-a.l,height:a.b-a.t,href:canvas.toDataURL(),preserveAspectRatio:"none"});
+ }
+ by("color-key").hidden=!m.colors;by("color-min").textContent=fmt(-lim)+" "+unit(m);by("color-max").textContent=fmt(lim)+" "+unit(m);
+ const lo=percentile(flat,3),hi=percentile(flat,97),used=[];
+ if(m.equip&&Number.isFinite(lo)&&hi-lo>1e-9){
+  const step=niceStep(hi-lo,8),levels=[];for(let z=Math.ceil(lo/step)*step;z<hi;z+=step)if(z>lo&&Math.abs(z)>1e-10)levels.push(z);if(lo<0&&hi>0)levels.push(0);
+  for(const z of levels){const seg=contourSegments(v,z);if(!seg.length)continue;const isZero=z===0,col=isZero?GREEN:"#42586b";
+   element(g,"path",{d:seg.map(([p,q])=>{const x=P(...p),y=P(...q);return "M"+x.join(",")+"L"+y.join(",")}).join(" "),fill:"none",stroke:col,"stroke-width":isZero?2:1,opacity:.9});
+   // Place one readable label on a segment away from probes and other labels.
+   let candidates=seg.map(([p,q])=>[(p[0]+q[0])/2,(p[1]+q[1])/2]).filter(p=>p[0]>.7&&p[0]<19.3&&Math.abs(p[1])<8.8);
+   const sensors=[[m.rx,m.ry],[m.bx,m.by],...(m.two?[[m.ax,m.ay]]:[])];
+   candidates=candidates.filter(p=>sensors.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>1.8)&&used.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>1.35));
+   if(candidates.length){candidates.sort((p,q)=>Math.abs(p[1]-7)-Math.abs(q[1]-7));let p=candidates[0];used.push(p);label(g,X(p[0]),Y(p[1])-3,tick(z),{"text-anchor":"middle",class:"label-bg",style:"fill:"+col+";font-size:10px"});}
+  }
+ }
+ if(m.vectors){const arr=[];for(let i=0;i<15;i++)for(let j=0;j<15;j++){let x=.7+18.6*i/14,y=-9.3+18.6*j/14,[_p,ex,ey]=raw(m,x,y),mag=Math.hypot(ex,ey);if(Number.isFinite(mag)&&mag>1e-10)arr.push({x,y,ex,ey,mag});}const scale=Math.max(percentile(arr.map(p=>p.mag),75)||0,1e-12);for(const {x,y,ex,ey,mag} of arr){const s=.85/Math.max(scale,mag);arrow(g,P(x-ex*s/2,y-ey*s/2),P(x+ex*s/2,y+ey*s/2),"#427ca9",1.3,"",5);}}
+ if(m.mode!==2){for(const [x,c,s] of [[0,voltage(m)?BLUE:GRAY,voltage(m)?"−":"0"],[20,voltage(m)?RED:GRAY,voltage(m)?"+":"0"]]){line(svg,...P(x,-9.8),...P(x,9.8),c,6);for(let y=-9;y<=9;y+=3)label(g,X(x===0?.45:19.55),Y(y)+3,s,{"text-anchor":"middle",style:"fill:"+c+";font-size:10px"});}}
+ else charges(m).forEach(([x,y,q],i)=>{const p=P(x,y),c=q>0?RED:q<0?BLUE:GRAY;if(q!==0)dot(g,p,Math.abs(X(x+CUT)-X(x)),"white",GRAY,1);dot(g,p,8,c);label(g,p[0],p[1]+4,q>0?"+":q<0?"−":"0",{"text-anchor":"middle",style:"fill:white;font-weight:600"});label(g,p[0],p[1]+22,"Q"+(i+1),{"text-anchor":"middle",class:"label-bg","font-style":"italic"});});
+ for(const [name,p,c] of [["R",[m.rx,m.ry],GREEN],...(m.two?[["A",[m.ax,m.ay],ORANGE]]:[]),["B",[m.bx,m.by],PURPLE]]){
+  const q=P(...p);if(name==="R")element(svg,"rect",{x:q[0]-5,y:q[1]-5,width:10,height:10,fill:"white",stroke:c,"stroke-width":2.4});else dot(svg,q,5.5,"white",c,2.4);
+  let dx=name==="A"?-9:9,dy=name==="R"?16:-9;if(p[0]<5)dx=9;else if(p[0]>15)dx=-9;if(p[1]>8)dy=16;
+  const val=phi(m,...p)/divisor(m),theory=name!=="R"&&m.mode===0&&!m.flame&&!Number.isFinite(reading(m,...p));
+  label(svg,q[0]+dx,q[1]+dy,name+" "+fmt(val)+(Number.isFinite(val)?" "+unit(m):"")+(theory?" (theor.)":""),{"text-anchor":dx>0?"start":"end",class:"label-bg",style:"fill:"+c+";font-weight:600;font-size:12px"});
+ }
+ label(svg,a.l+4,a.t+13,(valid?"φ relativ zu R · ":"R im Nahbereich: φ relativ zu ∞ · ")+unit(m),{class:"label-bg annotation"});
+}
+function profilePlot(m){
+ const svg=by("profile");if(!Number.isFinite(ref(m))){svg.replaceChildren();label(svg,240,125,"Bezugspunkt R im ausgeblendeten Nahbereich.",{"text-anchor":"middle"});label(svg,240,145,"Bitte R verschieben.",{"text-anchor":"middle"});return;}
+ const ys=[["B",m.by,PURPLE,m.bx],...(m.two?[["A",m.ay,ORANGE,m.ax]]:[])],xs=Array.from({length:501},(_,i)=>20*i/500),vs=ys.map(([,y])=>xs.map(x=>phi(m,x,y)/divisor(m))),good=vs.flat().filter(Number.isFinite);
+ let lo=Math.min(0,...good),hi=Math.max(0,...good),pad=Math.max(.1,(hi-lo)*.1);
+ const a=graph(svg,0,20,lo-pad,hi+pad,{xvar:"x",xunit:"cm",yvar:"φ",yunit:unit(m),top:39,bottom:215,xstep:5}),{g,P}=a;
+ line(g,...P(0,0),...P(20,0),GREEN,1.3,"3 3");
+ ys.forEach(([name,y,c,x],i)=>{const same=i===1&&Math.abs(y-ys[0][1])<1e-9;if(!same){pointsPath(g,vs[i].map((v,j)=>Number.isFinite(v)?P(xs[j],v):null),c,2.4,i?"6 4":"");leg(svg,65+i*190,13,c,"y = y"+name+" ("+fmt(y,1)+" cm)",i?"6 4":"");}
+  const v=phi(m,x,y)/divisor(m);if(Number.isFinite(v)){line(g,...P(x,lo-pad),...P(x,hi+pad),c,.9,"3 3");dot(g,P(x,v),5,c);}});
+ leg(svg,65,28,GREEN,"φR = 0","3 3");
+}
+function barPlot(m){
+ const svg=by("low");if(!Number.isFinite(ref(m))){svg.replaceChildren();label(svg,240,135,"Bezugspunkt R verschieben.",{"text-anchor":"middle"});return;}
+ const a0=m.two?phi(m,m.ax,m.ay)/divisor(m):0,b=phi(m,m.bx,m.by)/divisor(m),vals=m.two?[0,a0,b]:[0,b],cols=m.two?[GREEN,ORANGE,PURPLE]:[GREEN,PURPLE],labs=m.two?["R","A","B"]:["R","B"],good=vals.filter(Number.isFinite),span=Math.max(.1,...good.map(Math.abs)),lo=Math.min(0,...good)-.25*span,hi=Math.max(0,...good)+.3*span;
+ const a=graph(svg,-.65,vals.length-.1,lo,hi,{xvar:"",xunit:"",yvar:"φ",yunit:unit(m),top:30,bottom:232,xstep:1,xlabels:labs,noXLabel:true});const {g,X,Y,P}=a;
+ vals.forEach((v,i)=>{if(!Number.isFinite(v)){label(g,X(i),Y(0)-7,"—",{"text-anchor":"middle"});return;}let y=Y(v),z=Y(0);element(g,"rect",{x:X(i-.22),y:Math.min(y,z),width:X(i+.22)-X(i-.22),height:Math.max(.5,Math.abs(y-z)),fill:cols[i]});dot(g,P(i,v),3.7,cols[i]);label(g,X(i),y+(v<0?15:-8),fmt(v),{"text-anchor":"middle",class:"label-bg",style:"fill:"+cols[i]});});
+ const sub=m.two?"AB":"RB";if(Number.isFinite(a0)&&Number.isFinite(b)&&Math.abs(b-a0)>span*.02){let x=vals.length-.5;arrow(g,P(x,a0),P(x,b),INK,1.4,"",6);arrow(g,P(x,b),P(x,a0),INK,1.4,"",6);label(g,X(x)-6,Y((a0+b)/2),"U"+sub,{"text-anchor":"end",class:"label-bg","font-style":"italic"});}
+ const eq=label(svg,65,14,"",{class:"annotation"});element(eq,"tspan",{"font-style":"italic"},"U");element(eq,"tspan",{"baseline-shift":"sub","font-size":9},sub);element(eq,"tspan",{}," = φB − φ"+(m.two?"A":"R")+" = "+fmt(difference(m)/divisor(m))+" "+unit(m));
+}
+function surfacePlot(m){
+ const svg=by("low");svg.replaceChildren();if(!Number.isFinite(ref(m))){label(svg,240,135,"Bezugspunkt R verschieben.",{"text-anchor":"middle"});return;}
+ const n=37,v=gridValues(m,n),flat=v.flat().filter(Number.isFinite);if(!flat.length)return;
+ const lim=Math.max((m.mode===2?percentile(flat.map(Math.abs),95):Math.max(...flat.map(Math.abs)))||0,.01);
+ const az=m.yaw*Math.PI/180,el=m.pitch*Math.PI/180,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+ // Orthographic projection, equal x/y scale, normalized height.
+ const proj=(x,y,z)=>{let xx=(x-10)/10,yy=y/10,zz=Math.max(-1,Math.min(1,z/lim))*.70;let xx2=ca*xx-sa*yy,yy2=sa*xx+ca*yy;return [240+132*xx2,140-76*(zz*ce-yy2*se),yy2*ce+zz*se];};
+ const polys=[];
+ for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){let vals=[v[j][i],v[j][i+1],v[j+1][i+1],v[j+1][i]];if(!vals.every(Number.isFinite))continue;let xy=[[20*i/(n-1),-10+20*j/(n-1)],[20*(i+1)/(n-1),-10+20*j/(n-1)],[20*(i+1)/(n-1),-10+20*(j+1)/(n-1)],[20*i/(n-1),-10+20*(j+1)/(n-1)]],p=xy.map((a,k)=>proj(...a,vals[k])),z=vals.reduce((s,x)=>s+x,0)/4;polys.push({p,z,depth:p.reduce((s,x)=>s+x[2],0)/4});}
+ const base=[[0,-10],[20,-10],[20,10],[0,10]].map(p=>proj(...p,-lim));element(svg,"polygon",{points:base.map(p=>p.slice(0,2).join(",")).join(" "),fill:"#eef2f6",stroke:"#b3c4d2","stroke-width":.8});
+ for(let x=0;x<=20;x+=5)line(svg,...proj(x,-10,-lim).slice(0,2),...proj(x,10,-lim).slice(0,2),"#cbd6df",.7);
+ for(let y=-10;y<=10;y+=5)line(svg,...proj(0,y,-lim).slice(0,2),...proj(20,y,-lim).slice(0,2),"#cbd6df",.7);
+ polys.sort((a,b)=>a.depth-b.depth);for(const {p,z} of polys)element(svg,"polygon",{points:p.map(q=>q.slice(0,2).join(",")).join(" "),fill:rgb(z,lim),stroke:rgb(z,lim),"stroke-width":.45});
+ // Axes and scale labels independent of camera to remain readable.
+ const o=proj(0,-10,-lim),x=proj(20,-10,-lim),y=proj(0,10,-lim),z=proj(0,-10,lim);
+ line(svg,...o.slice(0,2),...x.slice(0,2),INK,1.2);line(svg,...o.slice(0,2),...y.slice(0,2),INK,1.2);line(svg,...o.slice(0,2),...z.slice(0,2),INK,1.2);
+ for(const [p,t] of [[x,"x / cm"],[y,"y / cm"],[z,"φ / "+unit(m)]])label(svg,Math.max(28,Math.min(447,p[0])),Math.max(14,Math.min(254,p[1]+13)),t,{"text-anchor":"middle",class:"label-bg","font-size":"12px"});
+ label(svg,10,14,"Höhenbereich: "+fmt(-lim)+" bis "+fmt(lim)+" "+unit(m),{class:"label-bg annotation"});
+}
+const specs=[["voltage","Spannung <i>U</i><sub>0</sub>",0,6,"kV"],["water","Spannung <i>U</i><sub>0</sub>",0,60,"V"],["q1","Ladung <i>Q</i><sub>1</sub>",-10,10,"nC"],["q2","Ladung <i>Q</i><sub>2</sub>",-10,10,"nC"],["q3","Ladung <i>Q</i><sub>3</sub>",-10,10,"nC"],["rx","<i>x</i><sub>R</sub>",0,20,"cm"],["ry","<i>y</i><sub>R</sub>",-10,10,"cm"],["ax","<i>x</i><sub>A</sub>",0,20,"cm"],["ay","<i>y</i><sub>A</sub>",-10,10,"cm"],["bx","<i>x</i><sub>B</sub>",0,20,"cm"],["by","<i>y</i><sub>B</sub>",-10,10,"cm"],["yaw","Drehwinkel",-180,180,"°"],["pitch","Neigung",15,75,"°"]];
+const controls={};let pending=false,drag=null,spin=null;
+function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;render();});}}
+function status(s){by("status").textContent=s;by("status").hidden=!s;}
+function buildControl([key,title,lo,hi,unit]){
+ const wrap=by(key+"-control");wrap.classList.add("control");wrap.innerHTML=`<div class="row"><label for="${key}-number">${title}</label><span class="num"><input id="${key}-number" type="text" inputmode="decimal" aria-label="${key} in ${unit}"><span class="unit">${unit}</span></span></div><input id="${key}-range" type="range" min="${lo}" max="${hi}" step="0.01" aria-label="${title.replace(/<[^>]+>/g,"")}">`;
+ const input=by(key+"-number"),range=by(key+"-range");const sync=()=>{input.value=fmt(state[key]);range.value=state[key];};controls[key]=sync;
+ const commit=()=>{try{state[key]=parse(input.value,lo,hi);status("");}catch(e){status(title.replace(/<[^>]+>/g,"")+": "+e.message);}sync();schedule();};
+ range.addEventListener("input",()=>{state[key]=Number(range.value);status("");sync();schedule();});input.addEventListener("blur",commit);input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();commit();input.select();}else if(e.key==="Escape"){sync();status("");}});sync();
+}
+function pointerXY(e){const svg=by("map"),matrix=svg.getScreenCTM();if(!matrix||!mapGraph)return null;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const a=p.matrixTransform(matrix.inverse()),g=mapGraph;return {p:[a.x,a.y],x:20*(a.x-g.l)/(g.r-g.l),y:-10+20*(g.b-a.y)/(g.b-g.t)};}
+function installPointers(){
+ const svg=by("map");svg.addEventListener("pointerdown",e=>{if(e.button!==0)return;const u=pointerXY(e);if(!u)return;const key=nearest(state,u.p,mapGraph.P,16);if(key!==null){e.preventDefault();drag={key,id:e.pointerId};svg.setPointerCapture(e.pointerId);}});
+ svg.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const u=pointerXY(e);if(!u)return;const [x,y]=bounded(u.x,u.y);state[drag.key+"x"]=x;state[drag.key+"y"]=y;controls[drag.key+"x"]();controls[drag.key+"y"]();schedule();});
+ for(const ev of ["pointerup","pointercancel","lostpointercapture"])svg.addEventListener(ev,e=>{if(drag&&drag.id===e.pointerId)drag=null;});
+ const low=by("low");low.addEventListener("pointerdown",e=>{if(!state.surface||e.button!==0)return;e.preventDefault();spin={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:state.yaw,pitch:state.pitch};low.setPointerCapture(e.pointerId);});
+ low.addEventListener("pointermove",e=>{if(!spin||spin.id!==e.pointerId)return;let yaw=spin.yaw+(e.clientX-spin.x)*.6;state.yaw=Math.round((((yaw+180)%360+360)%360-180)*100)/100;state.pitch=Math.round(Math.max(15,Math.min(75,spin.pitch-(e.clientY-spin.y)*.4))*100)/100;controls.yaw();controls.pitch();schedule();});
+ for(const ev of ["pointerup","pointercancel","lostpointercapture"])low.addEventListener(ev,e=>{if(spin&&spin.id===e.pointerId)spin=null;});
+}
+function presetChange(){state.preset=Number(by("preset").value);state.q1=4;state.q2=state.preset===2?4:-4;state.q3=3;for(const k of ["q1","q2","q3"])controls[k]();schedule();}
+function syncRadios(){document.querySelectorAll('input[name="mode"]').forEach(el=>el.checked=Number(el.value)===state.mode);}
+function render(){
+ by("plate-controls").hidden=state.mode!==0;by("water-controls").hidden=state.mode!==1;by("point-controls").hidden=state.mode!==2;by("q2-control").hidden=state.preset===0;by("q3-control").hidden=state.preset!==3;by("a-controls").hidden=!state.two;by("surface-controls").hidden=!state.surface;by("surface-help").hidden=!state.surface;
+ by("map-title").textContent=MODES[state.mode];by("low-title").textContent=state.surface?(state.mode===2?"Potenziallandschaft (3D, begrenzte Höhe)":"Potenziallandschaft (3D)"):"Potenziale und Spannungsdifferenz";
+ by("low").classList.toggle("rotatable",state.surface);
+ mapPlot(state);profilePlot(state);if(state.surface)surfacePlot(state);else barPlot(state);
+ const u=unit(state),d=divisor(state),r=ref(state),pvA=reading(state,state.ax,state.ay)/d,pvB=reading(state,state.bx,state.by)/d,diff=measuredDifference(state)/d,sub=state.two?"AB":"RB",[_p,ex,ey]=raw(state,state.bx,state.by);
+ const F=sub=>"<i>E</i><sub>"+sub+"</sub>",P=sub=>"<i>φ</i><sub>"+sub+"</sub>",U="<i>U</i><sub>"+sub+"</sub>";
+ const vals=[[P("R"),Number.isFinite(r)?0:NaN,u],...(state.two?[[P("A"),pvA,u]]:[]),[P("B"),pvB,u],[U,diff,u],[F("x")+" an B",ex/1000,"kV/m"],[F("y")+" an B",ey/1000,"kV/m"],["|<i>E</i>| an B",Math.hypot(ex,ey)/1000,"kV/m"]];
+ by("results").innerHTML=vals.map(([name,v,un])=>`<dt>${name}</dt><dd>${fmt(v)}${Number.isFinite(v)?" "+un:""}</dd>`).join("");
+ let text=Number.isFinite(r)?P("R")+" = 0 "+u:"R im Nahbereich";
+ if(state.two)text+=" · "+P("A")+" = <strong>"+fmt(pvA)+(Number.isFinite(pvA)?" "+u:"")+"</strong>";
+ text+=" · "+P("B")+" = <strong>"+fmt(pvB)+(Number.isFinite(pvB)?" "+u:"")+"</strong> · "+U+" = <strong>"+fmt(diff)+(Number.isFinite(diff)?" "+u:"")+"</strong>";
+ by("summary").innerHTML="<div>"+text+"</div><p class='small'>Messrichtung: "+(state.two?"A → B (φB − φA).":"R → B (φB − φR).")+" Eine Änderung von R verschiebt die Potenziale, nicht UAB."+ (state.mode===0&&!state.flame?" Ohne Flamme: Diagramme zeigen theoretische Werte, nicht den Sondenmesswert.":"")+"</p>";
+ let note="Die Feldpfeile zeigen vom höheren zum niedrigeren Potenzial. Entlang einer Äquipotenziallinie bleibt φ konstant.";
+ if(state.mode===0)note+=" Flammensonde: idealisierte lokale Potenzialmessung. Ohne Flamme kein verlässlicher Feldmesswert außer beim Kontakt mit einer Platte.";
+ if(state.mode===1)note+=" Wasserwanne: idealisierte lineare Potenzialverteilung ohne Rand- und Elektrodeneffekte.";
+ if(state.mode===2)note+=" Punktladungen im Vakuum. Feldpfeile zur Übersicht skaliert. Nahbereich r < 0,85 cm ausgeblendet. Farben und 3D-Höhe begrenzt; Messwerte außerhalb des Nahbereichs nicht abgeschnitten.";
+ by("note").textContent=note;by("map-help").textContent=state.two?"R, A und B mit Maus oder Finger verschieben.":"R und die Sonde B können mit Maus oder Finger verschoben werden.";
+}
+function init(){
+ by("modes").innerHTML=MODES.map((s,i)=>`<label><input type="radio" name="mode" value="${i}">${s}</label>`).join("");by("preset").innerHTML=PRESETS.map((s,i)=>`<option value="${i}">${s}</option>`).join("");by("preset").value=state.preset;specs.forEach(buildControl);syncRadios();
+ for(const input of document.querySelectorAll('input[name="mode"]'))input.addEventListener("change",()=>{state.mode=Number(input.value);drag=null;schedule();});
+ by("preset").addEventListener("change",presetChange);
+ for(const k of ["two","flame","equip","vectors","colors","surface"]){by(k).checked=state[k];by(k).addEventListener("change",()=>{state[k]=by(k).checked;drag=null;spin=null;schedule();});}
+ by("reset").addEventListener("click",()=>{const mode=state.mode;Object.assign(state,defaults,{mode});drag=null;spin=null;Object.values(controls).forEach(f=>f());syncRadios();by("preset").value=state.preset;for(const k of ["two","flame","equip","vectors","colors","surface"])by(k).checked=state[k];status("");schedule();});
+ installPointers();render();
+}
+if(typeof document!=="undefined")init();
+if(typeof module!=="undefined")module.exports={raw,ref,phi,difference,reading,measuredDifference,charges,gridValues,contourSegments,parse,nearest,bounded,defaults,color,percentile};
+</script></body></html>
