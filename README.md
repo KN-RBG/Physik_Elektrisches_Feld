@@ -9,4 +9,4 @@ Physik Kursstufe – Simulationen zum elektrischen Feld, analog zu [Physik_Magne
 - [Virtuelle Experimente (zurückgestellt)](virtuelle_experimente/README.md)
 - [Zentrales Simulationsportal](https://kn-rbg.github.io/Physik_Simulationen/)
 
-Stand: Projektplan auf die Unterrichtsgliederung abgestimmt (21 Simulationen: 18 skriptbezogene und 3 verbindliche Vertiefungen); Messdatenexport und weitere Auswertungsfunktionen nur bei späterem Bedarf; Feldliniensimulation in Python und HTML überarbeitet; HTML-Browser-Praxistest steht an. Bestehende Simulationen aus dem Magnetfeldprojekt werden verlinkt, nicht dupliziert.
+Stand: Projektplan auf die Unterrichtsgliederung abgestimmt (21 Simulationen: 18 skriptbezogene und 3 verbindliche Vertiefungen); Messdatenexport und weitere Auswertungsfunktionen nur bei späterem Bedarf; Feldliniensimulation in Python und HTML freigegeben; Simulation 02 (Stromstärke und Ladung) in Python zur Erprobung. Bestehende Simulationen aus dem Magnetfeldprojekt werden verlinkt, nicht dupliziert.
