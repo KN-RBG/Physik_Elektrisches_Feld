@@ -2,6 +2,8 @@
 
 Kursstufe, Skript 1.11, S. 1-62–1-67.
 
+[HTML-Simulation starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/08_flaechenladungsdichte/simulation.html)
+
 [Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/08_flaechenladungsdichte/flaechenladungsdichte.py)
 
 ## Untersuchungen
@@ -19,4 +21,4 @@ Modell: angeschlossene ideale Spannungsquelle, homogenes Feld, Randfelder vernac
 
 Python 3 mit NumPy, Matplotlib (inklusive Pillow) und Tkinter. Start: `python flaechenladungsdichte.py`. Tests: `python flaechenladungsdichte.py --test`.
 
-Stand: Python implementiert, zwölf Modell-, Eingabe- und Grafiktests bestanden; interaktiver Desktop-Praxistest und HTML offen. Portalaufnahme nach HTML-Fertigstellung.
+Stand: Python und HTML verfügbar. Je zwölf Modelltests, simulierte HTML-Bedienprüfung und 160 Python/HTML-Vergleichsfälle mit je sechs Diagrammen bestanden. Praktische Tests im Desktop- bzw. Webbrowser stehen noch aus.
