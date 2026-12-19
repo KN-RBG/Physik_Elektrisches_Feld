@@ -1,6 +1,6 @@
-# 08 – Flächenladungsdichte und Feldstärke im Kondensator
+# 08 – Plattenkondensator – Ladung, Feldstärke und Kapazität
 
-Kursstufe, Skript 1.11, S. 1-62–1-67.
+Kursstufe, Skript 1.11–1.12, S. 1-62–1-68.
 
 [HTML-Simulation starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/08_flaechenladungsdichte/simulation.html)
 
@@ -14,6 +14,7 @@ Kursstufe, Skript 1.11, S. 1-62–1-67.
 4. Ladung als Funktion des Plattenabstands bei konstanter Fläche und Spannung.
 5. Linearisierung der Abstandsabhängigkeit gegen 1/d.
 6. Flächenladungsdichte als Funktion der Feldstärke; optionaler Quotient in SI-Einheiten zur Bestimmung der elektrischen Feldkonstante.
+7. Kapazität: ein bis drei Plattenkondensatoren mit unabhängig veränderbarer Fläche und Abstand bei gemeinsamer Spannung; Q-U-Diagramm mit C als Steigung und zuschaltbarem Steigungsdreieck für Kondensator 1. Auch bei U = 0 bleibt C definiert.
 
 Alle Parameterregler mit synchronisierten Zahleneingaben (Komma oder Punkt). Die Kurve hält die jeweils übrigen Parameter konstant; diese können bewusst neu eingestellt werden. Position des Ladungslöffels auch direkt im Plattenbild wählbar. Grafiken schematisch; Ladungszeichen und Feldlinienzahl qualitativ. Quotient bzw. Produkt zuschaltbar. Kein Messdatenexport.
 
@@ -21,4 +22,4 @@ Modell: angeschlossene ideale Spannungsquelle, homogenes Feld, Randfelder vernac
 
 Python 3 mit NumPy, Matplotlib (inklusive Pillow) und Tkinter. Start: `python flaechenladungsdichte.py`. Tests: `python flaechenladungsdichte.py --test`.
 
-Stand: Python und HTML verfügbar. Je zwölf Modelltests, simulierte HTML-Bedienprüfung und 160 Python/HTML-Vergleichsfälle mit je sechs Diagrammen bestanden. Praktische Tests im Desktop- bzw. Webbrowser stehen noch aus.
+Stand: Python und HTML verfügbar. 14 Python-Tests, 12 bisherige HTML-Modelltests, zusätzliche Tests zum Kapazitätsvergleich, simulierte HTML-Bedienprüfung, 160 Python/HTML-Vergleichsfälle mit je sechs bisherigen Diagrammen sowie 160 zusätzliche Vergleichsfälle im Kapazitätsmodus bestanden. Praktische Tests im Desktop- bzw. Webbrowser stehen noch aus.
