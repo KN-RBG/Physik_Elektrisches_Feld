@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Potenziale und Spannungen in Schaltungen – Physik Kursstufe</title><style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:#fff;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}main{max-width:1530px;margin:1rem auto;display:grid;grid-template-columns:335px minmax(0,1fr);gap:1rem;padding:0 1rem;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.85rem;min-width:0}fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 .65rem;padding:.5rem .65rem;min-width:0}legend{font-weight:600;padding:0 .25rem}label{display:block;margin:.25rem 0;cursor:pointer}input[type=checkbox],input[type=radio]{accent-color:#1765a3;margin:0 .4rem 0 0}input[type=range]{width:100%;accent-color:#1765a3;margin:0;display:block}button,select{font:inherit;border:1px solid #afc2d0;border-radius:5px;color:#19344b;background:#eef5fa;padding:.4rem .6rem;width:100%;cursor:pointer;margin-top:.4rem}select{background:white;margin-top:.15rem;min-width:0}button:hover{background:#dcebf4}button:focus-visible,input:focus-visible,select:focus-visible,.node:focus-visible{outline:2px solid #1765a3;outline-offset:2px}.row{display:flex;justify-content:space-between;align-items:center;gap:.45rem;font-size:.92rem}.row select{width:auto}.num{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}.num input,input.answer{width:4.7rem;padding:.18rem .3rem;border:1px solid #afc2d0;border-radius:4px;font:inherit;color:#19344b;text-align:right;font-variant-numeric:tabular-nums;background:#fff}.num .unit{min-width:2.4em;font-size:.86rem}h2{font-size:1.1rem;margin:0 0 .55rem}.small{font-size:.84rem;color:#506579;margin:.4rem 0 0}[hidden]{display:none!important}.note{font-size:.88rem;margin:.75rem 0 0;color:#506579}.plot svg{display:block;width:100%;height:auto}.plot{padding:.75rem;margin-top:.8rem}.status{color:#a14d16;font-size:.85rem}.control{margin:.4rem 0 .65rem}.warning{display:none}.formula{font-size:1.3rem;font-weight:600;line-height:1.6;margin:0 0 .5rem;font-variant-numeric:tabular-nums}sub{font-size:.72em;vertical-align:-.28em;line-height:0}svg text{font-family:system-ui,sans-serif;fill:#253d50;font-size:13px}svg text.axis-label{font-size:14px}svg text.annotation{font-size:12px}svg .grid{stroke:#dbe4eb;stroke-width:1}svg .axis{stroke:#94a6b2;stroke-width:1}svg .border{stroke:#8196a6;fill:none}svg .curve{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.blue{color:#1765a3}.red{color:#c83d42}.green{color:#14804a}.purple{color:#8854a1}.node{cursor:pointer;outline:none}.node:hover .hit,.node:focus-visible .hit{stroke:#87949d;stroke-width:1.5}.buttons{display:flex;gap:.4rem}.buttons button{flex:1;min-width:0;font-size:.85rem}.summary{font-variant-numeric:tabular-nums}.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem .9rem;border-top:1px solid var(--border);padding-top:.6rem}.readouts .title{font-size:.9rem}.readouts .value{font-size:1.1rem;font-weight:600}.currents{margin-top:.65rem}.legend-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1rem;font-size:.84rem}.legend-row span:before{content:"";display:inline-block;width:.7em;height:.7em;border:2px solid currentColor;border-radius:50%;margin-right:.3em}.legend-row .route:before{border-radius:2px;background:#d6c5e2;border:none;width:1em}.route-result{font-size:.95rem;font-weight:600;margin:.35rem 0 0}.scroll-plot{overflow-x:auto}.scroll-plot svg{min-width:480px}
+@media(max-width:1100px){main{grid-template-columns:300px minmax(0,1fr)}.formula{font-size:1.15rem}}
+@media(max-width:720px){main{grid-template-columns:1fr;padding:0 .6rem}.warning{display:block}.panel{padding:.65rem}.readouts .value{font-size:1rem}.readouts .title{font-size:.82rem}}
+</style></head><body>
+<header><a href="../../index.html">← Elektrisches Feld</a><h1>Potenziale und Spannungen in Schaltungen</h1></header>
+<main><section class="panel" aria-label="Steuerung">
+<fieldset><legend>Schaltung</legend><label for="mode" class="small">Schaltungsart</label><select id="mode"></select><div id="parameters"></div></fieldset>
+<fieldset><legend>Multimeter-Anschlüsse und Masse</legend>
+<div class="row"><label class="green"><input type="radio" name="role" value="ground">Masse (<i>φ</i> = 0 V)</label><select id="ground" aria-label="Massepunkt"></select></div>
+<div class="row"><label class="blue"><input type="radio" name="role" value="a">Multimeter A (COM)</label><select id="a" aria-label="Knoten für Multimeter A (COM)"></select></div>
+<div class="row"><label class="red"><input type="radio" name="role" value="b" checked>Multimeter B (V)</label><select id="b" aria-label="Knoten für Multimeter B (V)"></select></div>
+<p class="small">Messleitung oder Masse links auswählen und im Schaltbild auf einen Knoten klicken.</p><button id="swap">Messleitungen A und B tauschen</button></fieldset>
+<fieldset><legend>Weg für Potenzialdiagramm</legend><div class="row"><label for="start">Start</label><select id="start"></select><label for="end">Ende</label><select id="end"></select></div>
+<label class="small" for="path">Knotenfolge</label><select id="path"></select><div class="buttons"><button id="reverse">Richtung umkehren</button><button id="from-meter">COM → V</button></div>
+<label><input id="highlight" type="checkbox" checked>Weg im Schaltbild markieren</label><p class="small purple" id="path-status"></p><p class="route-result purple" id="delta"></p></fieldset>
+<fieldset><legend>Darstellung</legend><label><input id="current" type="checkbox" checked>Stromrichtung anzeigen</label><label><input id="practice" type="checkbox">Übungsmodus (Werte ausblenden)</label>
+<div id="exercise" hidden><p class="small">Berechne die Spannung B (V) gegen A (COM).</p><div class="row"><label for="answer"><i>U</i><sub>AB</sub> =</label><input id="answer" class="answer" inputmode="decimal" autocomplete="off"> V</div><label><input id="unknown" type="checkbox">nicht bestimmt</label><div class="buttons"><button id="check">Prüfen</button><button id="reveal">Lösung zeigen</button></div><p class="status" id="feedback" role="status"></p></div>
+<button id="reset">Ausgangszustand</button><p class="status" id="status" role="status" hidden></p></fieldset><p class="small warning">Für eine gleichzeitige Ansicht aller Diagramme empfiehlt sich ein größerer Bildschirm.</p>
+</section>
+<section class="display" aria-label="Schaltbild und Auswertung">
+<div class="panel summary"><h2>Multimeter – Gleichspannung</h2><p class="formula" id="formula"></p><div class="readouts" id="potentials"></div><div class="readouts currents" id="currents" hidden></div></div>
+<div class="panel plot"><h2>Schaltbild</h2><div class="scroll-plot"><svg id="circuit" viewBox="0 0 760 360" role="group" aria-label="Schaltbild mit auswählbaren Knoten"></svg></div><div class="legend-row"><span class="blue">A (COM)</span><span class="red">B (V)</span><span class="green">Masse / Stromrichtung</span><span class="purple route" id="path-legend">Weg</span></div></div>
+<div class="panel plot"><h2>Potenziale entlang des gewählten Wegs</h2><div class="scroll-plot"><svg id="profile" viewBox="0 0 760 245" role="img" aria-label="Potenzialdiagramm entlang der Knotenfolge"></svg></div><p class="small" id="profile-note"></p></div>
+<p class="note" id="note"></p>
+</section></main>
+<script>
+"use strict";
+const BLUE="#1765a3",RED="#c83d42",GREEN="#14804a",PURPLE="#8854a1",INK="#344550",GRAY="#87949d";
+const MODES=["Spannungsquellen in Reihe","Reihenschaltung von Widerständen","Parallelschaltung mit Schaltern","Spannungsteiler (Potentiometer)","Getrennte Schaltungsteile"];
+const DEFAULT={mode:0,u1:2,u2:2,u3:2,p1:false,p2:false,p3:false,r1:100,r2:200,r3:200,ratio:50,s1:true,s2:true};
+const CONTROLS=[["u1","u2","u3"],["u1","r1","r2","r3","s1"],["u1","r1","r2","s1","s2"],["u1","r1","ratio"],["u1","u2","s1"]];
+const fmt=(x,n=2)=>Number.isFinite(x)?(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n).replace(".",","):"nicht bestimmt";
+function parse(raw,lo,hi,step){
+ const s=String(raw).trim();if(!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(s))throw Error("Bitte eine Zahl eingeben.");
+ const x=Number(s.replace(",","."));if(!Number.isFinite(x)||x<lo||x>hi)throw Error("Zulässig: "+fmt(lo)+" bis "+fmt(hi)+".");
+ return Number((Math.round(x/step)*step).toFixed(8));
+}
+function circuit(m){
+ const src=(a,b,i)=>({a,b,kind:"source",value:m["u"+i]*(m["p"+i]?-1:1),label:"U"+i,polarity:m["p"+i]?-1:1});
+ const res=(a,b,i,value=m["r"+i])=>({a,b,kind:"resistor",value,label:"R"+i});
+ const sw=(a,b,i)=>({a,b,kind:m["s"+i]?"wire":"open",value:0,label:"S"+i});
+ const wire=(a,b)=>({a,b,kind:"wire",value:0,label:""});
+ const chain={A:[1,3],B:[4,3],C:[7,3],D:[10,3]};
+ if(m.mode===0)return {nodes:chain,edges:[src("A","B",1),src("B","C",2),src("C","D",3)],initial:[..."ABCD"],note:"Entlang einer Quelle steigt das Potenzial vom Minus- zum Pluspol um den Betrag der Quellenspannung. Der Stromkreis ist offen."};
+ if(m.mode===1)return {nodes:{A:[1,1],B:[1,5],C:[5.5,5],D:[10,5],E:[10,1]},edges:[src("A","B",1),res("B","C",1),res("C","D",2),res("D","E",3),sw("E","A",1)],initial:[..."ABCDEA"],note:"Bei geschlossenem Schalter gilt für den Umlauf: Summe der vorzeichenbehafteten Potenzialänderungen = 0. Bei offenem Schalter fließt kein Strom."};
+ if(m.mode===2)return {nodes:{A:[1,1],B:[1,5],C:[5,5],D:[9,5],E:[5,3],F:[9,3],G:[5,1],H:[9,1]},edges:[src("A","B",1),wire("B","C"),wire("C","D"),res("C","E",1),res("D","F",2),sw("E","G",1),sw("F","H",2),wire("A","G"),wire("G","H")],initial:[..."ABCEGA"],note:"Bei offenem Zweig fällt am Widerstand keine Spannung ab (kein Stromfluss). Die gesamte Zweigspannung liegt am geöffneten Schalter."};
+ if(m.mode===3)return {nodes:{A:[1,1],B:[1,5],C:[9,5],D:[9,3],E:[9,1]},edges:[src("A","B",1),wire("B","C"),res("C","D",1,m.r1*(1-m.ratio/100)),res("D","E",2,m.r1*m.ratio/100),wire("E","A")],initial:[..."ABCDEA"],note:"Unbelasteter Spannungsteiler: Die beiden Teilwiderstände gehören zu einem Potentiometer mit konstantem Gesamtwiderstand. Der Abgriff D ist verschiebbar (1–99 %)."};
+ return {nodes:chain,edges:[src("A","B",1),sw("B","C",1),src("C","D",2)],initial:[..."ABCD"],note:"Ist der Schalter offen, haben beide Teile keinen gemeinsamen elektrischen Bezug. Nur Spannungen innerhalb desselben Teils sind bestimmt."};
+}
+const sameEdge=(e,a,b)=>(e.a===a&&e.b===b)||(e.a===b&&e.b===a);
+function routeOptions(c,start,end){
+ const adj=Object.fromEntries(Object.keys(c.nodes).map(n=>[n,[]]));
+ for(const e of c.edges){adj[e.a].push(e.b);adj[e.b].push(e.a);}
+ const routes=[];function visit(path){
+  for(const n of adj[path.at(-1)].slice().sort()){
+   if(n===end&&(start!==end||path.length>=3))routes.push([...path,n]);
+   else if(!path.includes(n))visit([...path,n]);
+  }
+ }
+ visit([start]);if(!routes.length&&start===end)routes.push([start]);
+ return routes.sort((a,b)=>a.length-b.length||a.join("").localeCompare(b.join("")));
+}
+const routeLabel=r=>r.length===1?r[0]+" (Einzelknoten)":r.join(" → ");
+const routeEdges=(c,r)=>c.edges.filter(e=>r.slice(1).some((n,i)=>sameEdge(e,r[i],n)));
+function linearSolve(mat,rhs){
+ const a=mat.map((row,i)=>[...row,rhs[i]]),n=a.length;
+ for(let j=0;j<n;j++){
+  let pivot=j;for(let i=j+1;i<n;i++)if(Math.abs(a[i][j])>Math.abs(a[pivot][j]))pivot=i;
+  if(Math.abs(a[pivot][j])<1e-14)throw Error("Singuläre Schaltung");
+  [a[j],a[pivot]]=[a[pivot],a[j]];const q=a[j][j];for(let k=j;k<=n;k++)a[j][k]/=q;
+  for(let i=0;i<n;i++)if(i!==j){const q=a[i][j];for(let k=j;k<=n;k++)a[i][k]-=q*a[j][k];}
+ }return a.map(r=>r[n]);
+}
+function solve(c,ground){
+ const group={},local={},currents=[],adj=Object.fromEntries(Object.keys(c.nodes).map(n=>[n,[]]));
+ for(const e of c.edges)if(e.kind!=="open"){adj[e.a].push(e.b);adj[e.b].push(e.a);}
+ for(const n of Object.keys(c.nodes)){
+  if(n in group)continue;
+  const comp=[n];group[n]=n;
+  for(const a of comp)for(const b of adj[a])if(!(b in group)){group[b]=n;comp.push(b);}
+  const ref=comp.includes(ground)?ground:comp[0],others=comp.filter(a=>a!==ref),l=others.length;
+  const edges=c.edges.map((e,i)=>({e,i})).filter(({e})=>comp.includes(e.a)&&e.kind!=="open");
+  const ideal=edges.filter(({e})=>e.kind!=="resistor"),size=l+ideal.length;
+  const mat=Array.from({length:size},()=>Array(size).fill(0)),rhs=Array(size).fill(0);
+  const inc=e=>others.map(n=>(n===e.a?1:0)-(n===e.b?1:0));
+  for(const {e} of edges)if(e.kind==="resistor"){const v=inc(e);for(let i=0;i<l;i++)for(let j=0;j<l;j++)mat[i][j]+=v[i]*v[j]/e.value;}
+  ideal.forEach(({e},j)=>{const v=inc(e);for(let i=0;i<l;i++)mat[i][j+l]=mat[j+l][i]=v[i];rhs[j+l]=-e.value;});
+  const x=linearSolve(mat,rhs);local[ref]=0;others.forEach((a,i)=>local[a]=x[i]);
+  for(const {e,i} of edges)if(e.kind==="resistor")currents[i]=(local[e.a]-local[e.b])/e.value;
+  ideal.forEach(({i},j)=>currents[i]=x[j+l]);
+ }
+ c.edges.forEach((e,i)=>{if(e.kind==="open")currents[i]=0;});
+ return {c,ground,local,group,currents,potential:n=>group[n]===group[ground]?local[n]:null,voltage:(a,b)=>group[a]===group[b]?local[b]-local[a]:null};
+}
+if(typeof module!=="undefined")module.exports={DEFAULT,MODES,CONTROLS,fmt,parse,circuit,solve,routeOptions,routeLabel,routeEdges,sameEdge};
+const $=id=>document.getElementById(id);
+let m={...DEFAULT},ground="A",a="A",b="D",start="A",end="D",routes=[],route=[],role="b",reveal=false;
+const specs={u1:[0,12,.1,"V","Quellenspannung"],u2:[0,12,.1,"V","Quellenspannung"],u3:[0,12,.1,"V","Quellenspannung"],r1:[10,1000,1,"Ω","Widerstand"],r2:[10,1000,1,"Ω","Widerstand"],r3:[10,1000,1,"Ω","Widerstand"],ratio:[1,99,1,"%","Abgriff"]};
+const htmlMath=s=>s?'<i>'+s[0]+'</i><sub>'+s.slice(1)+'</sub>':"";
+const svgMath=s=>'<tspan font-style="italic">'+s[0]+'</tspan><tspan font-size="10" baseline-shift="sub">'+s.slice(1)+'</tspan>';
+const val=x=>x===null?"nicht bestimmt":fmt(x)+" V";
+const opts=(element,values,selected)=>{element.replaceChildren(...values.map((v,i)=>{const o=document.createElement("option");o.value=v;o.textContent=v;return o;}));element.value=selected;};
+function status(message=""){$("status").textContent=message;$("status").hidden=!message;}
+function invalidate(){reveal=false;$("feedback").textContent="";$("answer").value="";$("unknown").checked=false;draw();}
+function initParams(){
+ const parent=$("parameters");
+ for(const [key,[lo,hi,step,unit,title]] of Object.entries(specs)){
+  const container=document.createElement("div");container.className="control";container.dataset.control=key;
+  const label=key==="ratio"?title:title+" "+htmlMath(key.toUpperCase());
+  container.innerHTML='<div class="row"><label for="'+key+'-range">'+label+'</label><span class="num"><input id="'+key+'-num" inputmode="decimal" aria-label="'+title+' '+key+' in '+unit+'"><span class="unit">'+unit+'</span></span></div><input id="'+key+'-range" type="range" min="'+lo+'" max="'+hi+'" step="'+step+'">';
+  if(key.startsWith("u"))container.innerHTML+='<label><input id="p'+key[1]+'" type="checkbox">Quelle '+key[1]+' umpolen</label>';
+  parent.append(container);
+  const range=$(key+"-range"),num=$(key+"-num");
+  const sync=()=>{range.value=m[key];num.value=fmt(m[key],1);};
+  range.addEventListener("input",()=>{m[key]=Number(range.value);sync();status();invalidate();});
+  const apply=()=>{try{m[key]=parse(num.value,lo,hi,step);status();invalidate();}catch(e){status(title+": "+e.message);}sync();};
+  num.addEventListener("change",apply);num.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();apply();num.select();}else if(e.key==="Escape")sync();});
+  if(key.startsWith("u"))$("p"+key[1]).addEventListener("change",e=>{m["p"+key[1]]=e.target.checked;invalidate();});
+ }
+ for(const i of [1,2]){const div=document.createElement("div");div.className="control";div.dataset.control="s"+i;div.innerHTML='<label><input id="s'+i+'" type="checkbox">Schalter '+htmlMath("S"+i)+' geschlossen</label>';parent.append(div);$("s"+i).addEventListener("change",e=>{m["s"+i]=e.target.checked;invalidate();});}
+}
+function syncParams(){
+ document.querySelectorAll("[data-control]").forEach(el=>{el.hidden=!CONTROLS[m.mode].includes(el.dataset.control);});
+ for(const key of Object.keys(specs)){$(key+"-range").value=m[key];$(key+"-num").value=fmt(m[key],1);}
+ for(const key of ["p1","p2","p3","s1","s2"])$(key).checked=m[key];
+}
+function populateRoutes(preferred=route){
+ routes=routeOptions(circuit(m),start,end);const wanted=routeLabel(preferred);
+ route=routes.find(r=>routeLabel(r)===wanted)||routes[0];
+ opts($("path"),routes.map(routeLabel),routeLabel(route));
+}
+function changeMode(){
+ const c=circuit(m),nodes=Object.keys(c.nodes);ground=nodes[0];a=nodes[0];b=[0,4].includes(m.mode)?nodes.at(-1):m.mode===2?"E":"D";
+ start=c.initial[0];end=c.initial.at(-1);for(const [id,value] of Object.entries({ground,a,b,start,end}))opts($(id),nodes,value);populateRoutes(c.initial);syncParams();invalidate();
+}
+function reset(){const mode=m.mode;m={...DEFAULT,mode};$("practice").checked=false;$("highlight").checked=true;$("current").checked=true;role="b";document.querySelector('input[name="role"][value="b"]').checked=true;status();changeMode();}
+const X=x=>65+58*x,Y=y=>320-54*y;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(v,k)=>[v[0]*k,v[1]*k],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const point=p=>[X(p[0]),Y(p[1])];
+const line=(a,b,col=INK,w=2.1,extra="")=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" '+extra+'/>';
+const pathSvg=(pts,col=INK,w=2,extra="")=>'<polyline points="'+pts.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" '+extra+'/>';
+const circle=(p,r,fill,stroke="none",w=1)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+const txt=(p,t,anchor="middle",extra="")=>'<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="'+anchor+'" dominant-baseline="middle" '+extra+'>'+t+'</text>';
+function groundSymbol(p,c){
+ const n=c.nodes[ground],x=n[0],y=n[1];let gx,gy,route;
+ if(Object.keys(c.nodes).length===4){gx=x;gy=y-.58;route=[[x,y-.31],[gx,gy]];}
+ else if(y>=4.9||y<=1.1){if(x<=1||x>=8){const side=x<=1?-1:1;gx=x+.99*side;gy=y-.2;route=[[x+.31*side,y],[gx,y],[gx,gy]];}
+ else if(y>=4.9){gx=x-.55;gy=y+.72;route=[[x,y+.31],[x,y+1.02],[gx,y+1.02],[gx,gy]];}
+ else{gx=x;gy=y-.83;route=[[x,y-.31],[gx,gy]];}}
+ else{gx=x-.67;gy=y-.28;route=[[x-.31,y],[gx,y],[gx,gy]];}
+ let out=pathSvg(route.map(point),GREEN,1.8);
+ [.39,.26,.12].forEach((w,k)=>out+=line(point([gx-w/2,gy-.08*k]),point([gx+w/2,gy-.08*k]),GREEN,1.8));return out;
+}
+function drawCircuit(c,sol,show){
+ let out='<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="'+GREEN+'"/></marker></defs>';
+ const selected=new Set($("highlight").checked?routeEdges(c,route):[]);
+ for(const [i,e] of c.edges.entries()){
+  const p=point(c.nodes[e.a]),q=point(c.nodes[e.b]),d=sub(q,p),length=Math.hypot(...d),u=mul(d,1/length),v=[-u[1],u[0]],mid=mul(add(p,q),.5),span=Math.min(36,length*.3),l=add(mid,mul(u,-span)),r=add(mid,mul(u,span));
+  if(selected.has(e)){for(const [p0,q0] of e.kind==="open"?[[p,l],[r,q]]:[[p,q]])out+=line(p0,q0,PURPLE,12,'opacity=".23"');}
+  if(e.kind==="wire"&&!e.label){out+=line(p,q);}
+  else{
+   out+=line(p,l)+line(r,q);let label=svgMath(e.label),off,anchor;
+   if(e.kind==="source"){
+    const positions=[[-6,-1],[6,1]];
+    for(const [pos,sign] of positions){const h=sign*e.polarity>0?24:13,center=add(mid,mul(u,pos));out+=line(add(center,mul(v,-h)),add(center,mul(v,h)),INK,2.4);}
+    out+=line(l,add(mid,mul(u,-6)))+line(add(mid,mul(u,6)),r);label+=" = "+fmt(Math.abs(e.value),1)+" V";
+   }else if(e.kind==="resistor"){
+    out+=pathSvg([add(l,mul(v,11)),add(r,mul(v,11)),add(r,mul(v,-11)),add(l,mul(v,-11)),add(l,mul(v,11))],INK,2.2);label+=" = "+fmt(e.value,1)+" Ω";
+   }else{
+    const end=e.kind==="wire"?r:add(r,mul(v,25));out+=line(l,end)+circle(l,3,"white",INK,1.5)+circle(r,3,"white",INK,1.5);label+=e.kind==="wire"?" zu":" offen";
+   }
+   if(Math.abs(u[1])>.5){off=e.kind==="source"?[36,0]:[-33,0];anchor=e.kind==="source"?"start":"end";}
+   else{off=[0,Object.keys(c.nodes).length===4?39:-45];anchor="middle";}
+   out+=txt(add(mid,off),label,anchor);
+  }
+  if(show&&$("current").checked&&Math.abs(sol.currents[i])>1e-8){
+   const lead=e.kind==="wire"&&!e.label?length:length/2-span,base=add(p,mul(u,Math.min(length*.18,lead*.5))),half=Math.min(12,lead*.4),sign=Math.sign(sol.currents[i]);
+   out+=line(add(base,mul(u,-sign*half)),add(base,mul(u,sign*half)),GREEN,1.9,'marker-end="url(#arr)"');
+  }
+ }
+ for(const [n,xy] of Object.entries(c.nodes)){
+  const [x,y]=xy,p=point(xy);let loc,anchor="middle";
+  if(Object.keys(c.nodes).length===4)loc=[0,-29];else if(y>=4.9)loc=[0,-26];else if(y<=1.1)loc=[0,27];else{loc=[27,0];anchor="start";}
+  if(n===ground&&Object.keys(c.nodes).length>4&&x>1&&x<8&&(y>=4.9||y<=1.1)){loc=[26,y>=4.9?-26:27];anchor="start";}
+  const v=sol.potential(n),label=n+(show?(v===null?"  ?":"  "+fmt(v,1)+" V"):"");
+  out+=txt(add(p,loc),label,anchor,'font-weight="500"');
+  if(n===ground)out+=groundSymbol(p,c);
+  out+='<g class="node" data-node="'+n+'" tabindex="0" role="button" aria-label="Knoten '+n+' auswählen">'+circle(p,20,"none","none").replace("<circle","<circle pointer-events=\"all\" class=\"hit\"")+circle(p,4,INK);
+  for(const [sel,r,col] of [[a,8,BLUE],[b,13,RED],[ground,18,GREEN]])if(n===sel)out+=circle(p,r,"none",col,2.2);
+  out+='</g>';
+ }
+ $("circuit").innerHTML=out;
+}
+function drawProfile(c,sol,show){
+ const left=65,right=740,top=15,bottom=196,xx=i=>route.length===1?(left+right)/2:left+30+i*(right-left-60)/(route.length-1);
+ const ys=route.map(n=>sol.potential(n)),finite=ys.filter(v=>v!==null),ext=Math.max(1,...finite.map(Math.abs)),lo=show?Math.min(0,...finite)-.20*ext:-1,hi=show?Math.max(0,...finite)+.28*ext:1,yy=y=>bottom-(y-lo)/(hi-lo)*(bottom-top);
+ let out='<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'" class="border"/>';
+ const raw=(hi-lo)/5,power=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].find(v=>v*power>=raw)*power;
+ for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step){const p=yy(v);out+=line([left,p],[right,p],Math.abs(v)<1e-8?GRAY:"#dbe4eb",1)+txt([left-8,p],fmt(v,1),"end");}
+ out+=txt([13,(top+bottom)/2],'<tspan font-style="italic">φ</tspan> / V',"middle",'transform="rotate(-90 13 '+(top+bottom)/2+')"');
+ route.forEach((n,i)=>out+=txt([xx(i),bottom+15],n));out+=txt([(left+right)/2,235],"Knoten (Wegfolge, kein Längenmaßstab)");
+ if(!show){out+=txt([(left+right)/2,(top+bottom)/2],"Im Übungsmodus ausgeblendet","middle",'fill="'+GRAY+'"');$("profile-note").textContent="";$("profile").innerHTML=out;return;}
+ for(let i=0;i<route.length-1;i++)if(ys[i]!==null&&ys[i+1]!==null){const e=c.edges.find(e=>sameEdge(e,route[i],route[i+1]));out+=line([xx(i),yy(ys[i])],[xx(i+1),yy(ys[i+1])],PURPLE,2.6,e.kind==="open"?'stroke-dasharray="7 5"':"");}
+ ys.forEach((v,i)=>{if(v===null){out+=txt([xx(i),(top+bottom)/2],"?");return;}const p=[xx(i),yy(v)],below=(v-lo)/(hi-lo)>.65;out+=circle(p,4.7,route[i]===b?RED:route[i]===a?BLUE:INK)+txt([p[0],p[1]+(below?16:-16)],fmt(v,1),"middle",'class="annotation"');});
+ $("profile").innerHTML=out;const notes=[];if(ys.includes(null))notes.push("? = Potenzial zur gewählten Masse nicht bestimmt");if(routeEdges(c,route).some(e=>e.kind==="open"))notes.push("Gestrichelt: offener Schalter (kein leitender Weg)");$("profile-note").textContent=notes.join(" · ");
+}
+function draw(){
+ const c=circuit(m),sol=solve(c,ground),show=!$("practice").checked||reveal;
+ $("exercise").hidden=!$("practice").checked;$("path-legend").hidden=!$("highlight").checked;
+ $("formula").innerHTML='<i>U</i><sub>AB</sub> = <i>φ</i><sub>B</sub> − <i>φ</i><sub>A</sub> = '+(show?val(sol.voltage(a,b)):"?");
+ $("potentials").innerHTML=[[a,"A (COM)","blue","A",sol.potential(a)],[b,"B (V)","red","B",sol.potential(b)],[ground,"Masse","green","",0]].map(([n,title,col,sub,v],i)=>'<div><div class="title '+col+'">'+title+' · Knoten '+n+'</div><div class="value"><i>φ</i>'+(sub?'<sub>'+sub+'</sub>':'')+' = '+(i===2||show?val(v):"? V")+'</div></div>').join("");
+ const resistors=c.edges.map((e,i)=>({e,i})).filter(({e})=>e.kind==="resistor");$("currents").hidden=!resistors.length;
+ $("currents").innerHTML=resistors.map(({e,i})=>'<div><div class="title">Strom durch '+htmlMath(e.label)+' ('+e.a+' → '+e.b+')</div><div class="value">'+(show?fmt(sol.currents[i]*1000,2):"?")+' mA</div></div>').join("");
+ let st=routes.length+" Weg"+(routes.length!==1?"e":"");if(route.length===1)st="Kein Umlauf möglich – Einzelknoten";else if(start===end)st+=" (Umläufe)";if(routeEdges(c,route).some(e=>e.kind==="open"))st+=" · offener Schalter (kein durchgehend leitender Weg)";
+ $("path-status").textContent=st;$("delta").innerHTML='<i>Δφ</i><sub>Start→Ende</sub> = '+(show?val(sol.voltage(start,end)):"?");
+ $("note").textContent=c.note+" Idealmodell: Leitungen und geschlossene Schalter widerstandslos; Multimeter im Spannungsmessbereich ohne Belastung. Stromwerte beziehen sich auf die angegebene Richtung.";
+ drawCircuit(c,sol,show);drawProfile(c,sol,show);
+}
+function pick(n){if(!Object.hasOwn(circuit(m).nodes,n))return;if(role==="ground")ground=n;else if(role==="a")a=n;else b=n;$(role).value=n;invalidate();}
+function check(){const u=solve(circuit(m),ground).voltage(a,b);let ok;if($("unknown").checked)ok=u===null;else{try{const v=parse($("answer").value,-100,100,.001);ok=u!==null&&Math.abs(v-u)<=.025;}catch(e){$("feedback").textContent=e.message;return;}}$("feedback").textContent=ok?"Richtig!":"Noch nicht richtig. Beachte Bezug, Vorzeichen und Schalterstellung.";}
+function init(){
+ opts($("mode"),MODES,MODES[0]);initParams();
+ $("mode").addEventListener("change",e=>{m.mode=e.target.selectedIndex;changeMode();});
+ for(const id of ["ground","a","b"])$(id).addEventListener("change",e=>{if(id==="ground")ground=e.target.value;else if(id==="a")a=e.target.value;else b=e.target.value;invalidate();});
+ document.querySelectorAll('input[name="role"]').forEach(el=>el.addEventListener("change",()=>role=el.value));
+ $("swap").addEventListener("click",()=>{[a,b]=[b,a];$("a").value=a;$("b").value=b;invalidate();});
+ for(const id of ["start","end"])$(id).addEventListener("change",()=>{start=$("start").value;end=$("end").value;populateRoutes();invalidate();});
+ $("path").addEventListener("change",()=>{route=routes[$("path").selectedIndex];invalidate();});
+ $("reverse").addEventListener("click",()=>{[start,end]=[end,start];$("start").value=start;$("end").value=end;populateRoutes([...route].reverse());invalidate();});
+ $("from-meter").addEventListener("click",()=>{start=a;end=b;$("start").value=start;$("end").value=end;populateRoutes();invalidate();});
+ for(const id of ["highlight","current"])$(id).addEventListener("change",draw);
+ $("practice").addEventListener("change",invalidate);$("check").addEventListener("click",check);$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check();}});$("reveal").addEventListener("click",()=>{reveal=true;draw();});
+ $("reset").addEventListener("click",reset);
+ $("circuit").addEventListener("click",e=>{const el=e.target.closest("[data-node]");if(el)pick(el.dataset.node);});
+ $("circuit").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const el=e.target.closest("[data-node]");if(el){e.preventDefault();pick(el.dataset.node);$("circuit").querySelector('[data-node="'+el.dataset.node+'"]').focus();}}});
+ changeMode();
+}
+document.addEventListener("DOMContentLoaded",init);
+</script></body></html>
