@@ -87,6 +87,7 @@ Keine Duplikation dieser Simulationen. Kapitel 1.1 ist Wiederholung und zunächs
 - Dezimalkomma; wissenschaftliche Schreibweise als Mantisse · 10 mit hochgestelltem Exponenten; SI-Vorsilben bevorzugen.
 - Physikalische Größen kursiv, Einheiten und beschreibende Indizes aufrecht.
 - Sinnvolle Parameterregler, Reset, zuschaltbare Vektoren/Feldlinien/Diagramme, direkte Messwertanzeige, soweit sinnvoll.
+- Jeder numerische Parameterregler erhält in Python und HTML zusätzlich ein synchronisiertes direktes Eingabefeld mit Einheit. Dezimalkomma und Dezimalpunkt zulassen, Übernahme mit Enter bzw. beim Verlassen des Feldes; ungültige oder außerhalb des zulässigen Bereichs liegende Eingaben abfangen. Auflösung und Wertebereiche passend zur jeweiligen physikalischen Größe wählen; Änderungen durch Regler, Eingabefeld, Diagramm oder Reset synchronisieren.
 - Gemeinsame physikalische Modellannahmen und Referenztests; idealisierte Modelle ausdrücklich kennzeichnen.
 - Feldlinien: richtige Richtung, plausible Start- und Endpunkte, Randfälle und Neutralpunkte prüfen. Keine künstlich im freien Raum endenden Linien (außer Bildrand bzw. geeigneter Grenzfall).
 - Vor Freigabe: fachliche Prüfung, Grenzfälle, Bedienbarkeit, Layout bei üblichen Bildschirmgrößen, Vergleich Python/HTML und reale Praxistests.
