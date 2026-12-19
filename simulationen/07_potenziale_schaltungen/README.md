@@ -19,6 +19,6 @@ Ideale Quellen, Leitungen, Schalter und unbelastetes Voltmeter; lineare ohmsche 
 
 ## Python
 
-Python 3 mit NumPy, Matplotlib und Tkinter. Start: `python potenziale_schaltungen.py`. Tests: `python potenziale_schaltungen.py --test`.
+Python 3 mit NumPy, Matplotlib und Tkinter (Pillow als Matplotlib-Abhängigkeit). Größen und Indizes werden mit MathText dargestellt, ohne externe LaTeX-Installation. Start: `python potenziale_schaltungen.py`. Tests: `python potenziale_schaltungen.py --test`.
 
-Stand: Python implementiert, 15 automatisierte Modell-, Eingabe- und Grafiktests bestanden; interaktiver Desktop-Praxistest und HTML-Version offen. Aufnahme ins zentrale Portal nach HTML-Fertigstellung.
+Stand: Python implementiert, 16 automatisierte Modell-, Eingabe- und Grafiktests bestanden; interaktiver Desktop-Praxistest und HTML-Version offen. Aufnahme ins zentrale Portal nach HTML-Fertigstellung.
