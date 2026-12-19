@@ -8,8 +8,8 @@ Kursstufe, Skript 1.10 (S. 1-55–1-61).
 
 - Fünf Schaltungen: drei Spannungsquellen in Reihe, Reihenwiderstände mit Schalter, zwei parallele Zweige mit eigenen Schaltern, unbelastetes Potentiometer und zwei trennbare Schaltungsteile.
 - Quellenspannungen, Polung, Widerstände, Abgriff und Schalter einstellen. Regler besitzen synchronisierte Zahlenfelder; Komma und Punkt zulässig.
-- Masse, blaue Sonde A (−) und rote Sonde B (+) per Knotenauswahl oder Klick auf das Schaltbild setzen. A/B vertauschen. Der Bezugspunkt hat per Definition φ = 0 V.
-- Voltmeteranzeige: U_AB = φ(B) − φ(A). Die Messrichtung A → B ist fest definiert.
+- Masse, blauen Multimeter-Anschluss A (COM) und roten Anschluss B (V) per Knotenauswahl oder Klick auf das Schaltbild setzen. Die beiden Messleitungen A/B vertauschen. Der Bezugspunkt hat per Definition φ = 0 V.
+- Multimeteranzeige im Gleichspannungsbereich: U_AB = φ(B) − φ(A). Die Messrichtung A → B ist fest definiert.
 - Potenzialdiagramm entlang der auswählbaren Knotenfolge; keine räumliche Interpolation. Gestrichelte Verbindung: offener Schalter.
 - Übungsmodus: Messwerte und Diagramm ausblenden, Spannung berechnen und überprüfen; auch „nicht bestimmt“ ist als Antwort möglich.
 
