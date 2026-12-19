@@ -18,8 +18,8 @@ from matplotlib.ticker import FuncFormatter
 
 BLUE="#1765a3"; RED="#c83d42"; GREEN="#14804a"; ORANGE="#d97727"; PURPLE="#8854a1"
 GRAY="#748894"; INK="#344550"
-PATHS=("Gerade","Rechtwinklig","Umweg")
-COLORS=(BLUE,GREEN,PURPLE)
+PATHS=("Gerade","Rechtwinklig","Umweg","Freier Weg")
+COLORS=(BLUE,GREEN,PURPLE,"#b34758")
 D0=10. # cm
 def fmt(x,n=2):
     if abs(x)<.5*10**(-n):x=0.
@@ -53,6 +53,7 @@ class Work:
     cx:float=1.
     progress:float=100. # % of selected path
     route:int=0
+    waypoints:tuple=()  # ordered intermediate points, cm
     @property
     def A(self):return np.array([self.ax,self.ay])
     @property
@@ -71,7 +72,9 @@ class Work:
         r=self.route if route is None else route
         if r==0:return np.array([self.A,self.B])
         if r==1:return np.array([self.A,[self.bx,self.ay],self.B])
-        return np.array([self.A,[self.cx,self.ay],[self.cx,self.by],self.B])
+        if r==2:return np.array([self.A,[self.cx,self.ay],[self.cx,self.by],self.B])
+        if r==3:return np.array([self.A,*self.waypoints,self.B],dtype=float)
+        raise ValueError("Unbekannter Weg")
     def path(self,route=None):
         points=self.points(route)
         delta=np.diff(points,axis=0)
@@ -130,6 +133,11 @@ def field_scene(ax,m,show=True,forces=True):
     ax.plot(*pts.T,color=COLORS[m.route],lw=2.7,zorder=8,label=PATHS[m.route])
     for a,b in zip(pts[:-1],pts[1:]):
         if np.linalg.norm(b-a)>.7:arrow(ax,a+.45*(b-a),a+.65*(b-a),COLORS[m.route],2,ms=13)
+    if m.route==3:
+        for i,p in enumerate(m.waypoints,1):
+            ax.plot(*p,"o",mec=COLORS[3],mew=1.6,mfc="white",ms=6,zorder=9)
+            ax.annotate(str(i),p,xytext=(0,8),textcoords="offset points",ha="center",color=COLORS[3],fontsize=9,zorder=10,
+                        bbox=dict(fc="white",ec="none",alpha=.85,pad=.3))
     for k,p in [("A",m.A),("B",m.B)]:
         ax.plot(*p,"o",color=INK,ms=6,zorder=9)
         off=(-10,10) if k=="A" else (10,10)
@@ -156,13 +164,17 @@ def field_scene(ax,m,show=True,forces=True):
         ax.text((m.ax+m.bx)/2,yy+.24,r"$\Delta x$",ha="center",va="bottom",fontsize=10,color=INK,
                 bbox=dict(fc="white",ec="none",alpha=.85,pad=.4))
     ax.legend(loc="upper center",fontsize=8,ncol=2)
+def active_routes(m):
+    return range(4 if m.waypoints or m.route==3 else 3)
+
 def work_plot(ax,m,electric=False):
     title="Arbeit der Feldkraft entlang der Wege" if electric else "Überführungsarbeit entlang der Wege"
     ylabel=r"$W_\mathrm{el}$ / µJ" if electric else r"$W_\mathrm{ext}$ / µJ"
     prep(ax,title,r"Weglänge $s$ / cm",ylabel)
     ax.axhline(0,color=GRAY,lw=.8);sign=-1 if electric else 1
-    xmax=max(m.path(i)[3][-1] for i in range(3));vals=[]
-    for i,name in enumerate(PATHS):
+    xmax=max(m.path(i)[3][-1] for i in active_routes(m));vals=[]
+    for i in active_routes(m):
+        name=PATHS[i]
         _,_,_,s,w=m.path(i);vals.extend(sign*w)
         ax.plot(s,sign*w,marker="o",ms=3,color=COLORS[i],lw=2.5 if i==m.route else 1.4,
                 ls="-" if i==m.route else "--",label=name)
@@ -172,10 +184,10 @@ def work_plot(ax,m,electric=False):
     ax.legend(loc="best",fontsize=8)
 def endpoint_plot(ax,m):
     prep(ax,"Vergleich der gesamten Überführungsarbeit","Weg",r"$W_\mathrm{ext}$ / µJ")
-    vals=[m.path(i)[4][-1] for i in range(3)]
-    ax.bar(range(3),vals,color=COLORS,width=.52,zorder=3)
+    routes=list(active_routes(m));vals=[m.path(i)[4][-1] for i in routes]
+    ax.bar(routes,vals,color=[COLORS[i] for i in routes],width=.52,zorder=3)
     from matplotlib.ticker import FixedLocator, FixedFormatter
-    ax.xaxis.set_major_locator(FixedLocator([0,1,2]));ax.xaxis.set_major_formatter(FixedFormatter(PATHS))
+    ax.xaxis.set_major_locator(FixedLocator(routes));ax.xaxis.set_major_formatter(FixedFormatter([PATHS[i] for i in routes]))
     ax.axhline(0,color=GRAY,lw=.8)
     span=max(.25,max(abs(v) for v in vals)*1.3)
     ax.set_ylim(min(0,min(vals))-span*.2,max(0,max(vals))+span*.2)
@@ -239,9 +251,10 @@ class App:
         self.root=root;root.title("Elektrische Spannung und Überführungsarbeit – Physik Kursstufe")
         root.geometry("1370x880");root.minsize(1000,700)
         self.mode=tk.StringVar(value="work")
-        self.vars={k:tk.DoubleVar(value=v) for k,v in vars(Work()).items() if k!="route"}
+        self.vars={k:tk.DoubleVar(value=v) for k,v in vars(Work()).items() if k not in ("route","waypoints")}
         self.vars.update({k:tk.DoubleVar(value=v) for k,v in vars(Capacitor()).items() if k!="isolated"})
         self.route=tk.IntVar(value=0);self.isolated=tk.BooleanVar(value=True)
+        self.waypoints=[];self.waypoint_count=tk.StringVar(value="0 Wegpunkte")
         self.show_field=tk.BooleanVar(value=True);self.show_forces=tk.BooleanVar(value=True)
         self.status=tk.StringVar();self.results=tk.StringVar();self.note=tk.StringVar();self.summary=tk.StringVar()
         self.job=None;self.drag=None
@@ -285,9 +298,15 @@ class App:
             self.slider(points,key,label,lo,hi,"cm")
         route=ttk.LabelFrame(self.workframe,text="Weg",padding=7);route.pack(fill="x",pady=3)
         for i,name in enumerate(PATHS):
-            ttk.Radiobutton(route,text=name,value=i,variable=self.route,command=self.schedule).pack(anchor="w")
+            ttk.Radiobutton(route,text=name,value=i,variable=self.route,command=self.change_route).pack(anchor="w")
         self.slider(route,"cx","Umweg: 𝑥_C",1,19,"cm")
         self.slider(route,"progress","Fortschritt",0,100,"%")
+        self.freebox=ttk.Frame(route)
+        ttk.Label(self.freebox,text="Linksklick: Punkt setzen (Reihenfolge A → B). Ziehen: verschieben. Rechtsklick auf Punkt: entfernen.",wraplength=285,justify="left").pack(anchor="w",pady=(3,2))
+        ttk.Label(self.freebox,textvariable=self.waypoint_count).pack(anchor="w")
+        btns=ttk.Frame(self.freebox);btns.pack(fill="x",pady=(3,0))
+        ttk.Button(btns,text="Letzten entfernen",command=self.undo_waypoint).pack(side="left",expand=True,fill="x",padx=(0,3))
+        ttk.Button(btns,text="Alle löschen",command=self.clear_waypoints).pack(side="right",expand=True,fill="x")
         self.capframe=ttk.LabelFrame(controls,text="Kondensator",padding=7)
         ttk.Radiobutton(self.capframe,text="Quelle abgetrennt (Q konstant)",variable=self.isolated,value=True,command=self.schedule).pack(anchor="w")
         ttk.Radiobutton(self.capframe,text="Quelle angeschlossen (U konstant)",variable=self.isolated,value=False,command=self.schedule).pack(anchor="w")
@@ -312,16 +331,51 @@ class App:
         self.canvas.mpl_connect("motion_notify_event",self.move)
         self.canvas.mpl_connect("button_release_event",lambda e:setattr(self,"drag",None))
     def work(self):
-        return Work(**{k:self.vars[k].get() for k in vars(Work()) if k!="route"},route=self.route.get())
+        return Work(**{k:self.vars[k].get() for k in vars(Work()) if k not in ("route","waypoints")},route=self.route.get(),waypoints=tuple(self.waypoints))
     def capacitor(self):return Capacitor(self.vars["u0"].get(),self.vars["d"].get(),self.isolated.get())
+    def change_route(self):
+        self.drag=None
+        if self.route.get()==3:self.freebox.pack(fill="x",pady=(3,0))
+        else:self.freebox.pack_forget()
+        self.status.set("");self.schedule()
+    def waypoint_status(self):
+        n=len(self.waypoints)
+        self.waypoint_count.set(f"{n} Wegpunkt" if n==1 else f"{n} Wegpunkte")
+        self.schedule()
+    def undo_waypoint(self):
+        if self.waypoints:self.waypoints.pop()
+        self.drag=None;self.waypoint_status()
+    def clear_waypoints(self):
+        self.waypoints.clear();self.drag=None;self.waypoint_status()
+    @staticmethod
+    def bounded_point(x,y):
+        return (round(min(19,max(1,x)),2),round(min(9,max(-9,y)),2))
     def press(self,e):
-        if self.mode.get()!="work" or e.inaxes!=self.axes[0,0] or e.button!=1 or e.xdata is None:return
-        m=self.work();a=np.array([e.xdata,e.ydata]);dist=[np.linalg.norm(a-m.A),np.linalg.norm(a-m.B)]
-        if min(dist)<1.4:self.drag="a" if dist[0]<=dist[1] else "b"
+        if self.mode.get()!="work" or e.inaxes!=self.axes[0,0] or e.xdata is None or e.ydata is None:return
+        m=self.work();ax=self.axes[0,0]
+        def distance(p):return np.linalg.norm(np.asarray(ax.transData.transform(p))-[e.x,e.y])
+        if e.button==3 and m.route==3 and self.waypoints:
+            i=min(range(len(self.waypoints)),key=lambda k:distance(self.waypoints[k]))
+            if distance(self.waypoints[i])<=12:
+                self.waypoints.pop(i);self.drag=None;self.waypoint_status()
+            return
+        if e.button!=1:return
+        candidates=[("a",m.A),("b",m.B)]
+        if m.route==3:candidates.extend((i,p) for i,p in enumerate(self.waypoints))
+        key,p=min(candidates,key=lambda v:distance(v[1]))
+        if distance(p)<=12:
+            self.drag=key;return
+        if m.route==3 and 0<e.xdata<20 and -10<e.ydata<10:
+            self.waypoints.append(self.bounded_point(e.xdata,e.ydata))
+            self.drag=len(self.waypoints)-1;self.waypoint_status()
     def move(self,e):
-        if self.drag is None or self.mode.get()!="work" or e.inaxes!=self.axes[0,0] or e.xdata is None:return
-        self.vars[self.drag+"x"].set(round(min(19,max(1,e.xdata)),2))
-        self.vars[self.drag+"y"].set(round(min(9,max(-9,e.ydata)),2));self.schedule()
+        if self.drag is None or self.mode.get()!="work" or e.inaxes!=self.axes[0,0] or e.xdata is None or e.ydata is None:return
+        x,y=self.bounded_point(e.xdata,e.ydata)
+        if isinstance(self.drag,int):
+            if self.drag<len(self.waypoints):self.waypoints[self.drag]=(x,y)
+        else:
+            self.vars[self.drag+"x"].set(x);self.vars[self.drag+"y"].set(y)
+        self.schedule()
     def change_mode(self):
         self.workframe.pack_forget();self.capframe.pack_forget();self.drag=None
         if self.mode.get()=="work":self.workframe.pack(fill="x",before=self.display);self.forcecheck.state(["!disabled"])
@@ -330,7 +384,7 @@ class App:
     def reset(self):
         for k,v in {**vars(Work()),**vars(Capacitor())}.items():
             if k in self.vars:self.vars[k].set(v)
-        self.route.set(0);self.isolated.set(True);self.show_field.set(True);self.show_forces.set(True);self.status.set("");self.schedule()
+        self.route.set(0);self.clear_waypoints();self.change_route();self.isolated.set(True);self.show_field.set(True);self.show_forces.set(True);self.status.set("");self.schedule()
     def schedule(self):
         if self.job is not None:self.root.after_cancel(self.job)
         self.job=self.root.after(25,self.redraw)
@@ -350,7 +404,7 @@ class App:
             if m.q:text+=f"\n𝑊_ext / 𝑞 = {fmt(m.external*1000/m.q)} V"
             else:text+="\nW/q nicht bestimmbar (q = 0)."
             self.results.set(text)
-            self.summary.set(f"Δφ = {fmt(m.dphi)} V     |𝑈| = {fmt(abs(m.dphi))} V     𝑊_ext = {fmt(m.external)} µJ     𝑊_el = {fmt(m.electric)} µJ\nGesamtarbeit für alle drei Wege gleich; Vorzeichen beziehen sich auf die Überführung A → B.")
+            self.summary.set(f"Δφ = {fmt(m.dphi)} V     |𝑈| = {fmt(abs(m.dphi))} V     𝑊_ext = {fmt(m.external)} µJ     𝑊_el = {fmt(m.electric)} µJ\nGesamtarbeit für alle Wege gleich; Vorzeichen beziehen sich auf die Überführung A → B." + ("\nFreier Weg: Linksklick setzt Punkte, Ziehen verschiebt, Rechtsklick entfernt." if m.route==3 else ""))
             self.note.set("Quasistatische Überführung: F_ext = −F_el. Δφ = W_ext/q = −Eₓ · Δx; W_el = −W_ext. Der Spannungsbetrag ist |U| = |Δφ|. Die Weglänge beeinflusst die Gesamtarbeit nicht.")
         else:
             m=self.capacitor();cap_scene(a[0,0],m,self.show_field.get())
@@ -378,7 +432,7 @@ def tests():
                     for e in [-30,0,30]:
                         for q in [-20,0,20]:
                             m=Work(e=e,q=q,ax=ax,bx=bx,cx=cx)
-                            for i in range(3):self.assertAlmostEqual(m.path(i)[4][-1],m.external)
+                            for i in range(4):self.assertAlmostEqual(m.path(i)[4][-1],m.external)
         def test_detour_reversal(self):
             m=Work(route=2,cx=1);_,_,w,_,_=m.path();self.assertLess(w[0],0);self.assertEqual(w[1],0);self.assertGreater(w[2],0)
         def test_same_x(self):
@@ -386,10 +440,55 @@ def tests():
         def test_zero_route(self):
             m=Work(ax=10,bx=10,ay=1,by=1,route=1);p,s,w=m.at();self.assertTrue(np.allclose(p,m.B));self.assertEqual(s,0);self.assertEqual(w,0)
         def test_progress(self):
-            for route in range(3):
-                m=Work(route=route,progress=0);p,s,w=m.at();self.assertTrue(np.allclose(p,m.A));self.assertEqual(w,0)
+            for route in range(4):
+                m=Work(route=route,progress=0,waypoints=((3,7),(15,-4),(3,-4)));p,s,w=m.at();self.assertTrue(np.allclose(p,m.A));self.assertEqual(w,0)
                 m.progress=100;p,s,w=m.at();self.assertTrue(np.allclose(p,m.B));self.assertAlmostEqual(w,m.external)
                 m.progress=40;p,s,w=m.at();self.assertAlmostEqual(w,-m.force*(p[0]-m.ax)*.01)
+        def test_free_path(self):
+            # Self-crossing path, repeated waypoint and backward motion.
+            m=Work(route=3,waypoints=((2,3),(18,-7),(2,-7),(18,3),(18,3),(3,3)))
+            pts,lengths,ext,s,w=m.path()
+            self.assertEqual(len(pts),8)
+            self.assertGreater(s[-1],np.linalg.norm(m.B-m.A))
+            self.assertAlmostEqual(w[-1],m.external)
+            self.assertTrue(np.allclose(ext,-m.force*np.diff(pts[:,0])*.01))
+            for progress in np.linspace(0,100,101):
+                m.progress=progress;p,pos,work=m.at()
+                self.assertAlmostEqual(work,-m.force*(p[0]-m.ax)*.01)
+            self.assertEqual(list(active_routes(m)),[0,1,2,3])
+        def test_free_path_empty_and_closed(self):
+            m=Work(route=3)
+            self.assertTrue(np.allclose(m.points(),m.points(0)))
+            m.bx=m.ax;m.by=m.ay;m.waypoints=((17,8),(3,-8),(15,-3))
+            self.assertAlmostEqual(m.path()[4][-1],0)
+            self.assertGreater(m.path()[3][-1],0)
+        def test_waypoint_editing(self):
+            # Exercise mouse handlers without a Tk display.
+            from types import SimpleNamespace
+            from matplotlib.backends.backend_agg import FigureCanvasAgg
+            class Var:
+                def __init__(self,v):self.v=v
+                def get(self):return self.v
+                def set(self,v):self.v=v
+            app=App.__new__(App);app.mode=Var("work");app.route=Var(3)
+            app.waypoints=[];app.waypoint_count=Var("");app.drag=None
+            app.vars={k:Var(v) for k,v in vars(Work()).items() if k not in ("route","waypoints")}
+            app.schedule=lambda:None
+            fig=Figure(figsize=(5,4));FigureCanvasAgg(fig);ax=fig.subplots()
+            app.axes=np.array([[ax]]);ax.set_xlim(-2.2,22.2);ax.set_ylim(-12,12);fig.canvas.draw()
+            def event(x,y,button=1):
+                px,py=ax.transData.transform((x,y))
+                return SimpleNamespace(inaxes=ax,xdata=x,ydata=y,x=px,y=py,button=button)
+            app.press(event(5,7));app.move(event(6,8));app.drag=None
+            app.press(event(12,-5));app.drag=None
+            self.assertEqual(app.waypoints,[(6,8),(12,-5)])
+            app.press(event(6,8));app.move(event(7,6));app.drag=None
+            self.assertEqual(app.waypoints[0],(7,6))
+            app.press(event(12,-5,3));self.assertEqual(app.waypoints,[(7,6)])
+            app.press(event(4,-5));app.move(event(3,-4));app.drag=None
+            self.assertEqual(app.work().ax,3)
+            app.undo_waypoint();self.assertEqual(app.waypoints,[])
+            app.press(event(12,2));app.clear_waypoints();self.assertEqual(app.waypoints,[])
         def test_reference(self):
             m=Capacitor()
             for iso in [False,True]:self.assertTrue(np.allclose(m.values(D0,iso),(1,10,1)))
