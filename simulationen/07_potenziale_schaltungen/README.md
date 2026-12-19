@@ -27,4 +27,4 @@ Python 3 mit NumPy, Matplotlib und Tkinter (Pillow als Matplotlib-Abhängigkeit)
 
 [HTML-Simulation öffnen](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/07_potenziale_schaltungen/simulation.html)
 
-Stand: Python und HTML implementiert; 22 Python- und 17 HTML-Modell-/Eingabetests, simulierte DOM-Bedienprüfung und 200 numerische Python/HTML-Vergleichsfälle bestanden. Live-Praxistest im Browser offen. Zentrales Portal einschließlich QR-Code aktualisiert.
+Stand: Python und HTML implementiert; 22 Python- und 17 HTML-Modell-/Eingabetests, simulierte DOM-Bedienprüfung und 200 numerische Python/HTML-Vergleichsfälle bestanden. HTML vom Nutzer am 19.12.2026 nach Korrektur des direkten Links freigegeben. Zentrales Portal einschließlich QR-Code aktualisiert.
