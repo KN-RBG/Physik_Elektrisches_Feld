@@ -9,7 +9,7 @@ Stand: 18.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 | Nr. | Skriptkapitel | Skriptseiten | Simulation | Schwerpunkt / geplante Funktion | Status |
 |---|---|---|---|---|---|
 | 02 | 1.2 | 1-30–1-31 | Stromstärke und Ladung | Konstante, pulsierende und frei veränderliche Ströme; I(t), Q(t); vorzeichenbehaftete Fläche unter I(t), mittlere und momentane Stromstärke, Tangente an Q(t). | Geplant |
-| 01 | 1.4–1.6 | 1-34–1-39 | Elektrische Feldlinien | Vorhandene Version als Grundlage. Einzelne Punktladungen, gleich- und ungleichnamige Ladungen, verschiedene Beträge, Plattenkondensator, Punktladung und leitende Platte; Richtung und Dichte; Sondierung mit Kraftvektor; Feldlinien sind keine allgemeinen Teilchenbahnen. | Python überarbeitet – 14 Modelltests bestanden; statische Feldlinienbilder geprüft; Tk-Praxistest offen; HTML bisherige Fassung |
+| 01 | 1.4–1.6 | 1-34–1-39 | Elektrische Feldlinien | Vorhandene Version als Grundlage. Einzelne Punktladungen, gleich- und ungleichnamige Ladungen, verschiedene Beträge, Plattenkondensator, Punktladung und leitende Platte; Richtung und Dichte; Sondierung mit Kraftvektor; Feldlinien sind keine allgemeinen Teilchenbahnen. | Python vom Nutzer für HTML-Umsetzung freigegeben; HTML angepasst: 15 Modelltests, Python/JS-Vergleich und Interaktionslogik bestanden; Browser-Praxistest offen |
 | 03 | 1.7 | 1-40 | Leiter, Influenz und elektrische Abschirmung | Isolierter Hohlraumleiter ohne Innenladung, Umverteilung von Oberflächenladungen, Feldüberlagerung und feldfreie Hohlräume im elektrostatischen Gleichgewicht; Modellvergleich mit stromdurchflossenem ohmschem Leiter (Feld im Inneren). | Geplant |
 | 04 | 1.8 | 1-41–1-44 | Elektrische Feldstärke und Kraftmessung | Ausgelenktes geladenes Pendel im Kondensator, verschiebbare Feldquelle, Randfeld, Kräfteparallelogramm, F_el = qE, exakte sowie Kleinwinkelnäherung; F(q)- und s(q)-Diagramme. | Geplant |
 | 05 | 1.9 | 1-45–1-51 | Elektrische Spannung und Überführungsarbeit | U = ΔW/q; Arbeit entlang unterschiedlicher Wege zwischen zwei Punkten im elektrostatischen Feld, Vorzeichen bei ±q, U = Ed im homogenen Feld; Auseinanderziehen geladener Platten bei Q konstant gegenüber U konstant; optional Gewitter-Kontext als Anwendungsaufgabe. | Geplant |
@@ -106,5 +106,5 @@ Zurückgestellt. Physikalische Modell-Simulationen der Praktikumsthemen sind Bes
 
 ## Nächster Schritt
 
-1. Überarbeitete Python-Version der elektrischen Feldlinien (01) praktisch testen und freigeben; anschließend HTML-Version entsprechend umsetzen. Danach weitere Simulationen entwickeln.
+1. HTML-Version der elektrischen Feldlinien (01) im Browser praktisch prüfen; danach Simulation 02 – Stromstärke und Ladung entwickeln.
 2. GitHub Pages aktivieren bzw. Veröffentlichung prüfen; zentrale Portalverlinkung und QR-Codes nach Freigabe aktualisieren, alte URLs erhalten.
