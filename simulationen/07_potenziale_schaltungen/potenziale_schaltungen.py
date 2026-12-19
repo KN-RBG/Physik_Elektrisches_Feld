@@ -75,6 +75,30 @@ class Model:
             return Circuit(dict(A=(1,1),B=(1,5),C=(9,5),D=(9,3),E=(9,1)),[src("A","B",1),wire("B","C"),res("C","D",1,self.r1*(1-self.ratio/100)),res("D","E",2,self.r1*self.ratio/100),wire("E","A")],{"Umlauf A – B – C – D – E – A":list("ABCDEA")},"Unbelasteter Spannungsteiler: Die beiden Teilwiderstände gehören zu einem Potentiometer mit konstantem Gesamtwiderstand. Der Abgriff D ist verschiebbar (1–99 %).")
         return Circuit(dict(A=(1,3),B=(4,3),C=(7,3),D=(10,3)),[src("A","B",1),sw("B","C",1),src("C","D",2)],{"A – B – C – D":list("ABCD")},"Ist der Schalter offen, haben beide Teile keinen gemeinsamen elektrischen Bezug. Nur Spannungen innerhalb desselben Teils sind bestimmt.")
 
+def route_options(c,start,end):
+    """Einfache Knotenwege und Umläufe. Offene Schalter bleiben als
+    geometrische Kanten enthalten, nicht als leitende elektrische Verbindung."""
+    adj={n:[] for n in c.nodes}
+    for e in c.edges:
+        adj[e.a].append(e.b);adj[e.b].append(e.a)
+    routes=[]
+    def visit(path):
+        for n in sorted(adj[path[-1]]):
+            if n==end and (start!=end or len(path)>=3):
+                routes.append(tuple(path+[n]))
+            elif n not in path:
+                visit(path+[n])
+    visit([start])
+    if not routes and start==end:routes=[(start,)]
+    return sorted(routes,key=lambda route:(len(route),route))
+
+def route_label(route):
+    return " → ".join(route) if len(route)>1 else route[0]+" (Einzelknoten)"
+
+def route_edges(c,route):
+    pairs={frozenset(pair) for pair in zip(route,route[1:])}
+    return [e for e in c.edges if frozenset((e.a,e.b)) in pairs]
+
 class Solution:
     """MNA pro Zusammenhangskomponente. Eine lokale Hilfsnull je Insel
     dient nur der Rechnung; absolute Werte nur in der Massekomponente."""
@@ -164,12 +188,18 @@ def math_check(parent,text,**kwargs):
     widget.configure(image=widget._math_image,compound="left")
     return widget
 
-def draw_circuit(ax,c,sol,a,b,show=True,current=True):
+def draw_circuit(ax,c,sol,a,b,show=True,current=True,route=None):
     ax.clear();ax.set_title("Schaltbild",loc="left",fontweight="bold",fontsize=13);ax.set_aspect("equal",adjustable="box");ax.set_xlim(-.85,12.05);ax.set_ylim(-.55,6.55);ax.axis("off")
+    selected={id(e) for e in route_edges(c,route or ())}
     for i,e in enumerate(c.edges):
         p=np.array(c.nodes[e.a],float);q=np.array(c.nodes[e.b],float);d=q-p;length=np.linalg.norm(d);u=d/length;v=np.array([-u[1],u[0]]);mid=(p+q)/2
         span=min(.66,length*.3)
         color=INK
+        if id(e) in selected:
+            portions=[(p,q)] if e.kind!="open" else [(p,mid-span*u),(mid+span*u,q)]
+            for l0,r0 in portions:
+                ax.plot(*np.array([l0,r0]).T,color=PURPLE,lw=8,alpha=.27,
+                        solid_capstyle="round",zorder=0)
         if e.kind=="wire" and not e.label:
             ax.plot(*np.array([p,q]).T,color=color,lw=2)
         else:
@@ -235,7 +265,7 @@ def draw_circuit(ax,c,sol,a,b,show=True,current=True):
                 route=[(x+.31*side,y),(gx,y),(gx,gy)]
             ax.plot(*np.array(route).T,color=GREEN,lw=1.5)
             for k,w in enumerate((.39,.26,.12)):ax.plot([gx-w/2,gx+w/2],[gy-.08*k]*2,color=GREEN,lw=1.5)
-    ax.text(.02,-.04,"Blau: A (COM)    Rot: B (V)    Grün: Masse / Stromrichtung",transform=ax.transAxes,fontsize=9,color=INK)
+    ax.text(.5,-.04,"Blau: A (COM)   Rot: B (V)   Grün: Masse / Stromrichtung"+("   Violett: Weg" if route else ""),transform=ax.transAxes,ha="center",fontsize=9,color=INK)
 def draw_profile(ax,sol,path,show,a,b):
     ax.clear();ax.set_title("Potenziale entlang des gewählten Wegs",loc="left",fontweight="bold",fontsize=12)
     ax.set_ylabel(r"$\varphi$ / V");ax.set_xlabel("Knoten (Wegfolge, kein Längenmaßstab)");xs=np.arange(len(path))
@@ -251,7 +281,7 @@ def draw_profile(ax,sol,path,show,a,b):
     for i in range(len(path)-1):
         if np.isfinite(ys[i:i+2]).all():
             edge=next(e for e in sol.c.edges if {e.a,e.b}=={path[i],path[i+1]})
-            ax.plot(xs[i:i+2],ys[i:i+2],color=BLUE,lw=2,ls="--" if edge.kind=="open" else "-")
+            ax.plot(xs[i:i+2],ys[i:i+2],color=PURPLE,lw=2,ls="--" if edge.kind=="open" else "-")
     for i,(n,y) in enumerate(zip(path,ys)):
         if math.isfinite(y):
             ax.scatter(i,y,color=RED if n==b else BLUE if n==a else INK,s=36,zorder=4)
@@ -267,7 +297,7 @@ class App:
     def __init__(self,root):
         self.root=root;root.title("Potenziale und Spannungen in Schaltungen – Physik Kursstufe");root.geometry("1350x860");root.minsize(1000,690)
         self.mode=tk.IntVar(value=0);self.vars={k:(tk.BooleanVar(value=v) if isinstance(v,bool) else tk.DoubleVar(value=v)) for k,v in vars(Model()).items() if k!="mode"}
-        self.ground=tk.StringVar();self.a=tk.StringVar();self.b=tk.StringVar();self.path=tk.StringVar();self.role=tk.StringVar(value="b")
+        self.ground=tk.StringVar();self.a=tk.StringVar();self.b=tk.StringVar();self.path=tk.StringVar();self.path_start=tk.StringVar();self.path_end=tk.StringVar();self.path_status=tk.StringVar();self.path_delta=tk.StringVar();self.highlight=tk.BooleanVar(value=True);self.route_map={};self.role=tk.StringVar(value="b")
         self.practice=tk.BooleanVar(value=False);self.currents=tk.BooleanVar(value=True);self.reveal=False
         self.status=tk.StringVar();self.result=tk.StringVar();self.potential_values=[tk.StringVar() for _ in range(3)];self.current_values=[tk.StringVar() for _ in range(3)];self.potential_titles=[tk.StringVar() for _ in range(3)];self.current_titles=[tk.StringVar() for _ in range(3)];self.note=tk.StringVar();self.answer=tk.StringVar();self.unknown=tk.BooleanVar(value=False);self.feedback=tk.StringVar()
         self.job=None;self.build();self.change_mode()
@@ -313,7 +343,21 @@ class App:
             cb=ttk.Combobox(row,textvariable=var,state="readonly",width=5);cb.pack(side="right");cb.bind("<<ComboboxSelected>>",lambda e:self.schedule());self.selectors[key]=cb
         ttk.Label(probe,text="Auswahl links aktivieren, dann auf einen Knoten im Schaltbild klicken.",wraplength=300).pack(anchor="w")
         ttk.Button(probe,text="Messleitungen A und B tauschen",command=self.swap).pack(fill="x",pady=2)
-        ttk.Label(probe,text="Weg für Potenzialdiagramm").pack(anchor="w");self.pathcombo=ttk.Combobox(probe,textvariable=self.path,state="readonly");self.pathcombo.pack(fill="x");self.pathcombo.bind("<<ComboboxSelected>>",lambda e:self.schedule())
+        pathframe=ttk.LabelFrame(controls,text="Weg für Potenzialdiagramm",padding=7);pathframe.pack(fill="x",pady=3)
+        row=ttk.Frame(pathframe);row.pack(fill="x")
+        ttk.Label(row,text="Start").pack(side="left")
+        self.startcombo=ttk.Combobox(row,textvariable=self.path_start,state="readonly",width=4);self.startcombo.pack(side="left",padx=(4,9))
+        ttk.Label(row,text="Ende").pack(side="left")
+        self.endcombo=ttk.Combobox(row,textvariable=self.path_end,state="readonly",width=4);self.endcombo.pack(side="left",padx=4)
+        for cb in (self.startcombo,self.endcombo):cb.bind("<<ComboboxSelected>>",self.change_route)
+        self.pathcombo=ttk.Combobox(pathframe,textvariable=self.path,state="readonly");self.pathcombo.pack(fill="x",pady=(4,2));self.pathcombo.bind("<<ComboboxSelected>>",lambda e:self.schedule())
+        row=ttk.Frame(pathframe);row.pack(fill="x",pady=2)
+        ttk.Button(row,text="Richtung umkehren",command=self.reverse_route).pack(side="left",fill="x",expand=True)
+        ttk.Button(row,text="COM → V",command=self.multimeter_route).pack(side="left",fill="x",expand=True,padx=(4,0))
+        ttk.Checkbutton(pathframe,text="Weg im Schaltbild markieren",variable=self.highlight,command=self.render).pack(anchor="w")
+        ttk.Label(pathframe,textvariable=self.path_status,wraplength=300,foreground=PURPLE).pack(anchor="w")
+        MathLabel(pathframe,textvariable=self.path_delta,color=PURPLE).pack(anchor="w")
+
         disp=ttk.LabelFrame(controls,text="Darstellung",padding=7);disp.pack(fill="x",pady=3)
         ttk.Checkbutton(disp,text="Stromrichtung anzeigen",variable=self.currents,command=self.render).pack(anchor="w")
         ttk.Checkbutton(disp,text="Übungsmodus (Werte ausblenden)",variable=self.practice,command=self.schedule).pack(anchor="w")
@@ -351,11 +395,30 @@ class App:
         c=self.model().circuit();nodes=list(c.nodes)
         for cb in self.selectors.values():cb.configure(values=nodes)
         self.ground.set(nodes[0]);self.a.set(nodes[0]);self.b.set(nodes[-1] if mode in (0,4) else "E" if mode==2 else "D")
-        self.pathcombo.configure(values=list(c.paths));self.path.set(next(iter(c.paths)));self.schedule()
+        self.startcombo.configure(values=nodes);self.endcombo.configure(values=nodes)
+        initial=tuple(next(iter(c.paths.values())))
+        self.path_start.set(initial[0]);self.path_end.set(initial[-1])
+        self.populate_routes(initial);self.schedule()
+    def populate_routes(self,preferred=None):
+        routes=route_options(self.model().circuit(),self.path_start.get(),self.path_end.get())
+        self.route_map={route_label(r):r for r in routes}
+        self.pathcombo.configure(values=list(self.route_map))
+        chosen=route_label(preferred) if preferred is not None else self.path.get()
+        self.path.set(chosen if chosen in self.route_map else next(iter(self.route_map)))
+    def change_route(self,event=None):
+        self.populate_routes();self.schedule()
+    def reverse_route(self):
+        chosen=self.route_map[self.path.get()]
+        start,end=self.path_start.get(),self.path_end.get()
+        self.path_start.set(end);self.path_end.set(start)
+        self.populate_routes(tuple(reversed(chosen)));self.schedule()
+    def multimeter_route(self):
+        self.path_start.set(self.a.get());self.path_end.set(self.b.get())
+        self.populate_routes();self.schedule()
     def reset(self):
         for k,v in vars(Model()).items():
             if k in self.vars:self.vars[k].set(v)
-        self.practice.set(False);self.currents.set(True);self.status.set("");self.change_mode()
+        self.practice.set(False);self.currents.set(True);self.highlight.set(True);self.status.set("");self.change_mode()
     def swap(self):
         a,b=self.a.get(),self.b.get();self.a.set(b);self.b.set(a);self.schedule()
     def click(self,event):
@@ -382,7 +445,16 @@ class App:
         self.job=None;c=self.model().circuit();sol=Solution(c,self.ground.get());a,b=self.a.get(),self.b.get();show=not self.practice.get() or self.reveal
         if self.practice.get():self.ex.pack(fill="x",before=self.resetbutton)
         else:self.ex.pack_forget()
-        draw_circuit(self.ax,c,sol,a,b,show,self.currents.get());draw_profile(self.prof,sol,c.paths[self.path.get()],show,a,b)
+        route=self.route_map[self.path.get()]
+        draw_circuit(self.ax,c,sol,a,b,show,self.currents.get(),route if self.highlight.get() else None)
+        draw_profile(self.prof,sol,route,show,a,b)
+        status=f"{len(self.route_map)} Weg"+("e" if len(self.route_map)!=1 else "")
+        if len(route)==1:status="Kein Umlauf möglich – Einzelknoten"
+        elif route[0]==route[-1]:status+=" (Umläufe)"
+        if any(e.kind=="open" for e in route_edges(c,route)):status+=" · offener Schalter (kein durchgehend leitender Weg)"
+        self.path_status.set(status)
+        delta=sol.voltage(route[0],route[-1])
+        self.path_delta.set(r"$\Delta\varphi_{\mathrm{Start}\to\mathrm{Ende}} =$ "+((fmt(delta)+" V" if delta is not None else "nicht bestimmt") if show else "?"))
         def val(x):return fmt(x)+" V" if x is not None else "nicht bestimmt"
         pa,pb,u=sol.potential(a),sol.potential(b),sol.voltage(a,b)
         self.result.set(r"$U_{\mathrm{AB}} = \varphi_{\mathrm{B}} - \varphi_{\mathrm{A}} =$ "+(val(u) if show else "?"))
@@ -436,6 +508,47 @@ def tests():
                 c=Model(mode=mode,s1=False).circuit();s=Solution(c,"A")
                 for show in (True,False):
                     draw_circuit(x,c,s,"A",list(c.nodes)[-1],show);draw_profile(y,s,next(iter(c.paths.values())),show,"A",list(c.nodes)[-1]);f.canvas.draw()
+        def test_route_chain(self):
+            c=Model().circuit()
+            self.assertEqual(route_options(c,"A","D"),[tuple("ABCD")])
+            self.assertEqual(route_options(c,"D","A"),[tuple("DCBA")])
+            self.assertEqual(route_options(c,"B","B"),[("B",)])
+        def test_routes_alternatives(self):
+            c=Model(mode=2).circuit();routes=route_options(c,"B","G")
+            self.assertGreaterEqual(len(routes),3)
+            for route in routes:
+                self.assertEqual(len(route_edges(c,route)),len(route)-1)
+                self.assertIn(tuple(reversed(route)),route_options(c,"G","B"))
+        def test_routes_loops(self):
+            c=Model(mode=1).circuit()
+            for n in c.nodes:
+                routes=route_options(c,n,n);self.assertEqual(len(routes),2)
+                self.assertTrue(all(r[0]==r[-1]==n and len(r)==6 for r in routes))
+        def test_route_open(self):
+            c=Model(mode=4,s1=False).circuit();route=route_options(c,"A","D")[0]
+            self.assertTrue(any(e.kind=="open" for e in route_edges(c,route)))
+            self.assertIsNone(Solution(c,"A").voltage(route[0],route[-1]))
+        def test_route_independence(self):
+            for mode in range(5):
+                c=Model(mode=mode).circuit();sol=Solution(c,"A")
+                for a in c.nodes:
+                    for b in c.nodes:
+                        for route in route_options(c,a,b):
+                            self.assertAlmostEqual(sum(sol.voltage(n,m) for n,m in zip(route,route[1:])),sol.voltage(a,b))
+        def test_route_controls(self):
+            class Var:
+                def __init__(self,value):self.value=value
+                def get(self):return self.value
+                def set(self,value):self.value=value
+            class Combo:
+                def configure(self,**kwargs):self.values=kwargs["values"]
+            app=App.__new__(App);app.model=lambda:Model(mode=2)
+            app.path_start=Var("B");app.path_end=Var("G");app.path=Var("")
+            app.a=Var("C");app.b=Var("H");app.pathcombo=Combo();app.schedule=lambda:None
+            app.populate_routes();self.assertEqual(len(app.pathcombo.values),3)
+            chosen=tuple("BCDFHG");app.path.set(route_label(chosen))
+            app.reverse_route();self.assertEqual(app.route_map[app.path.get()],tuple(reversed(chosen)))
+            app.multimeter_route();self.assertEqual((app.path_start.get(),app.path_end.get()),("C","H"))
         def test_math_labels(self):
             labels=[r"$U_{\mathrm{AB}} = \varphi_{\mathrm{B}} - \varphi_{\mathrm{A}} =$ 2,00 V",r"Quellenspannung $U_1$",r"Strom durch $R_2$ (C → E)",r"Schalter $S_1$ geschlossen",r"$\varphi_{\mathrm{A}} =$ nicht bestimmt"]
             for label in labels:
@@ -451,4 +564,5 @@ if __name__=="__main__":
     if "--test" in sys.argv:tests()
     else:
         root=tk.Tk();App(root);root.mainloop()
+
 
