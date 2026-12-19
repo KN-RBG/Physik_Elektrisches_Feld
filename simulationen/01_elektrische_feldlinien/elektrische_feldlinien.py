@@ -364,7 +364,7 @@ class FieldLineApp:
         for value,label in [(1,"𝑄"),(2,"2 𝑄"),(3,"3 𝑄")]:
             ttk.Radiobutton(rr,text=label,variable=self.amount,value=value,command=self.settings).pack(side="left")
         self.cap_box=ttk.LabelFrame(left,text="Plattenkondensator",padding=7)
-        ttk.Checkbutton(self.cap_box,text="Randfelder (endliche Streifen)",variable=self.finite,command=self.recalculate).pack(anchor="w")
+        ttk.Checkbutton(self.cap_box,text="Randfelder berücksichtigen",variable=self.finite,command=self.recalculate).pack(anchor="w")
         row=ttk.Frame(self.cap_box);row.pack(fill="x")
         ttk.Label(row,text="Plattenabstand (relativ)").pack(side="left")
         ttk.Label(row,textvariable=self.gap_text).pack(side="right")
