@@ -115,7 +115,7 @@ class Solution:
 def mathlabel(s):
     return r"$"+s[0]+"_{"+s[1:]+"}$" if len(s)>1 else s
 def draw_circuit(ax,c,sol,a,b,show=True,current=True):
-    ax.clear();ax.set_title("Schaltbild",loc="left",fontweight="bold",fontsize=13);ax.set_aspect("equal",adjustable="box");ax.set_xlim(0,11);ax.set_ylim(-.15,6.25);ax.axis("off")
+    ax.clear();ax.set_title("Schaltbild",loc="left",fontweight="bold",fontsize=13);ax.set_aspect("equal",adjustable="box");ax.set_xlim(-.85,12.05);ax.set_ylim(-.55,6.55);ax.axis("off")
     for i,e in enumerate(c.edges):
         p=np.array(c.nodes[e.a],float);q=np.array(c.nodes[e.b],float);d=q-p;length=np.linalg.norm(d);u=d/length;v=np.array([-u[1],u[0]]);mid=(p+q)/2
         span=min(.66,length*.3)
@@ -145,34 +145,46 @@ def draw_circuit(ax,c,sol,a,b,show=True,current=True):
                 off=np.array([-.58,0])
                 ha="right" if off[0]<0 else "left"
             else:
-                off=np.array([0,.66]);ha="center"
+                off=np.array([0,-.72 if len(c.nodes)==4 else .83]);ha="center"
             if e.kind=="source" and abs(u[1])>.5:off=np.array([.63,0]);ha="left"
-            ax.text(*(mid+off),label,ha=ha,va="center",fontsize=9,color=INK,bbox=dict(fc="white",ec="none",pad=1))
+            ax.text(*(mid+off),label,ha=ha,va="center",fontsize=9,color=INK)
         if current and show and abs(sol.currents[i])>1e-8:
             sign=1 if sol.currents[i]>0 else -1
-            base=p+.18*d
-            ax.annotate("",xy=base+.23*sign*u,xytext=base-.23*sign*u,arrowprops=dict(arrowstyle="-|>",color=GREEN,lw=1.6))
+            lead=length if e.kind=="wire" and not e.label else length/2-span
+            base=p+min(length*.18,lead*.5)*u
+            half=min(.23,lead*.40)
+            ax.annotate("",xy=base+half*sign*u,xytext=base-half*sign*u,arrowprops=dict(arrowstyle="-|>",color=GREEN,lw=1.6,mutation_scale=9,shrinkA=0,shrinkB=0))
     for n,(x,y) in c.nodes.items():
         p=sol.potential(n);ax.scatter(x,y,s=31,color=INK,zorder=6)
-        loc=(0,.39) if y<4.9 else (0,-.43)
-        ha="center"
-        if len(c.nodes)==8:
-            if y>=4.9:loc=(0,.42)
-            elif y<=1.1:loc=(0,-.40)
-            elif x>=5:loc=(-.34,0) if x==5 else (.34,0);ha="right" if x==5 else "left"
+        # Knotenbeschriftungen außerhalb der Leitungen, ohne deckende Textflächen.
+        if len(c.nodes)==4:loc=(0,.52);ha="center"
+        elif y>=4.9:loc=(0,.48);ha="center"
+        elif y<=1.1:loc=(0,-.48);ha="center"
+        else:loc=(.48,0);ha="left"
+        if n==sol.ground and len(c.nodes)>4 and 1<x<8 and (y>=4.9 or y<=1.1):
+            loc=(.45,.48 if y>=4.9 else -.48);ha="left"
         label=n+("  "+fmt(p,1)+" V" if show and p is not None else "  ?" if show else "")
-        ax.text(x+loc[0],y+loc[1],label,ha=ha,va="center",fontsize=10,color=INK,fontweight="medium",bbox=dict(fc="white",ec="none",pad=1))
-        for radius,col,sel in [(.15,BLUE,a),(.23,RED,b),(.31,GREEN,sol.ground)]:
-            if n==sel:ax.add_patch(Circle((x,y),radius,fill=False,ec=col,lw=2,zorder=7))
+        ax.text(x+loc[0],y+loc[1],label,ha=ha,va="center",fontsize=10,color=INK,fontweight="medium",clip_on=False)
+        radii=[(radius,col) for radius,col,sel in [(.15,BLUE,a),(.23,RED,b),(.31,GREEN,sol.ground)] if n==sel]
+        for radius,col in radii:ax.add_patch(Circle((x,y),radius,fill=False,ec=col,lw=2,zorder=7))
         if n==sol.ground:
-            # Reference marker outside the node, avoids touching adjacent wires.
-            if len(c.nodes)==8 and (y>4.9 or y<2):
-                gy=y+.85 if y>4.9 else y-.83
-                ax.plot([x,x],[gy+.13,gy],color=GREEN,lw=1.5)
+            # Masseleitung in den freien Außenraum führen; normale Ausrichtung des Erdungssymbols.
+            if len(c.nodes)==4:
+                gx=x;gy=y-.58;route=[(x,y-.31),(gx,gy)]
+            elif y>=4.9 or y<=1.1:
+                if x<=1 or x>=8:
+                    side=-1 if x<=1 else 1;gx=x+.99*side;gy=y-.20
+                    route=[(x+.31*side,y),(gx,y),(gx,gy)]
+                elif y>=4.9:
+                    gx=x-.55;gy=y+.72
+                    route=[(x,y+.31),(x,y+1.02),(gx,y+1.02),(gx,gy)]
+                else:
+                    gx=x;gy=y-.83;route=[(x,y-.31),(gx,gy)]
             else:
-                gy=y+.48 if y>4.9 else y-.48 if y<2 else y-.72
-                ax.plot([x,x],[y+(.31 if y>4.9 else -.31),gy],color=GREEN,lw=1.5)
-            for k,w in enumerate((.39,.26,.12)):ax.plot([x-w/2,x+w/2],[gy-.08*k]*2,color=GREEN,lw=1.5)
+                side=-1;gx=x+.67*side;gy=y-.28
+                route=[(x+.31*side,y),(gx,y),(gx,gy)]
+            ax.plot(*np.array(route).T,color=GREEN,lw=1.5)
+            for k,w in enumerate((.39,.26,.12)):ax.plot([gx-w/2,gx+w/2],[gy-.08*k]*2,color=GREEN,lw=1.5)
     ax.text(.02,-.04,"Blau: Sonde A (−)    Rot: Sonde B (+)    Grün: Bezugspunkt / Stromrichtung",transform=ax.transAxes,fontsize=9,color=INK)
 def draw_profile(ax,sol,path,show,a,b):
     ax.clear();ax.set_title("Potenziale entlang des gewählten Wegs",loc="left",fontweight="bold",fontsize=12)
@@ -200,7 +212,7 @@ class App:
         self.mode=tk.IntVar(value=0);self.vars={k:(tk.BooleanVar(value=v) if isinstance(v,bool) else tk.DoubleVar(value=v)) for k,v in vars(Model()).items() if k!="mode"}
         self.ground=tk.StringVar();self.a=tk.StringVar();self.b=tk.StringVar();self.path=tk.StringVar();self.role=tk.StringVar(value="b")
         self.practice=tk.BooleanVar(value=False);self.currents=tk.BooleanVar(value=True);self.reveal=False
-        self.status=tk.StringVar();self.result=tk.StringVar();self.note=tk.StringVar();self.answer=tk.StringVar();self.unknown=tk.BooleanVar(value=False);self.feedback=tk.StringVar()
+        self.status=tk.StringVar();self.result=tk.StringVar();self.potential_values=[tk.StringVar() for _ in range(3)];self.current_values=[tk.StringVar() for _ in range(3)];self.potential_titles=[tk.StringVar() for _ in range(3)];self.current_titles=[tk.StringVar() for _ in range(3)];self.note=tk.StringVar();self.answer=tk.StringVar();self.unknown=tk.BooleanVar(value=False);self.feedback=tk.StringVar()
         self.job=None;self.build();self.change_mode()
     def model(self):return Model(mode=self.mode.get(),**{k:v.get() for k,v in self.vars.items()})
     def slider(self,parent,key,title,lo,hi,step,unit):
@@ -256,11 +268,25 @@ class App:
         self.resetbutton=ttk.Button(disp,text="Ausgangszustand",command=self.reset);self.resetbutton.pack(fill="x",pady=3)
         ttk.Label(controls,textvariable=self.status,foreground="#a14d16",wraplength=300).pack(fill="x")
         plot=ttk.Frame(main);plot.pack(side="right",fill="both",expand=True)
-        ttk.Label(plot,text="Potenziale und Spannungen in Schaltungen",font=("TkDefaultFont",16,"bold")).pack(anchor="w",pady=(0,3))
-        self.output=ttk.Label(plot,textvariable=self.result,justify="left",font=("TkDefaultFont",11));self.output.pack(anchor="w",fill="x")
-        ttk.Label(plot,textvariable=self.note,wraplength=770,justify="left").pack(side="bottom",fill="x",pady=4)
-        self.fig=Figure(figsize=(9,7),dpi=100);self.fig.subplots_adjust(left=.085,right=.97,bottom=.10,top=.95,hspace=.45)
-        gs=self.fig.add_gridspec(2,1,height_ratios=[1.55,1]);self.ax=self.fig.add_subplot(gs[0]);self.prof=self.fig.add_subplot(gs[1]);self.canvas=FigureCanvasTkAgg(self.fig,master=plot);self.canvas.get_tk_widget().pack(fill="both",expand=True);self.canvas.mpl_connect("button_press_event",self.click)
+        ttk.Label(plot,text="Potenziale und Spannungen in Schaltungen",font=("TkDefaultFont",15,"bold")).pack(anchor="w",pady=(0,3))
+        readout=ttk.Frame(plot,padding=(0,4));readout.pack(fill="x",pady=(0,5))
+        for col in range(3):readout.columnconfigure(col,weight=1,uniform="readings")
+        ttk.Label(readout,text="Voltmeter",foreground=INK,font=("TkDefaultFont",10,"bold")).grid(row=0,column=0,sticky="w")
+        ttk.Label(readout,textvariable=self.result,foreground=INK,font=("TkDefaultFont",14,"bold")).grid(row=1,column=0,columnspan=3,sticky="w",pady=(0,7))
+        ttk.Separator(readout).grid(row=2,column=0,columnspan=3,sticky="ew",pady=(0,5))
+        for i,col in enumerate((BLUE,RED,GREEN)):
+            ttk.Label(readout,textvariable=self.potential_titles[i],foreground=col,font=("TkDefaultFont",10)).grid(row=3,column=i,sticky="w")
+            ttk.Label(readout,textvariable=self.potential_values[i],font=("TkDefaultFont",12,"bold")).grid(row=4,column=i,sticky="w",pady=(1,5))
+        self.current_widgets=[]
+        for i in range(3):
+            title=ttk.Label(readout,textvariable=self.current_titles[i],foreground=INK,font=("TkDefaultFont",10))
+            val=ttk.Label(readout,textvariable=self.current_values[i],font=("TkDefaultFont",11))
+            title.grid(row=5,column=i,sticky="w",pady=(3,0));val.grid(row=6,column=i,sticky="w")
+            self.current_widgets.append((title,val))
+        note_label=ttk.Label(plot,textvariable=self.note,wraplength=620,justify="left");note_label.pack(side="bottom",fill="x",pady=4)
+        plot.bind("<Configure>",lambda e:note_label.configure(wraplength=max(200,e.width-12)))
+        self.fig=Figure(figsize=(9,7),dpi=100);self.fig.subplots_adjust(left=.085,right=.97,bottom=.10,top=.95,hspace=.34)
+        gs=self.fig.add_gridspec(2,1,height_ratios=[1.7,1]);self.ax=self.fig.add_subplot(gs[0]);self.prof=self.fig.add_subplot(gs[1]);self.canvas=FigureCanvasTkAgg(self.fig,master=plot);self.canvas.get_tk_widget().pack(fill="both",expand=True);self.canvas.mpl_connect("button_press_event",self.click)
     def change_mode(self,event=None):
         self.mode.set(self.combo.current());mode=self.mode.get()
         for k,f in self.frames.items():f.pack_forget()
@@ -300,14 +326,19 @@ class App:
         if self.practice.get():self.ex.pack(fill="x",before=self.resetbutton)
         else:self.ex.pack_forget()
         draw_circuit(self.ax,c,sol,a,b,show,self.currents.get());draw_profile(self.prof,sol,c.paths[self.path.get()],show,a,b)
-        if show:
-            def val(x):return fmt(x)+" V" if x is not None else "nicht bestimmt"
-            pa,pb,u=sol.potential(a),sol.potential(b),sol.voltage(a,b)
-            result=f"Voltmeter: 𝑈_AB = φ(B) − φ(A) = {val(u)}\nφ(A) = {val(pa)}     |     φ(B) = {val(pb)}     |     Masse: {self.ground.get()}"
-            ir=[f"𝑰({e.label}, {e.a}→{e.b}) = {fmt(sol.currents[i]*1000,2)} mA" for i,e in enumerate(c.edges) if e.kind=="resistor"]
-            if ir:result+="\n"+ "     |     ".join(ir)
-        else:result="Voltmeter: 𝑈_AB = φ(B) − φ(A) = ?\nÜbungsmodus: Berechne die Spannung und überprüfe dein Ergebnis."
-        self.result.set(result);self.note.set(c.note+"\nIdealmodell: Leitungen und geschlossene Schalter widerstandslos; Voltmeter ohne Belastung. Stromwerte beziehen sich auf die angegebene Richtung.");self.canvas.draw_idle()
+        def val(x):return fmt(x)+" V" if x is not None else "nicht bestimmt"
+        pa,pb,u=sol.potential(a),sol.potential(b),sol.voltage(a,b)
+        self.result.set("𝑈_AB = φ(B) − φ(A) = "+(val(u) if show else "?"))
+        for var,label in zip(self.potential_titles,(f"Sonde A (−) · Knoten {a}",f"Sonde B (+) · Knoten {b}",f"Masse · Knoten {self.ground.get()}")):var.set(label)
+        for var,value in zip(self.potential_values,(val(pa) if show else "?  V",val(pb) if show else "?  V","0,00 V")):var.set(value)
+        resistors=[(i,e) for i,e in enumerate(c.edges) if e.kind=="resistor"]
+        for j,(title,widget) in enumerate(self.current_widgets):
+            if j<len(resistors):
+                i,e=resistors[j];self.current_titles[j].set(f"Strom durch {e.label} ({e.a} → {e.b})")
+                self.current_values[j].set(fmt(sol.currents[i]*1000,2)+" mA" if show else "?  mA")
+                title.grid();widget.grid()
+            else:title.grid_remove();widget.grid_remove()
+        self.note.set(c.note+"\nIdealmodell: Leitungen und geschlossene Schalter widerstandslos; Voltmeter ohne Belastung. Stromwerte beziehen sich auf die angegebene Richtung.");self.canvas.draw_idle()
 
 def tests():
     import unittest
@@ -357,3 +388,4 @@ if __name__=="__main__":
     if "--test" in sys.argv:tests()
     else:
         root=tk.Tk();App(root);root.mainloop()
+
