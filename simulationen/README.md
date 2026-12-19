@@ -8,7 +8,7 @@ Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und `index.ht
 - [04 Elektrische Feldstärke und Kraftmessung](04_feldstaerke_kraftmessung/README.md) (Python und HTML verfügbar)
 - [05 Elektrische Spannung und Überführungsarbeit](05_spannung_ueberfuehrungsarbeit/README.md) (Python und HTML verfügbar)
 - [06 Potenzial, Äquipotenziallinien und Potenzialsonden](06_potenzial_aequipotenzial/README.md) (Python und HTML verfügbar)
-- [07 Potenziale und Spannungen in Schaltungen](07_potenziale_schaltungen/README.md) (Python verfügbar; HTML folgt)
+- [07 Potenziale und Spannungen in Schaltungen](07_potenziale_schaltungen/README.md) (Python und HTML verfügbar)
 
 Die Entwicklungs- und Unterrichtsreihenfolge sind im Projektplan festgehalten. Die bestehende ID 01 bleibt erhalten.
 
