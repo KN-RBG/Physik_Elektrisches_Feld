@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leiter, Influenz und elektrische Abschirmung – Physik Kursstufe</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:#fff;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}main{max-width:1450px;margin:1rem auto;display:grid;grid-template-columns:335px minmax(0,1fr);gap:1rem;padding:0 1rem;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.85rem}fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 .65rem;padding:.5rem .65rem;min-width:0}legend{font-weight:600;padding:0 .25rem}label{display:block;margin:.25rem 0;cursor:pointer}input[type=checkbox]{accent-color:#1765a3;margin:0 .4rem 0 0}input[type=range]{width:100%;accent-color:#1765a3;margin:0;display:block}select,button{font:inherit;border:1px solid #afc2d0;border-radius:5px;color:#19344b;background:#eef5fa;padding:.4rem .6rem;width:100%}button{cursor:pointer;margin-top:.4rem}button:hover{background:#dcebf4}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #1765a3;outline-offset:2px}.row{display:flex;justify-content:space-between;align-items:center;gap:.3rem;font-size:.92rem}.num{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}.num input{width:4.7rem;padding:.18rem .3rem;border:1px solid #afc2d0;border-radius:4px;font:inherit;color:#19344b;text-align:right;font-variant-numeric:tabular-nums;background:#fff}.num .unit{min-width:2.4em;font-size:.86rem}h2{font-size:1.08rem;margin:.2rem 0 .4rem}.small{font-size:.85rem;color:#506579;margin:.4rem 0 0}.warning{display:none}[hidden]{display:none!important}.result{margin:0;display:grid;grid-template-columns:1fr auto;gap:.2rem .4rem;font-size:.91rem}.result dt,.result dd{margin:0}.result dd{text-align:right;font-variant-numeric:tabular-nums}.note{font-size:.88rem;margin:.4rem 0;color:#506579}.plot-panel{text-align:center}.plot-panel h2{text-align:left}.field{width:min(100%,max(430px,calc(100vh - 245px)));height:auto;aspect-ratio:1;display:block;margin:auto;touch-action:none}.profile{display:block;width:100%;height:220px}.keys{display:flex;gap:.35rem 1rem;flex-wrap:wrap;font-size:.87rem;justify-content:center;margin:.15rem 0 .6rem}.red{color:#c83d42}.blue{color:#1765a3}.purple{color:#8854a1}.green{color:#14804a}.divider{border-top:1px solid var(--border);margin:.6rem 0}.line{display:inline-block;width:25px;border-top:2px solid currentColor;vertical-align:middle}.dashed{border-top-style:dashed}#entry-status{color:#a14d16;font-size:.85rem;margin:.3rem 0}.region{text-align:left;font-weight:600;margin:.15rem 0 .4rem}.probe-note{color:#8854a1}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:0 .6rem;gap:.6rem}.plot-panel{grid-row:1}.field{width:100%}.warning{display:block}.profile{height:200px}.panel{padding:.65rem}}
+</style></head>
+<body><header><a href="../../index.html">← Elektrisches Feld</a><h1>Leiter, Influenz und elektrische Abschirmung</h1></header>
+<main><section class="panel" aria-label="Steuerung">
+<fieldset><legend>Modell</legend><label for="mode">Betriebsart</label><select id="mode"><option value="empty">Influenz / leerer Hohlraum</option><option value="charge">Hohlraum mit Ladung</option><option value="ohmic">Stromdurchflossener Leiter</option></select></fieldset>
+<fieldset id="electro"><legend>Elektrostatischer Leiter</legend><label><input id="ground" type="checkbox">Leiter geerdet</label><div id="e0-control"></div><div id="cavity" hidden><div id="charge-control"></div><div id="offset-control"></div></div><p class="small">Außenradius 1,00 m · Hohlraumradius 0,60 m</p></fieldset>
+<fieldset id="ohmic" hidden><legend>Ohmscher Leiter</legend><div id="voltage-control"></div><div id="cond-control"></div><p class="small">Länge 2,80 m</p></fieldset>
+<fieldset><legend>Darstellung</legend><label><input id="vectors" type="checkbox" checked>Feldvektoren</label><div id="electro-display"><label><input id="charges" type="checkbox" checked>Oberflächenladungsverteilung</label><label><input id="phi" type="checkbox">Äquipotenziallinien (gepunktet)</label></div><button id="reset">Ausgangszustand</button></fieldset>
+<fieldset><legend>Messsonde (violett)</legend><div id="px-control"></div><div id="py-control"></div><p class="small">Sonde im Feldbild anklicken oder ziehen.</p></fieldset>
+<p class="small">Zahl eingeben und mit Enter bestätigen.</p><p id="entry-status" role="status" hidden></p>
+<fieldset><legend>Auswertung</legend><p class="region" id="region"></p><dl class="result" id="result"></dl><p id="special" class="small" hidden></p><div id="balance"><p class="small">Ladungen pro Leiterlänge:</p><dl class="result"><dt>λ<sub>innen</sub></dt><dd id="lam-in"></dd><dt>λ<sub>außen</sub></dt><dd id="lam-out"></dd><dt>λ<sub>Leiter</sub></dt><dd id="lam-total"></dd></dl></div></fieldset>
+<p class="note" id="model-note"></p>
+</section>
+<section class="panel plot-panel"><h2 id="field-title">Elektrostatisches Gleichgewicht</h2><canvas id="field" class="field" aria-label="Feldvektoren und Ladungsverteilung im Querschnitt des Leiters"></canvas>
+<div class="keys" id="electro-keys"><span class="blue">− negative Oberflächenladung</span><span class="red">+ positive Oberflächenladung</span><span class="purple">○ Messsonde</span></div>
+<div class="divider"></div><h2 id="profile-title">Oberflächenladungsdichte</h2><div class="keys" id="profile-keys"><span class="red"><span class="line"></span> Außenfläche</span><span class="blue"><span class="line dashed"></span> Innenfläche</span></div>
+<canvas id="profile" class="profile" aria-label="Oberflächenladungsdichte über dem Winkel oder Potenzial im ohmschen Leiter"></canvas><p class="small warning">Für die komfortable Bearbeitung empfiehlt sich ein Computer oder Tablet.</p></section></main>
+<script id="physics">
+"use strict";
+const EPS0=8.8541878128e-12,R=1,A=.6,K=1e-9/(2*Math.PI*EPS0),L=2.8,H=1.15,LIMIT=2.35;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+class Electrostatic{
+ constructor(opts={}){Object.assign(this,{e0:4,charge:0,offset:0,grounded:false},opts);}
+ get outerCharge(){return this.grounded?0:this.charge;}
+ region(x,y){let r=Math.hypot(x,y);if(Math.abs(r-A)<1e-8||Math.abs(r-R)<1e-8)return "Grenzfläche";if(r<A)return this.charge&&Math.hypot(x-this.offset,y)<1e-8?"Linienladung":"Hohlraum";return r<=R?"Leitermaterial":"Außenraum";}
+ field(x,y){let r2=x*x+y*y;if(r2>R*R){let k=K*this.outerCharge;return [this.e0*(1+R*R*(x*x-y*y)/(r2*r2))+k*x/r2,2*this.e0*R*R*x*y/(r2*r2)+k*y/r2];}
+ if(r2<A*A&&this.charge){let d=this.offset,rho2=(x-d)**2+y*y;if(rho2<1e-16)return [NaN,NaN];let den=A**4-2*A*A*d*x+d*d*r2,k=K*this.charge;return [k*((x-d)/rho2-(d*d*x-A*A*d)/den),k*(y/rho2-d*d*y/den)];}return [0,0];}
+ potential(x,y){let r2=x*x+y*y;if(r2>R*R)return -this.e0*x*(1-R*R/r2)-K*this.outerCharge*Math.log(Math.sqrt(r2)/R);
+ if(r2<A*A&&this.charge){let d=this.offset,rho2=(x-d)**2+y*y;if(rho2<1e-16)return NaN;let den=A**4-2*A*A*d*x+d*d*r2;return K*this.charge*.5*Math.log(den/(A*A*rho2));}return 0;}
+ sigmaOuter(theta){return 2*EPS0*1e9*this.e0*Math.cos(theta)+this.outerCharge/(2*Math.PI*R);}
+ sigmaInner(theta){let d=this.offset;return -this.charge/(2*Math.PI*A)*(A*A-d*d)/(A*A+d*d-2*A*d*Math.cos(theta));}
+}
+class Ohmic{constructor(voltage=4,conductivity=1){this.voltage=voltage;this.conductivity=conductivity;}get e(){return this.voltage/L;}get j(){return this.conductivity*this.e;}inside(x,y){return Math.abs(x)<=L/2&&Math.abs(y)<=H/2;}potential(x){return -this.e*x;}}
+function modelTests(){let passed=0;const eq=(a,b,t=1e-7)=>Math.abs(a-b)<t,check=(name,v)=>{if(!v)throw Error("Modelltest: "+name);passed++;},angles=Array.from({length:17},(_,i)=>i*Math.PI/8);
+ let m=new Electrostatic({e0:8});check("Leerer Hohlraum",[[0,0],[.3,.2],[.8,0],[0,.9]].every(([x,y])=>eq(Math.hypot(...m.field(x,y)),0)&&eq(m.potential(x,y),0)));
+ check("Tangentialfeld", [new Electrostatic(),new Electrostatic({e0:-3,charge:.3,offset:.2})].every(m=>angles.every(t=>{let [x,y]=m.field((R+1e-8)*Math.cos(t),(R+1e-8)*Math.sin(t));return eq(-x*Math.sin(t)+y*Math.cos(t),0,1e-5);})));
+ check("Fernfeld",eq(new Electrostatic().field(1000,0)[0],4,1e-4));
+ m=new Electrostatic({charge:.2});check("Äußere Flächenladung",angles.every(t=>{let [x,y]=m.field((R+1e-8)*Math.cos(t),(R+1e-8)*Math.sin(t));return eq((x*Math.cos(t)+y*Math.sin(t))*EPS0*1e9,m.sigmaOuter(t));}));
+ check("Innere Flächenladung",[-.35,0,.35].every(offset=>{let m=new Electrostatic({charge:.3,offset});return angles.every(t=>{let x=(A-1e-8)*Math.cos(t),y=(A-1e-8)*Math.sin(t),[ex,ey]=m.field(x,y);return eq(-(ex*Math.cos(t)+ey*Math.sin(t))*EPS0*1e9,m.sigmaInner(t),1e-6)&&eq(m.potential(x,y),0,1e-5);});}));
+ check("Ladungsbilanz",[true,false].every(grounded=>{let m=new Electrostatic({charge:.3,offset:.4,grounded}),si=0,so=0,n=4000;for(let i=0;i<n;i++){let t=(i+.5)*2*Math.PI/n;si+=m.sigmaInner(t);so+=m.sigmaOuter(t);}return eq(si*A*2*Math.PI/n,-.3)&&eq(so*R*2*Math.PI/n,grounded?0:.3);}));
+ m=new Electrostatic({charge:.3,offset:.2,grounded:true});check("Erdung",m.outerCharge===0&&m.field(1.7,.3).every((v,i)=>eq(v,new Electrostatic().field(1.7,.3)[i])));
+ check("Potentialgradient",[new Electrostatic(),new Electrostatic({charge:.25,offset:.3})].every(m=>[[1.4,.3],[.2,.3],[0,.4],[.85,.1]].every(([x,y])=>{let h=1e-5,[ex,ey]=m.field(x,y);return eq(ex,-(m.potential(x+h,y)-m.potential(x-h,y))/(2*h),1e-6)&&eq(ey,-(m.potential(x,y+h)-m.potential(x,y-h))/(2*h),1e-6);})));
+ check("Vorzeichen",new Electrostatic({charge:-.2}).sigmaInner(0)>0&&new Electrostatic().sigmaOuter(0)>0);
+ let o=new Ohmic(-4,2);check("Ohmscher Leiter",eq(o.potential(-L/2)-o.potential(L/2),-4)&&eq(o.j,2*o.e)&&o.inside(.2,.3)&&!o.inside(2,0));
+ check("Grenze und Singularität",new Electrostatic().region(R,0)==="Grenzfläche"&&new Electrostatic({charge:.2}).region(0,0)==="Linienladung"&&Number.isNaN(new Electrostatic({charge:.2}).potential(0,0)));return passed;}
+</script><script>
+"use strict";
+const $=id=>document.getElementById(id),BLUE="#1765a3",RED="#c83d42",GREEN="#14804a",PURPLE="#8854a1";
+const params={e0:[4,-10,10,"kV/m","Äußeres Feld <i>E</i><sub>0</sub>"],charge:[.2,-.5,.5,"µC/m","Linienladung <i>λ</i>"],offset:[0,-.4,.4,"m","Ladungsposition <i>x</i>"],voltage:[4,-10,10,"V","Spannung <i>U</i>"],cond:[1,.1,5,"S/m","Leitfähigkeit <i>κ</i>"],px:[.82,-2.25,2.25,"m","Position <i>x</i>"],py:[0,-2.25,2.25,"m","Position <i>y</i>"]};
+function fixed(v){if(Math.abs(v)<.005)v=0;return Number(v).toFixed(2).replace(".",",");}
+function fmt(v){if(!Number.isFinite(v))return "—";if(Math.abs(v)<1e-12)return "0";if(Math.abs(v)>=1e5||Math.abs(v)<.001){let e=Math.floor(Math.log10(Math.abs(v)));return fixed(v/10**e)+"·10"+String(e).replace(/[-0-9]/g,s=>"⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(s)]);}return Number(v.toFixed(2)).toString().replace(".",",");}
+function parse(raw,lo,hi){raw=raw.trim();if(!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(raw))throw Error("Bitte eine Zahl eingeben.");let v=Number(raw.replace(",","."));if(!Number.isFinite(v)||v<lo||v>hi)throw Error("Zulässig: "+fixed(lo)+" bis "+fixed(hi)+".");return Math.sign(v)*Math.round((Math.abs(v)+Number.EPSILON)*100)/100;}
+function status(msg=""){let el=$("entry-status");el.textContent=msg;el.hidden=!msg;}
+function value(k){return Number($(k).value);}
+function sync(k,force=false){let e=$(k+"-value");if(force||!e.dataset.editing){e.value=fixed(value(k));delete e.dataset.editing;}}
+function set(k,v){$(k).value=clamp(Math.round(v*100)/100,params[k][1],params[k][2]);sync(k,true);}
+for(let [k,[v,lo,hi,unit,label]] of Object.entries(params)){
+ let name=label.replace(/<[^>]+>/g,"");$(k+"-control").innerHTML='<div class="row"><label for="'+k+'">'+label+'</label><span class="num"><input id="'+k+'-value" inputmode="decimal" type="text" aria-label="'+name+' in '+unit+'" autocomplete="off" spellcheck="false"><span class="unit">'+unit+'</span></span></div><input id="'+k+'" type="range" min="'+lo+'" max="'+hi+'" step=".01" value="'+v+'">';
+ let slider=$(k),entry=$(k+"-value");sync(k,true);
+ slider.addEventListener("input",()=>{status();sync(k,true);schedule();});
+ entry.addEventListener("input",()=>{entry.dataset.editing="1";status();});
+ function commit(){if(!entry.dataset.editing)return;try{set(k,parse(entry.value,lo,hi));status();}catch(e){status(name+": "+e.message);}sync(k,true);schedule();}
+ entry.addEventListener("blur",commit);entry.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();commit();entry.select();}else if(e.key==="Escape"){e.preventDefault();sync(k,true);status();entry.select();}});
+}
+const checked=k=>$(k).checked;
+let model=new Electrostatic(),frame=0;
+function line(c,p,color,width=1,dash=[]){if(!p.length)return;c.beginPath();c.setLineDash(dash);c.strokeStyle=color;c.lineWidth=width;p.forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([]);}
+function text(c,s,x,y,color="#344550",size=13,align="center",bold=false){
+ const base=(bold?"600 ":"")+size+"px Arial,sans-serif";c.fillStyle=color;c.textBaseline="middle";
+ if(!s.includes("<i>")){c.font=base;c.textAlign=align;c.fillText(s,x,y);return;}
+ const chunks=s.split(/(<i>.*?<\/i>)/).filter(Boolean).map(s=>({italic:s.startsWith("<i>"),str:s.replace(/<\/?i>/g,"")}));
+ let widths=chunks.map(p=>{c.font=(p.italic?"italic ":"")+base;return c.measureText(p.str).width;});let w=widths.reduce((a,b)=>a+b,0),left=x-(align==="center"?w/2:align==="right"?w:0);c.textAlign="left";
+ chunks.forEach((p,i)=>{c.font=(p.italic?"italic ":"")+base;c.fillText(p.str,left,y);left+=widths[i];});
+}
+function circle(c,x,y,r,fill,stroke,width=1){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}}
+function arrow(c,x,y,dx,dy,col,width=1.4){let len=Math.hypot(dx,dy);if(len<.6)return;line(c,[[x,y],[x+dx,y+dy]],col,width);let head=Math.min(6,len*.6),ang=Math.atan2(dy,dx);c.beginPath();c.moveTo(x+dx,y+dy);c.lineTo(x+dx-head*Math.cos(ang-.44),y+dy-head*Math.sin(ang-.44));c.lineTo(x+dx-head*Math.cos(ang+.44),y+dy-head*Math.sin(ang+.44));c.closePath();c.fillStyle=col;c.fill();}
+function canvasInit(canvas){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return null;let dpr=window.devicePixelRatio||1;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);let c=canvas.getContext("2d");c.scale(canvas.width/w,canvas.height/h);c.fillStyle="white";c.fillRect(0,0,w,h);return {c,w,h};}
+function fieldAxes(){let init=canvasInit($("field"));if(!init)return null;let {c,w,h}=init,side=Math.min(w-65,h-60),l=(w-side)/2+7,top=9,bot=top+side,r=l+side,scale=side/(2*LIMIT),X=x=>l+(x+LIMIT)*scale,Y=y=>bot-(y+LIMIT)*scale;
+ $("field").coords={l,r,top,bot,scale,X,Y};for(let v=-2;v<=2;v++){line(c,[[X(v),top],[X(v),bot]],"#e1e6e9");line(c,[[l,Y(v)],[r,Y(v)]],"#e1e6e9");text(c,String(v),X(v),bot+11,"#344550",11);text(c,String(v),l-8,Y(v),"#344550",11,"right");}
+ c.strokeStyle="#8495a2";c.lineWidth=1;c.strokeRect(l,top,side,side);text(c,"<i>x</i> / m",(l+r)/2,bot+30);c.save();c.translate(12,(top+bot)/2);c.rotate(-Math.PI/2);text(c,"<i>y</i> / m",0,0);c.restore();
+ c.save();c.beginPath();c.rect(l,top,side,side);c.clip();return {c,X,Y,scale,l,r,top,bot};}
+function niceStep(raw){if(raw<=0)return 1;let p=10**Math.floor(Math.log10(raw));return [1,2,2.5,5,10].find(v=>v*p>=raw)*p;}
+function ringColor(v,max){let a=clamp(Math.abs(v)/max,0,1),from=[220,224,228],to=v<0?[42,100,184]:[200,61,66];return "rgb("+from.map((x,i)=>Math.round(x+(to[i]-x)*a)).join(",")+")";}
+function ring(c,X,Y,scale,r,fn,max){let n=360;for(let i=0;i<n;i++){let theta=(i+.5)*2*Math.PI/n;c.beginPath();c.arc(X(0),Y(0),r*scale,-(i+1)*2*Math.PI/n,-i*2*Math.PI/n);c.strokeStyle=ringColor(fn(theta),max);c.lineWidth=5;c.stroke();}
+ for(let j=0;j<16;j++){let t=j*Math.PI/8,v=fn(t);if(Math.abs(v)<Math.max(1e-8,.055*max))continue;let rr=r+(r===R?.10:-.10);text(c,v>0?"+":"−",X(rr*Math.cos(t)),Y(rr*Math.sin(t)),v>0?RED:BLUE,12,"center",true);}}
+function contours(c,X,Y,m){
+ const n=140,step=2*LIMIT/n,grid=[];let bound=0;
+ for(let j=0;j<=n;j++){let row=[];for(let i=0;i<=n;i++){let x=-LIMIT+i*step,y=-LIMIT+j*step,r=Math.hypot(x,y);let v=(r>=A&&r<=R)||(m.charge&&Math.hypot(x-m.offset,y)<.08)?NaN:m.potential(x,y);row.push(v);if(Number.isFinite(v))bound=Math.max(bound,Math.abs(v));}grid.push(row);}
+ if(bound<1e-9)return;let ds=niceStep(bound/6),max=Math.floor(bound/ds);c.strokeStyle="#8295a1";c.lineWidth=.85;c.setLineDash([2,3]);c.beginPath();
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){let vs=[grid[j][i],grid[j][i+1],grid[j+1][i+1],grid[j+1][i]];if(!vs.every(Number.isFinite))continue;let lo=Math.min(...vs),hi=Math.max(...vs);let coords=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];for(let k=Math.max(-max,Math.ceil(lo/ds));k<=Math.min(max,Math.floor(hi/ds));k++){if(!k)continue;let lev=k*ds,points=[];for(let a=0;a<4;a++){let b=(a+1)%4,v=vs[a],w=vs[b];if((v<lev)===(w<lev))continue;let f=(lev-v)/(w-v),px=coords[a][0]+f*(coords[b][0]-coords[a][0]),py=coords[a][1]+f*(coords[b][1]-coords[a][1]);points.push([X(-LIMIT+px*step),Y(-LIMIT+py*step)]);}
+ if(points.length===2){c.moveTo(...points[0]);c.lineTo(...points[1]);}else if(points.length===4){let center=vs.reduce((a,b)=>a+b)/4;if((center<lev)===(vs[0]<lev)){c.moveTo(...points[0]);c.lineTo(...points[1]);c.moveTo(...points[2]);c.lineTo(...points[3]);}else{c.moveTo(...points[0]);c.lineTo(...points[3]);c.moveTo(...points[1]);c.lineTo(...points[2]);}}}}
+ c.stroke();c.setLineDash([]);
+}
+function probeDraw(c,X,Y,scale,x,y,ex,ey){let mag=Math.hypot(ex,ey);circle(c,X(x),Y(y),5,null,PURPLE,2);if(Number.isFinite(mag)&&mag>1e-8)arrow(c,X(x),Y(y),.43*scale*ex/mag,-.43*scale*ey/mag,PURPLE,2);}
+function drawElectro(m,x,y){
+ let p=fieldAxes();if(!p)return;let {c,X,Y,scale,l,r,top,bot}=p;
+ circle(c,X(0),Y(0),R*scale,"#dce4e9","#637884",1.3);circle(c,X(0),Y(0),A*scale,"white","#637884",1.3);
+ if(checked("phi"))contours(c,X,Y,m);
+ if(checked("vectors")){let ref=Math.max(1,2*Math.abs(m.e0));for(let j=0;j<19;j++)for(let i=0;i<19;i++){let x=-2.15+i*4.3/18,y=-2.15+j*4.3/18,r=Math.hypot(x,y);if(!((r>R+.09)||(r<A-.10))||m.charge&&Math.hypot(x-m.offset,y)<.12)continue;let [ex,ey]=m.field(x,y),mag=Math.hypot(ex,ey);if(!Number.isFinite(mag)||mag<1e-8)continue;let s=.24*scale/Math.max(ref,mag),dx=ex*s,dy=-ey*s;arrow(c,X(x)-dx*.5,Y(y)-dy*.5,dx,dy,BLUE,1.2);}}
+ let data=Array.from({length:361},(_,i)=>{let t=i*Math.PI/180;return [i,m.sigmaOuter(t),m.sigmaInner(t)];}),max=Math.max(.001,...data.flatMap(d=>[Math.abs(d[1]),Math.abs(d[2])]));
+ if(checked("charges")){ring(c,X,Y,scale,R,t=>m.sigmaOuter(t),max);ring(c,X,Y,scale,A,t=>m.sigmaInner(t),max);}
+ if(m.charge){circle(c,X(m.offset),Y(0),Math.max(5,.067*scale),m.charge>0?RED:BLUE,"white",1);text(c,m.charge>0?"+":"−",X(m.offset),Y(0),"white",11,"center",true);}else{text(c,"Hohlraum",X(0),Y(.05),"#506579",14);text(c,"<i>E</i> = 0",X(0),Y(-.16),"#506579",14);}
+ text(c,"<i>E</i> = 0",X(0),Y(.80),"#405968",13);
+ if(m.e0){let s=Math.sign(m.e0);arrow(c,X(-.58*s),Y(2.06),1.16*s*scale,0,GREEN,2);text(c,"<i>E</i>₀",X(0),Y(2.20),GREEN,12);}else text(c,"<i>E</i>₀ = 0",X(0),Y(2.17),GREEN,12);
+ let label=m.grounded?"geerdet":"isoliert (neutral)";c.fillStyle="rgba(255,255,255,.92)";c.fillRect(l+4,bot-23,m.grounded?64:109,19);text(c,label,l+8,bot-13,"#506579",11,"left");
+ let [ex,ey]=m.field(x,y);if(m.region(x,y)==="Grenzfläche")[ex,ey]=[NaN,NaN];probeDraw(c,X,Y,scale,x,y,ex,ey);c.restore();
+ profileGraph(data,0,360,-max*1.22,max*1.22,"<i>θ</i> / ° (0° rechts)","<i>σ</i> / µC m⁻²",[{index:1,color:RED},{index:2,color:BLUE,dash:[6,4]}],[0,90,180,270,360]);
+}
+function drawOhmic(m,x,y){
+ let p=fieldAxes();if(!p)return;let {c,X,Y,scale}=p;c.fillStyle="#e4eef4";c.fillRect(X(-L/2),Y(H/2),L*scale,H*scale);c.strokeStyle="#637884";c.lineWidth=1.5;c.strokeRect(X(-L/2),Y(H/2),L*scale,H*scale);
+ for(let s of [-1,1]){let col=!m.voltage?"#8495a2":(-s*m.voltage>0?RED:BLUE);line(c,[[X(s*L/2),Y(-H/2)],[X(s*L/2),Y(H/2)]],col,6);text(c,m.voltage?(col===RED?"+":"−"):"0",X(s*L/2),Y(H/2+.18),col,16,"center",true);text(c,fmt(m.potential(s*L/2))+" V",X(s*L/2),Y(-H/2-.23),col,12);}
+ if(checked("vectors")&&m.e)for(let y of [-.36,0,.36])for(let i=0;i<9;i++){let x=-1.12+i*2.24/8;arrow(c,X(x),Y(y),.25*m.voltage/10*scale,0,BLUE,1.4);}
+ text(c,"<i>J</i> = <i>κ</i> · <i>E</i>",X(0),Y(1.28),BLUE,16);text(c,"Außenfeld und Oberflächenladung",X(0),Y(-1.22),"#506579",12);text(c,"werden hier nicht modelliert.",X(0),Y(-1.42),"#506579",12);
+ probeDraw(c,X,Y,scale,x,y,m.inside(x,y)?m.e:NaN,0);c.restore();
+ let v=Math.max(.1,Math.abs(m.voltage)/2*1.18);profileGraph([[-L/2,m.potential(-L/2)],[L/2,m.potential(L/2)]],-L/2,L/2,-v,v,"<i>x</i> / m","<i>φ</i> / V",[{index:1,color:GREEN}],[-1,-.5,0,.5,1],m.inside(x,y)?[x,m.potential(x)]:null);
+}
+function profileGraph(data,xmin,xmax,ymin,ymax,xlabel,ylabel,series,ticks,probe=null){let init=canvasInit($("profile"));if(!init)return;let {c,w,h}=init,l=65,r=w-16,t=11,b=h-43,X=x=>l+(x-xmin)/(xmax-xmin)*(r-l),Y=y=>b-(y-ymin)/(ymax-ymin)*(b-t);for(let v of ticks){line(c,[[X(v),t],[X(v),b]],"#e1e6e9");text(c,fmt(v),X(v),b+11,"#344550",11);}
+ let dy=niceStep((ymax-ymin)/5);for(let k=Math.ceil(ymin/dy);k<=Math.floor(ymax/dy);k++){let y=k*dy;line(c,[[l,Y(y)],[r,Y(y)]],k===0?"#98a7af":"#e1e6e9");text(c,fmt(y),l-7,Y(y),"#344550",11,"right");}
+ c.strokeStyle="#8495a2";c.strokeRect(l,t,r-l,b-t);for(let s of series)line(c,data.map(d=>[X(d[0]),Y(d[s.index])]),s.color,2,s.dash||[]);if(probe)circle(c,X(probe[0]),Y(probe[1]),4,PURPLE,null);text(c,xlabel,(l+r)/2,h-12);c.save();c.translate(12,(t+b)/2);c.rotate(-Math.PI/2);text(c,ylabel,0,0);c.restore();}
+function result(rows){$("result").innerHTML=rows.map(([k,v])=>"<dt>"+k+"</dt><dd>"+v+"</dd>").join("");}
+function redraw(){frame=0;let mode=$("mode").value,isOhmic=mode==="ohmic",x=value("px"),y=value("py");for(let k of Object.keys(params))sync(k);
+ $("electro").hidden=isOhmic;$("cavity").hidden=mode!=="charge";$("ohmic").hidden=!isOhmic;$("electro-display").hidden=isOhmic;$("electro-keys").hidden=isOhmic;$("profile-keys").hidden=isOhmic;$("balance").hidden=isOhmic;
+ $("field-title").textContent=isOhmic?"Homogener ohmscher Leiter":"Elektrostatisches Gleichgewicht";$("profile-title").textContent=isOhmic?"Potenzial im Leiter":"Oberflächenladungsdichte";$("special").hidden=true;
+ if(isOhmic){model=new Ohmic(value("voltage"),value("cond"));let inside=model.inside(x,y);$("region").textContent=inside?"Leitermaterial":"Außenraum (nicht modelliert)";result(inside?[["<i>E</i><sub>x</sub>",fmt(model.e)+" V/m"],["<i>φ</i>",fmt(model.potential(x))+" V"],["<i>J</i><sub>x</sub>",fmt(model.j)+" A/m²"]]:[]);$("special").hidden=inside;$("special").textContent="E, φ und J außerhalb nicht berechnet.";drawOhmic(model,x,y);$("model-note").textContent="Ein ohmscher Leiter mit endlicher Leitfähigkeit benötigt bei einem Stromfluss ein elektrisches Feld im Inneren (Eₓ = U/L). Modell: homogenes Material, idealisierte Kontakte.";}
+ else{model=new Electrostatic({e0:value("e0"),charge:mode==="charge"?value("charge"):0,offset:value("offset"),grounded:checked("ground")});let reg=model.region(x,y),[ex,ey]=model.field(x,y);$("region").textContent=reg;
+ if(reg==="Linienladung"||reg==="Grenzfläche"){result([]);$("special").hidden=false;$("special").textContent=reg==="Linienladung"?"E und φ an der idealen Ladung nicht definiert.":"E hat zwei einseitige Grenzwerte; φ = 0 kV.";}
+ else result([["<i>E</i><sub>x</sub>",fmt(ex)+" kV/m"],["<i>E</i><sub>y</sub>",fmt(ey)+" kV/m"],["|<i>E</i>|",fmt(Math.hypot(ex,ey))+" kV/m"],["<i>φ</i>",fmt(model.potential(x,y))+" kV"]]);
+ $("lam-in").textContent=fmt(-model.charge)+" µC/m";$("lam-out").textContent=fmt(model.outerCharge)+" µC/m";$("lam-total").textContent=fmt(model.outerCharge-model.charge)+" µC/m";drawElectro(model,x,y);
+ $("model-note").textContent="2D-Modell eines langen Hohlzylinders; Leiterpotenzial als Nullpunkt. Pfeillängen sind begrenzt. "+(mode==="empty"?"Ohne Innenladung ist das Feldbild im gewählten homogenen Außenfeld für beide Erdungszustände gleich.":"Bei Erdung kann Ladung über die Erde zu- oder abfließen; ohne Erdung bleibt der Leiter insgesamt neutral.");}
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(redraw);}
+for(let k of ["mode","ground","vectors","charges","phi"])$(k).addEventListener("change",schedule);
+$("reset").onclick=()=>{for(let [k,p] of Object.entries(params))set(k,p[0]);$("ground").checked=false;$("vectors").checked=true;$("charges").checked=true;$("phi").checked=false;status();schedule();};
+let field=$("field"),drag=false;function place(e){let p=field.coords;if(!p)return;let rect=field.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;if(!drag&&(x<p.l||x>p.r||y<p.top||y>p.bot))return;set("px",(x-p.l)/p.scale-LIMIT);set("py",(p.bot-y)/p.scale-LIMIT);schedule();}
+field.addEventListener("pointerdown",e=>{if(e.button!==0)return;let p=field.coords,r=field.getBoundingClientRect();if(!p||e.clientX-r.left<p.l||e.clientX-r.left>p.r||e.clientY-r.top<p.top||e.clientY-r.top>p.bot)return;drag=true;field.setPointerCapture(e.pointerId);place(e);e.preventDefault();});
+field.addEventListener("pointermove",e=>{if(drag)place(e);});for(let event of ["pointerup","pointercancel","lostpointercapture"])field.addEventListener(event,()=>drag=false);
+new ResizeObserver(schedule).observe(field);new ResizeObserver(schedule).observe($("profile"));
+console.info("Modelltests bestanden:",modelTests());if(parse("2,35",-5,5)!==2.35||parse("-2.345",-5,5)!==-2.35)throw Error("Eingabetest");console.info("Eingabetest bestanden");redraw();
+</script></body></html>
