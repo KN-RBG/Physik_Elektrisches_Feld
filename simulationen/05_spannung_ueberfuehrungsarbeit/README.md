@@ -5,7 +5,7 @@ Kapitel 1.9, Skriptseiten 1-45–1-51 (Kursstufe).
 
 ## Überführungsarbeit
 
-Homogenes Feld in x-Richtung, Vorzeichen von Eₓ und q einstellbar. A und B mit Schiebereglern, direkten Zahlenfeldern oder Maus verschieben. Drei Wege (Gerade, rechtwinklig, Umweg über x_C), Fortschritt frei einstellbar. Die Diagramme zeigen die kumulierte äußere Arbeit und Feldarbeit in Abhängigkeit von der tatsächlich zurückgelegten Weglänge sowie den Vergleich der Endwerte.
+Homogenes Feld in x-Richtung, Vorzeichen von Eₓ und q einstellbar. A und B mit Schiebereglern, direkten Zahlenfeldern oder Maus verschieben. Vier Wege (Gerade, rechtwinklig, Umweg über x_C, freier Weg), Fortschritt frei einstellbar. Freier Weg: Linksklick zwischen den Platten fügt einen Zwischenpunkt in der Reihenfolge von A nach B ein; Ziehen verschiebt den Punkt, Rechtsklick entfernt ihn. Zusätzlich Schaltflächen zum Entfernen des letzten Punkts oder aller Wegpunkte. A und B bleiben auch im freien Modus verschiebbar. Die Diagramme zeigen die kumulierte äußere Arbeit und Feldarbeit in Abhängigkeit von der tatsächlich zurückgelegten Weglänge sowie den Vergleich der Endwerte.
 
 Vorzeichenkonvention: Δφ = φ_B − φ_A = −Eₓ Δx, W_ext = q Δφ bei quasistatischer Überführung, W_el = −W_ext und |U| = |Δφ|. Damit ist der Spannungsbetrag unabhängig von Ladung und Weg; bei q = 0 ist die Bestimmung aus W/q nicht möglich. Die Kräfte sind entgegengesetzt gleich groß. Die Punktladung beeinflusst das vorgegebene Feld nicht. Keine dynamische Teilchenbahn.
 
@@ -15,4 +15,4 @@ Plattenabstand d = 2–20 cm, Referenzabstand d₀ = 10 cm, Anfangsspannung U₀
 
 ## Status
 
-Python implementiert, zwölf automatisierte Modell- und Eingabetests bestanden (`python spannung_ueberfuehrungsarbeit.py --test`), statische Darstellungen geprüft. Interaktiver GUI-Praxistest und HTML-Version offen. Kein CSV-Export; Gewitter-Aufgaben verbleiben als optionale Unterrichtserweiterung.
+Python implementiert, 15 automatisierte Modell-, Eingabe- und simulierte Mausbedienungstests bestanden (`python spannung_ueberfuehrungsarbeit.py --test`), statische Darstellungen geprüft. Interaktiver GUI-Praxistest und HTML-Version offen. Kein CSV-Export; Gewitter-Aufgaben verbleiben als optionale Unterrichtserweiterung.
