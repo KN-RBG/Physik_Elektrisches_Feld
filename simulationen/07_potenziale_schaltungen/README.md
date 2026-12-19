@@ -2,6 +2,8 @@
 
 Kursstufe, Skript 1.10 (S. 1-55–1-61).
 
+**[HTML-Simulation direkt öffnen](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/07_potenziale_schaltungen/simulation.html)**
+
 [Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/07_potenziale_schaltungen/potenziale_schaltungen.py)
 
 ## Bedienung
@@ -23,6 +25,6 @@ Python 3 mit NumPy, Matplotlib und Tkinter (Pillow als Matplotlib-Abhängigkeit)
 
 ## HTML
 
-[HTML-Simulation öffnen](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/07_potenziale_schaltungen/)
+[HTML-Simulation öffnen](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/07_potenziale_schaltungen/simulation.html)
 
 Stand: Python und HTML implementiert; 22 Python- und 17 HTML-Modell-/Eingabetests, simulierte DOM-Bedienprüfung und 200 numerische Python/HTML-Vergleichsfälle bestanden. Live-Praxistest im Browser offen. Zentrales Portal einschließlich QR-Code aktualisiert.
