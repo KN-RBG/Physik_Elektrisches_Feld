@@ -1,6 +1,6 @@
 # 15 – Radiales Coulomb-Feld und Coulomb-Kraft
 
-[Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/15_coulomb_feld_kraft/coulomb_feld_kraft.py)
+[HTML starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/15_coulomb_feld_kraft/simulation.html) · [Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/15_coulomb_feld_kraft/coulomb_feld_kraft.py)
 
 ## Untersuchungen
 
@@ -14,4 +14,4 @@
 
 Python 3 mit tkinter, numpy, matplotlib und Pillow. Start mit `python coulomb_feld_kraft.py`, Selbsttest mit `python coulomb_feld_kraft.py --test`.
 
-Sieben automatisierte Testgruppen einschließlich 400 zufälliger Modellfälle und Grafikrendering bestanden. Windows-Praxistest und HTML-Version folgen. Vergleich mit dem Gravitationsfeld als zusätzliche Unterrichtsidee; noch nicht integriert.
+Sieben automatisierte Testgruppen einschließlich 400 zufälliger Modellfälle und Grafikrendering bestanden. HTML-Version mit 400 Python/JavaScript-Vergleichsfällen und simulierter DOM-Bedienprüfung getestet. Echter Browser-Praxistest offen. Vergleich mit dem Gravitationsfeld als zusätzliche Unterrichtsidee; noch nicht integriert.
