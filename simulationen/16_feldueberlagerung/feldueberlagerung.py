@@ -155,13 +155,24 @@ def draw(fig,charges,probe,selected,method="chain",show_single=True,show_total=T
     tab.text(.5,.025,"Alle Feldstärken in kV/m",transform=tab.transAxes,ha="center",fontsize=9,color=INK)
     return field
 
+def formula_image(expression):
+    """Render a math label with a transparent background for native widgets."""
+    import io
+    from matplotlib import rc_context
+    from matplotlib.mathtext import math_to_image
+    from PIL import Image
+    b=io.BytesIO()
+    with rc_context({"savefig.transparent":True}):
+        math_to_image(expression,b,dpi=100,format="png",color=INK)
+    b.seek(0)
+    return Image.open(b).convert("RGBA")
+
+
 def launch():
     import tkinter as tk
     from tkinter import ttk
     from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-    from matplotlib.mathtext import math_to_image
-    from PIL import Image,ImageTk
-    import io
+    from PIL import ImageTk
     root=tk.Tk();root.title("Physik · Überlagerung elektrischer Felder");root.geometry("1350x850");root.minsize(1000,700)
     root.columnconfigure(1,weight=1);root.rowconfigure(1,weight=1)
     head=ttk.Frame(root,padding=(14,9));head.grid(row=0,column=0,columnspan=2,sticky="ew")
@@ -179,10 +190,13 @@ def launch():
     preset=tk.StringVar(value=DEFAULT);count=tk.IntVar(value=2);sel=tk.StringVar(value="Ladung 1")
     method=tk.StringVar(value="chain");single=tk.BooleanVar(value=True);total=tk.BooleanVar(value=True)
     neutral=tk.BooleanVar(value=False);status=tk.StringVar();neutralmsg=tk.StringVar()
-    controls={};images=[];pending=None;fieldax=None;drag=None;cachekey=None;roots=[];rootstatus=None
+    controls={};images=[];charge_labels={};indexed_images={};pending=None;fieldax=None;drag=None;cachekey=None;roots=[];rootstatus=None
+    def photo(expression):
+        ph=ImageTk.PhotoImage(formula_image(expression));images.append(ph);return ph
     def ml(parent,expression):
-        b=io.BytesIO();math_to_image(expression,b,dpi=100,format="png",color=INK);b.seek(0)
-        ph=ImageTk.PhotoImage(Image.open(b));images.append(ph);return ttk.Label(parent,image=ph)
+        return ttk.Label(parent,image=photo(expression))
+    for k,symbol,unit in [("Q","Q","nC"),("x","x","cm"),("y","y","cm")]:
+        indexed_images[k]=[photo(r"$%s_{%d}\,/\,\mathrm{%s}$"%(symbol,i,unit)) for i in range(1,5)]
     def section(label):
         ttk.Separator(panel).pack(fill="x",pady=6);ttk.Label(panel,text=label,font=("Arial",10,"bold")).pack(anchor="w")
     def schedule(*_):
@@ -211,6 +225,7 @@ def launch():
     def refresh():
         selbox.configure(values=[f"Ladung {i+1}" for i in range(len(charges))]);sel.set(f"Ladung {selected+1}");count.set(len(charges))
         for k in controls:sync(k)
+        for k,label in charge_labels.items():label.configure(image=indexed_images[k][selected])
         schedule()
     def assign(k,v):
         if k in ("xp","yp"):probe[0 if k=="xp" else 1]=v
@@ -222,7 +237,10 @@ def launch():
         if k not in ("xp","yp"):preset.set("Benutzerdefiniert")
     def numeric(k,expr,lo,hi,step,dig):
         f=ttk.Frame(panel);f.pack(fill="x",pady=2);f.columnconfigure(0,weight=1)
-        ml(f,expr).grid(row=0,column=0,sticky="w")
+        if k in indexed_images:
+            label=ttk.Label(f,image=indexed_images[k][selected]);charge_labels[k]=label
+        else:label=ml(f,expr)
+        label.grid(row=0,column=0,sticky="w")
         v=tk.DoubleVar(value=get(k));s=tk.StringVar(value=fmt(get(k),dig))
         ent=ttk.Entry(f,textvariable=s,width=8,justify="right");ent.grid(row=0,column=1,sticky="e")
         slider=ttk.Scale(f,from_=lo,to=hi,variable=v);slider.grid(row=1,column=0,columnspan=2,sticky="ew")
@@ -335,6 +353,13 @@ class Tests(unittest.TestCase):
     def test_input(self):
         self.assertEqual(parse("-3,5",-20,20),-3.5)
         for s in ["nan","inf","oops","21",""]:self.assertIsNone(parse(s,-20,20))
+    def test_formula_image(self):
+        for i in range(1,5):
+            for symbol,unit in [("Q","nC"),("x","cm"),("y","cm")]:
+                im=formula_image(r"$%s_{%d}\,/\,\mathrm{%s}$"%(symbol,i,unit))
+                self.assertEqual(im.mode,"RGBA")
+                self.assertEqual(im.getextrema()[3],(0,255))
+                self.assertEqual(im.getpixel((0,0))[3],0)
     def test_draw(self):
         from matplotlib.backends.backend_agg import FigureCanvasAgg
         for c,p in PRESETS.values():
