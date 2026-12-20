@@ -22,4 +22,4 @@ Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und HTML-Star
 
 Die Entwicklungs- und Unterrichtsreihenfolge sind im Projektplan festgehalten. Die bestehende ID 01 bleibt erhalten.
 
-Weitere Themen: [Projektplan](../PROJEKTPLAN.md).
+Die 17 skriptbezogenen Simulationen sind implementiert. Die zusätzlichen Vertiefungen 19–21 bleiben vorerst zurückgestellt; siehe [Projektplan](../PROJEKTPLAN.md).
