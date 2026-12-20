@@ -2,6 +2,8 @@
 
 Kursstufe, Skript 1.12, S. 1-69–1-73.
 
+[HTML-Simulation starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/10_dielektrikum_polarisation/simulation.html)
+
 [Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/10_dielektrikum_polarisation/dielektrikum_polarisation.py)
 
 ## Untersuchungen
@@ -26,4 +28,4 @@ Materialwerte sind typische, gerundete Richtwerte und keine verbindlichen Materi
 
 Python 3 mit NumPy, Matplotlib (inkl. Pillow) und Tkinter. Start: `python dielektrikum_polarisation.py`. Tests: `python dielektrikum_polarisation.py --test`.
 
-Stand: Python implementiert, 15 Modell-, Eingabe- und Grafiktests bestanden; interaktiver Desktop-Praxistest und HTML offen. Portalaufnahme nach HTML-Fertigstellung.
+Stand: Python und HTML verfügbar; 15 Python-Tests, 12 HTML-Modelltests, simulierte HTML-Bedienprüfung und 240 numerische Python/HTML-Vergleichsfälle mit beiden Diagrammachsen bestanden. Praktische Tests auf Desktop und im Browser stehen noch aus.
