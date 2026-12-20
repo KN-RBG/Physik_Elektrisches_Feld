@@ -1,0 +1,23 @@
+# 12 – Energie im Kondensatorfeld
+
+Kursstufe, Skriptkapitel 1.14.
+
+[Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/12_kondensatorenergie/kondensatorenergie.py)
+
+## Untersuchungen
+
+- Energie beim quasistatischen Aufladen: U(Q)-Diagramm mit farbiger Dreiecksfläche, Energie-Spannungs-Diagramm und Formeln für gespeicherte Energie und Energiedichte.
+- Änderung des Plattenabstands oder des seitlichen Dielektrikum-Einfüllfaktors bei angeschlossener Spannungsquelle bzw. isoliertem Kondensator. Ausgangszustand über die Schaltfläche speichern.
+- Tabelle für Ausgangs- und aktuellen Zustand, Energiebilanz mit Vorzeichen (Feldenergieänderung, Quellenarbeit, äußere mechanische Arbeit). Positive Arbeit bedeutet Zufuhr.
+- Einzugskraft bei teilweise seitlich eingeführtem Dielektrikum (quadratische Platten; keine Randfelder).
+- Alle numerischen Regler mit direkten Eingabefeldern. Energiedichten zuschaltbar.
+
+## Modell
+
+Ideale quasistatische Zustände. Luft näherungsweise Vakuum, lineares Dielektrikum, seitlicher Einschub über gesamte Spaltdicke. Keine Randfelder, Verluste oder Durchschlagsgrenzen. Fläche und Material gelten für beide Vergleichszustände; d und Einfüllfaktor des Ausgangszustands werden separat gespeichert. Die Spannungseingabe beschreibt im Änderungsmodus die Ausgangsspannung, auch bei festgehaltener Ladung. Die Fläche unter U(Q) ist gespeicherte Energie, nicht die gesamte Quellenarbeit eines RC-Ladevorgangs an konstanter Spannung.
+
+## Start und Prüfung
+
+Python 3 mit tkinter, numpy, matplotlib, Pillow. Start: `python kondensatorenergie.py`. Selbsttest: `python kondensatorenergie.py --test`.
+
+Sieben Testgruppen bestanden, darunter 400 zufällige Vergleichsfälle beider Randbedingungen (Energiedichte, Ladung, Energiebilanz), Grenzfälle, Einzugskraft, Eingaben und Grafikrendering. Interaktiver Desktop-Praxistest und HTML-Version stehen aus.
