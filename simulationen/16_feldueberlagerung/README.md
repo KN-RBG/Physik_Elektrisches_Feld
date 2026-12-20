@@ -1,6 +1,6 @@
 # 16 – Überlagerung elektrischer Felder
 
-[Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/16_feldueberlagerung/feldueberlagerung.py)
+[HTML starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/16_feldueberlagerung/simulation.html) · [Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/16_feldueberlagerung/feldueberlagerung.py)
 
 ## Untersuchung
 
@@ -15,4 +15,4 @@
 
 Python 3 mit tkinter, numpy, matplotlib und Pillow. Start mit `python feldueberlagerung.py`, Selbsttest mit `python feldueberlagerung.py --test`.
 
-8 automatisierte Testgruppen einschließlich 400 zufälliger Modellfälle, analytischer und numerischer Neutralpunkte, Eingaben und Grafikrendering bestanden. Windows-Praxistest und HTML-Version folgen.
+9 automatisierte Testgruppen einschließlich 400 zufälliger Modellfälle, analytischer und numerischer Neutralpunkte, Eingaben und Grafikrendering bestanden. HTML-Version mit 400 Python/JavaScript-Vektorvergleichsfällen, 105 Neutralpunkt-Konfigurationen und simulierter DOM-Bedienprüfung getestet. Echter Browser-Praxistest offen. Transparente Formelbeschriftungen und dynamische Indizes der ausgewählten Ladung.
