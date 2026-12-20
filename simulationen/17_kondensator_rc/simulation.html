@@ -1,0 +1,131 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Laden und Entladen eines Kondensators – Physik Kursstufe</title>
+<style>
+
+
+
+
+
+:root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}header p{margin:.4rem 0 0;font-size:.92rem}main{max-width:1530px;margin:1rem auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:1rem;padding:0 1rem;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.9rem;min-width:0}fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 .65rem;padding:.5rem .65rem;min-width:0}legend{font-weight:600;padding:0 .25rem}label{cursor:pointer}select,button,input{font:inherit;color:#19344b}button{border:1px solid #afc2d0;border-radius:5px;padding:.45rem .6rem;width:100%;background:#eef5fa;cursor:pointer;margin:.2rem 0}button:hover:not(:disabled){background:#dcebf4}button:disabled,input:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #1765a3;outline-offset:2px}input[type=range]{width:100%;accent-color:#1765a3;display:block;margin:.25rem 0}input[type=radio],input[type=checkbox]{accent-color:#1765a3;margin:0 .35rem 0 0}input[type=text]{width:5.2rem;text-align:right;padding:.25rem;border:1px solid #afc2d0;border-radius:4px;background:white;font-variant-numeric:tabular-nums}.control{margin:.6rem 0}.row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.stack{display:grid;gap:.4rem}.stack label{display:flex;align-items:baseline;line-height:1.35}.primary{background:#186a9c;color:white;border-color:#186a9c}.primary:hover:not(:disabled){background:#135780}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:stretch}h2{font-size:1.08rem;margin:0 0 .55rem}.diagram svg{width:100%;height:auto;display:block}svg text{font-family:system-ui,sans-serif;fill:#253946;font-size:15px}svg .small{font-size:13px}svg .grid{stroke:#dbe4eb;stroke-width:1}svg .axis{stroke:#94a6b2;stroke-width:1}svg .blue{fill:#246da3}svg .green{fill:#21815e}svg .red{fill:#ba3b42}svg .curve{stroke:#246da3;stroke-width:2.5;fill:none}svg .reference{stroke:#89969e;stroke-width:1.8;stroke-dasharray:6 4;fill:none}.formula{font-size:1.12rem;text-align:center;line-height:1.8;margin:.35rem 0}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.18;margin:0 .12em}.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .17em .1em}.frac>span+span{padding:.1em .17em 0}sub{font-size:.72em;vertical-align:-.28em;line-height:0}sup{font-size:.72em}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.91rem}th,td{text-align:center;padding:.34rem .2rem;border:1px solid #d6e0e7;white-space:nowrap}thead{background:#e6eff5}tbody tr:nth-child(even){background:#f5f7f8}tr.energy{background:#e6f4ec!important;font-weight:650}.note{font-size:.86rem;color:#506579;margin:.55rem 0 0}.rules{grid-column:1/-1}.warning{display:none}.meter{font-size:.86rem;color:#506579}.ref{background:#edf4f8;border-radius:4px;padding:.5rem;margin:.5rem 0;font-size:.85rem}.busy{color:#506579}[hidden]{display:none!important}
+@media(max-width:1100px){main{grid-template-columns:260px minmax(0,1fr)}.panel{padding:.65rem}}
+@media(max-width:950px){.cards{grid-template-columns:1fr}.diagram svg{max-width:650px;margin:auto}}
+@media(max-width:650px){main{grid-template-columns:1fr;padding:0 .6rem}.warning{display:block}.cards{gap:.65rem}header{padding:.85rem}.rules{grid-column:auto}table{font-size:.82rem}}
+
+
+select{width:100%;padding:.4rem;border:1px solid #afc2d0;border-radius:4px;background:white}
+
+
+.workspace{display:grid;grid-template-columns:1fr 1.18fr;gap:.8rem;align-items:start;min-width:0}.column{display:grid;gap:.8rem;min-width:0}.diagram svg{width:100%;height:auto;display:block}.chart{touch-action:none;cursor:crosshair;user-select:none}svg .tick{font-size:13px}svg .grid{stroke:#dbe4eb;stroke-width:1}svg .axis{stroke:#94a6b2;stroke-width:1.2}.readout .highlight{background:#e6f4ec;font-weight:600}.actions{display:flex;gap:.3rem}.actions button{flex:1;font-size:.88rem}.tempo{display:flex;justify-content:space-between;align-items:center;margin:.3rem 0}.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:.35rem 1rem;font-size:.85rem;margin:.25rem 0}.swatch{display:inline-block;width:1.1rem;height:3px;margin:0 .25rem .22rem 0;vertical-align:middle}.chart-head{font-size:1rem;margin:0 0 .25rem}.charts{display:grid;gap:.8rem}.formula{font-size:1.1rem}.hint{font-size:.9rem}.hint ol{padding-left:1.4rem;margin:.3rem 0}.control{margin:.45rem 0}.measure{padding:.35rem 0}.note{line-height:1.5}.label-strong{font-weight:600}.time-note{margin-top:.35rem}.view-note{margin:0 0 .35rem;font-size:.83rem;color:#506579}
+@media(max-width:1180px){.workspace{grid-template-columns:1fr}.diagram svg{max-width:680px;margin:auto}}
+@media(max-width:650px){.workspace{gap:.65rem}.readout{font-size:.85rem}}
+</style></head>
+<body><header><a href="../../">← Elektrisches Feld</a><h1>Laden und Entladen eines Kondensators</h1><p>Idealer RC-Kreis: zeitliche Verläufe, Kapazitätsbestimmung und Energiebilanz.</p></header>
+<main><aside class="panel" aria-label="Einstellungen"><h2>Einstellungen</h2>
+<fieldset><legend>Vorgang</legend><div class="stack"><label><input type="radio" name="mode" value="charge" checked>Laden (anfangs ungeladen)</label><label><input type="radio" name="mode" value="discharge">Entladen (anfangs geladen)</label></div></fieldset>
+<fieldset><legend>Physikalische Größen</legend><div id="parameters"></div></fieldset>
+<fieldset><legend>Zeit</legend><div id="timecontrol"></div><div class="actions"><button id="play" class="primary">Start</button><button id="zero">Zeit zurücksetzen</button></div><div class="tempo"><span>Tempo</span><label><input type="radio" name="speed" value=".5">0,5×</label><label><input type="radio" name="speed" value="1" checked>1×</label><label><input type="radio" name="speed" value="2">2×</label></div><p class="note time-note">1×: eine Zeitkonstante pro realer Sekunde.</p></fieldset>
+<fieldset><legend>Auswertung</legend><div class="stack"><label><input type="radio" name="view" value="time" checked>Zeitverläufe</label><label><input type="radio" name="view" value="measure">Zeitkonstante bestimmen</label><label><input type="radio" name="view" value="energy">Leistung und Energie</label></div><div id="measurecontrols" class="measure" hidden><div class="label-strong">Messverfahren</div><div class="stack"><label><input type="radio" name="measure" value="half" checked>Halbwertszeit</label><label><input type="radio" name="measure" value="tau">Zeitkonstante</label></div></div><label id="reflabel"><input type="checkbox" id="reference" checked><span id="reftext">Zeitkonstante und Halbwertszeit anzeigen</span></label></fieldset>
+<button id="reset">Zurücksetzen</button><p class="note">Zeitmarke im Diagramm anklicken oder ziehen. Alle Größen lassen sich direkt eingeben.</p><p class="warning note">Für die Untersuchung wird ein PC oder Tablet empfohlen.</p></aside>
+<div class="workspace"><div class="column"><section class="panel diagram"><h2>RC-Schaltung</h2><svg id="circuit" viewBox="0 0 460 310" role="img" aria-label="RC-Schaltung mit Stromrichtung"></svg><p class="note" id="circuit-note"></p></section>
+<section class="panel"><h2>Momentane Messwerte</h2><table class="readout"><thead><tr><th>Größe</th><th>Wert</th></tr></thead><tbody id="results"></tbody></table><div id="resultformula" class="formula"></div></section></div>
+<div class="column" id="right"><div id="charts" class="charts"></div><section class="panel hint" id="hint" hidden><h2>Messverfahren</h2><ol><li>Zeitmarke auf die Zielspannung einstellen.</li><li>Kapazität aus Zeit und Widerstand berechnen.</li></ol><div class="formula" id="targetformula"></div></section></div></div></main>
+<script>
+"use strict";
+const BLUE="#246da3",GREEN="#21815e",ORANGE="#b97536",RED="#ba3b42",PURPLE="#805ca4",INK="#253946",TMAX=6;
+const DEFAULT={U:10,R:10,C:100,t:1},p={...DEFAULT};let mode="charge",view="time",measure="half",speed=1,playing=false,drag=null,last=0;
+const el=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const tau=(R,C)=>R*C*.001;
+function model(U,R,C,t,mode){
+ const T=tau(R,C),a=Math.exp(-t/T),b=-Math.expm1(-t/T),loading=mode==="charge",uc=U*(loading?b:a),i=U/R*a*(loading?1:-1),ur=R*i,q=C*uc/1000,pr=R*i*i,pc=uc*i,ps=loading?U*i:0,wc=.5*C*uc*uc/1000,wr=.5*C*U*U/1000*(-Math.expm1(-2*t/T)),ws=loading?C*U*U/1000*b:0,w0=loading?0:.5*C*U*U/1000;
+ return {uc,i,ur,q,pr,pc,ps,wc,wr,ws,w0}
+}
+function threshold(U,R,C,mode,measure){const f=measure==="half"?Math.log(2):1,a=Math.exp(-f);return [U*(mode==="charge"?1-a:a),f*tau(R,C)]}
+const inferredC=(R,t,measure)=>1000*t/R/(measure==="half"?Math.log(2):1);
+const fmt=(x,n=2)=>(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n).replace(".",",");
+function adaptive(x,n=3){if(x===0)return "0";const d=Math.max(n,Math.min(9,2-Math.floor(Math.log10(Math.abs(x)))));let s=fmt(x,d);return d?s.replace(/(,\d*?)0+$/,"$1").replace(/,$/,""):s}
+function parse(s,min,max){s=s.trim().replace(",",".");if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s))return null;const x=Number(s);return Number.isFinite(x)&&x>=min&&x<=max?x:null}
+const controls=[["U","<i>U</i><sub>0</sub> / V",1,50,.5,1],["R","<i>R</i> / kΩ",.5,100,.5,1],["C","<i>C</i> / µF",20,1000,10,1],["t","<i>t</i> / s",0,6,.01,3]];const ui={};
+function sync(k){const c=controls.find(a=>a[0]===k);if(k==="t"){ui[k].slider.max=TMAX*tau(p.R,p.C);ui[k].slider.step="any"}ui[k].slider.value=p[k];ui[k].input.value=k==="t"?adaptive(p.t):fmt(p[k],c[5])}
+function stop(){playing=false;el("play").textContent="Start"}
+function assign(k,v){const f=p.t/tau(p.R,p.C);p[k]=v;if(k==="R"||k==="C")p.t=Math.min(TMAX*tau(p.R,p.C),f*tau(p.R,p.C));if(k!=="t")sync("t")}
+function initControls(){for(const [k,label,low,high,step,digits] of controls){const row=document.createElement("div");row.className="control";row.innerHTML='<div class="row"><label for="num-'+k+'">'+label+'</label><input type="text" inputmode="decimal" id="num-'+k+'" aria-label="'+k+' direkt eingeben"></div><input type="range" id="slider-'+k+'" min="'+low+'" max="'+high+'" step="'+(k==="t"?"any":".1")+'" aria-label="'+k+' einstellen">';
+ el(k==="t"?"timecontrol":"parameters").append(row);const input=el("num-"+k),slider=el("slider-"+k);ui[k]={input,slider};sync(k);
+ const max=()=>k==="t"?TMAX*tau(p.R,p.C):high;
+ slider.addEventListener("input",()=>{stop();const z=Number(slider.value);assign(k,clamp(k==="t"?z:Number((Math.round(z/step)*step).toFixed(digits)),low,max()));sync(k);draw()});
+ function commit(){const v=parse(input.value,low,max());if(v!==null){stop();assign(k,k==="t"?v:Number(v.toFixed(digits)))}sync(k);draw()}
+ input.addEventListener("change",commit);input.addEventListener("keydown",ev=>{if(ev.key==="Enter"){commit();input.blur()}});
+ }}
+const text=(x,y,s,extras="")=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" '+extras+'>'+s+'</text>';
+const idx=(s,i)=>'<tspan font-style="italic">'+s+'</tspan><tspan baseline-shift="sub" font-size="70%">'+i+'</tspan>';
+const line=(x1,y1,x2,y2,attrs)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+attrs+'/>';
+const circ=(x,y,r,attrs)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>';
+const svgLabel=(s,i,unit)=>idx(s,i)+' / '+unit;
+function drawCircuit(m){
+ const {U,R,C}=p,wire='stroke="'+INK+'" stroke-width="2.6" stroke-linecap="round"',x1=54,x2=406,yt=76,yb=251;
+ let a='<defs><marker id="current" markerWidth="10" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9Z" fill="'+GREEN+'"/></marker></defs>';
+ if(mode==="charge"){
+ a+=line(x1,yb,x1,174,wire)+line(x1,145,x1,yt,wire)+line(32,145,76,145,wire)+line(41,174,67,174,wire);
+ a+=text(86,139,"+",'style="fill:'+RED+'"')+text(86,182,"−",'style="fill:'+BLUE+'"')+text(70,219,idx("U","0")+' = '+fmt(U,1)+' V','style="text-anchor:start"');
+ }else a+=line(x1,yb,x1,yt,wire)+text(69,159,"Quelle",'class="small" style="text-anchor:start;fill:#647784"')+text(69,175,"getrennt",'class="small" style="text-anchor:start;fill:#647784"');
+ a+=line(x1,yt,92,yt,wire)+line(92,yt,126,yt,wire)+circ(92,yt,4,'fill="'+INK+'"')+circ(126,yt,4,'fill="'+INK+'"')+line(126,yt,171,yt,wire)+'<rect x="171" y="62" width="87" height="28" fill="white" stroke="'+INK+'" stroke-width="2.6"/>'+line(258,yt,x2,yt,wire);
+ a+=text(214,47,'<tspan font-style="italic">R</tspan> = '+fmt(R,1)+' kΩ')+text(214,109,idx("U","R")+' = '+fmt(m.ur,2)+' V');
+ a+=line(x2,yt,x2,151,wire)+line(x2,177,x2,yb,wire)+line(380,151,432,151,wire)+line(380,177,432,177,wire)+line(x2,yb,x1,yb,wire);
+ if(m.uc>1e-10)for(let x of [386,406,426])a+=text(x,140,"+",'style="fill:'+RED+'"')+text(x,194,"−",'style="fill:'+BLUE+'"');
+ a+=text(371,168,'<tspan font-style="italic">C</tspan> = '+adaptive(C,1)+' µF','style="text-anchor:end"')+text(371,210,idx("U","C")+' = '+fmt(m.uc,2)+' V','style="text-anchor:end"');
+ if(Math.abs(m.i)>1e-10){const s=mode==="charge"?1:-1;a+=line(330-20*s,yt,330+20*s,yt,'stroke="'+GREEN+'" stroke-width="3" marker-end="url(#current)"')+line(226+20*s,yb,226-20*s,yb,'stroke="'+GREEN+'" stroke-width="3" marker-end="url(#current)"')}
+ a+=text(330,64,'<tspan font-style="italic">I</tspan> = '+adaptive(m.i)+' mA','class="small" style="fill:'+GREEN+'"')+text(230,288,"Positive Stromrichtung: im Uhrzeigersinn.",'class="small" style="fill:#647784"');el("circuit").innerHTML=a;
+ el("circuit-note").textContent=mode==="charge"?"Laden: Strom in positiver Bezugsrichtung.":"Entladen: Strom entgegen der positiven Bezugsrichtung.";
+}
+const configs={
+ time:[{title:"Kondensatorspannung",unit:svgLabel("U","C","V"),series:[["uc","U","C",BLUE]]},{title:"Stromstärke",unit:'<tspan font-style="italic">I</tspan> / mA',series:[["i","I","",ORANGE]]},{title:"Ladung",unit:'<tspan font-style="italic">Q</tspan> / mC',series:[["q","Q","",GREEN]]}],
+ measure:[{title:"Kapazität grafisch bestimmen",unit:svgLabel("U","C","V"),series:[["uc","U","C",BLUE]]}],
+ energy:[{title:"Momentane Leistungen",unit:'<tspan font-style="italic">P</tspan> / mW',series:[["pr","P","R",ORANGE],["pc","P","C",GREEN],["ps","P","0",BLUE]]},{title:"Energien",unit:'<tspan font-style="italic">W</tspan> / mJ',series:[["wr","W","R",ORANGE],["wc","W","C",GREEN],["ws","W","0",BLUE]]}]
+};
+let chartKey="",chartEls=[];
+function setupCharts(){if(chartKey===view)return;chartKey=view;el("charts").innerHTML="";chartEls=[];
+ for(let i=0;i<configs[view].length;i++){const c=configs[view][i],sec=document.createElement("section");sec.className="panel diagram";const h=view==="time"?230:view==="measure"?340:290;sec.innerHTML='<h2 class="chart-head">'+c.title+'</h2><svg class="chart" id="graph'+i+'" viewBox="0 0 510 '+h+'" role="img" aria-label="'+c.title+'; Zeitmarke anklicken oder ziehen"></svg><div class="legend" id="legend'+i+'"></div>';el("charts").append(sec);const svg=el("graph"+i);chartEls.push({svg,h});
+ svg.addEventListener("pointerdown",ev=>{if(ev.button!==0)return;stop();drag=i;svg.setPointerCapture(ev.pointerId);move(ev,i)});svg.addEventListener("pointermove",ev=>{if(drag===i)move(ev,i)});["pointerup","pointercancel","lostpointercapture"].forEach(k=>svg.addEventListener(k,()=>drag=null));
+ }}
+function niceStep(span){const raw=span/5,pow=10**Math.floor(Math.log10(raw)),r=raw/pow;return (r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*pow}
+function ticks(n,s){return adaptive(n,Math.max(0,Math.min(8,Math.ceil(-Math.log10(s))+1)))}
+function drawGraph(i,m,samples){
+ const {svg,h}=chartEls[i],cfg=configs[view][i],series=cfg.series.filter(a=>mode==="charge"||!["ps","ws"].includes(a[0])),T=tau(p.R,p.C),end=TMAX*T,l=78,r=18,top=17,bottom=h-48,w=510-l-r,gh=bottom-top;
+ const all=series.flatMap(a=>samples.map(v=>v[1][a[0]]));all.push(0);if(view==="energy"&&i===1&&mode==="discharge")all.push(m.w0);let lo=Math.min(...all),hi=Math.max(...all);
+ if(view==="measure"){lo=-.06*p.U;hi=1.1*p.U}else{if(lo===hi){lo=-1;hi=1}const pad=(hi-lo)*.085;lo-=pad;hi+=pad}
+ const X=t=>l+t/end*w,Y=v=>bottom-(v-lo)/(hi-lo)*gh;let a='<defs><clipPath id="clip'+i+'"><rect x="'+l+'" y="'+top+'" width="'+w+'" height="'+gh+'"/></clipPath></defs>';
+ const ys=niceStep(hi-lo);for(let n=Math.ceil(lo/ys)*ys,k=0;n<=hi+ys*1e-8&&k<20;n+=ys,k++)a+=line(l,Y(n),l+w,Y(n),'class="grid"')+text(l-8,Y(n)+4,ticks(n,ys),'class="tick" style="text-anchor:end"');
+ const xs=niceStep(end);for(let n=0,k=0;n<=end+xs*1e-8&&k<20;n+=xs,k++)a+=line(X(n),top,X(n),bottom,'class="grid"')+text(X(n),bottom+20,ticks(n,xs),'class="tick"');
+ a+=line(l,Y(0),l+w,Y(0),'class="axis"')+line(l,top,l,bottom,'stroke="#536773"')+line(l,bottom,l+w,bottom,'stroke="#536773"')+'<g clip-path="url(#clip'+i+')">';
+ if(view==="energy"&&i===0){const points=Array.from({length:101},(_,j)=>{const t=p.t*j/100;return X(t)+','+Y(model(p.U,p.R,p.C,t,mode).pr)}).join(" ");a+='<polygon points="'+X(0)+','+Y(0)+' '+points+' '+X(p.t)+','+Y(0)+'" fill="'+ORANGE+'" opacity=".17"/>'}
+ if(view==="time"&&el("reference").checked){for(const [x,col] of [[T,PURPLE],[T*Math.log(2),"#a09680"]])a+=line(X(x),top,X(x),bottom,'stroke="'+col+'" stroke-width="1.3" stroke-dasharray="5 4"')}
+ if(view==="measure"){const [target,exact]=threshold(p.U,p.R,p.C,mode,measure);a+=line(l,Y(target),l+w,Y(target),'stroke="'+PURPLE+'" stroke-width="1.5" stroke-dasharray="6 4"');if(el("reference").checked)a+=line(X(exact),top,X(exact),bottom,'stroke="'+PURPLE+'" stroke-width="1.5" stroke-dasharray="6 4"')}
+ if(view==="energy"&&mode==="discharge"&&i===1)a+=line(l,Y(m.w0),l+w,Y(m.w0),'stroke="#647784" stroke-dasharray="5 4"');
+ for(const [key,s,ind,col] of series)a+='<polyline points="'+samples.map(([t,v])=>X(t)+','+Y(v[key])).join(" ")+'" fill="none" stroke="'+col+'" stroke-width="2.6"/>';
+ a+=line(X(p.t),top,X(p.t),bottom,'stroke="#657986" stroke-width="1.4" stroke-dasharray="3 4"');a+='</g>';
+ for(const [key,s,ind,col] of series)a+=circ(X(p.t),Y(m[key]),4,'fill="'+col+'" stroke="white" stroke-width=".7"');
+ if(view==="time"&&i===0&&el("reference").checked){a+=text(X(T*Math.log(2))-4,top+13,idx("t","1/2"),'class="small" style="text-anchor:end;fill:#86785f"')+text(X(T)+4,top+13,"τ",'class="small" style="text-anchor:start;fill:'+PURPLE+'"')}
+ if(view==="measure"){const [target,exact]=threshold(p.U,p.R,p.C,mode,measure);a+=text(l+w-4,Y(target)-7,adaptive(100*target/p.U,1)+" %",'class="small" style="text-anchor:end;fill:'+PURPLE+'"');if(el("reference").checked)a+=circ(X(exact),Y(target),5.5,'fill="white" stroke="'+PURPLE+'" stroke-width="1.7"')}
+ a+=text(l+w/2,h-5,'<tspan font-style="italic">t</tspan> / s')+text(17,top+gh/2,cfg.unit,'transform="rotate(-90 17 '+(top+gh/2)+')"');svg.innerHTML=a;
+ const legend=el("legend"+i);legend.hidden=view!=="energy";legend.innerHTML=series.map(([key,s,ind,col])=>'<span><span class="swatch" style="background:'+col+'"></span><i>'+s+'</i><sub>'+ind+'</sub></span>').join("")+(view==="energy"&&i===0?'<span>Schattierte Fläche: <i>W</i><sub>R</sub> = '+adaptive(m.wr)+' mJ</span>':"");
+}
+function move(ev,i){const svg=chartEls[i].svg,pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse());p.t=clamp((pt.x-78)/(510-78-18),0,1)*TMAX*tau(p.R,p.C);sync("t");draw()}
+const mlabel=(s,ind,unit)=>'<i>'+s+'</i>'+(ind?'<sub>'+ind+'</sub>':'')+' / '+unit;
+const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+function drawResults(m){const T=tau(p.R,p.C),ref=el("reference").checked;let rows=[],note="";
+ if(view==="energy"){rows=[[mlabel("t","","s"),adaptive(p.t)],[mlabel("P","R","mW"),adaptive(m.pr)],[mlabel("P","C","mW"),adaptive(m.pc)],[mlabel("P","0","mW"),adaptive(m.ps)],[mlabel("W","R","mJ"),adaptive(m.wr)],[mlabel("W","C","mJ"),adaptive(m.wc)],[mlabel("W","0","mJ"),adaptive(m.ws)]];
+ note=mode==="charge"?'<i>W</i><sub>0</sub> = <i>W</i><sub>C</sub> + <i>W</i><sub>R</sub>':'<i>W</i><sub>C,0</sub> = <i>W</i><sub>C</sub> + <i>W</i><sub>R</sub><br><span class="note"><i>W</i><sub>C,0</sub> = '+adaptive(m.w0)+' mJ</span>';
+ }else if(view==="measure"){const [target,exact]=threshold(p.U,p.R,p.C,mode,measure);rows=[[mlabel("t","","s"),adaptive(p.t)],[mlabel("U","C","V"),fmt(m.uc,3)],[mlabel("U","Ziel","V"),fmt(target,3)],['<i>U</i><sub>C</sub> − <i>U</i><sub>Ziel</sub> / V',fmt(m.uc-target,3)],[mlabel("C","mess","µF"),fmt(inferredC(p.R,p.t,measure),2),true]];if(ref)rows.push([mlabel("C","","µF"),fmt(p.C,1)],[measure==="half"?mlabel("t","1/2","s"):"<i>τ</i> / s",adaptive(exact)]);
+ note='<i>C</i><sub>mess</sub> = '+frac('<i>t</i>',measure==="half"?'<i>R</i> ln 2':'<i>R</i>');el("targetformula").innerHTML='<i>U</i><sub>C</sub> = <i>U</i><sub>0</sub>'+(measure==="half"?" / 2":mode==="charge"?"(1 − e<sup>−1</sup>)":" e<sup>−1</sup>");
+ }else{rows=[[mlabel("t","","s"),adaptive(p.t)],[mlabel("U","C","V"),fmt(m.uc,3)],[mlabel("U","R","V"),fmt(m.ur,3)],[mlabel("I","","mA"),adaptive(m.i)],[mlabel("Q","","mC"),adaptive(m.q)],["<i>τ</i> / s",adaptive(T),true],[mlabel("t","1/2","s"),adaptive(T*Math.log(2)),true]];note='<i>τ</i> = <i>RC</i> &nbsp; | &nbsp; <i>t</i><sub>1/2</sub> = <i>τ</i> ln 2'}
+ el("results").innerHTML=rows.map(([label,value,highlight])=>'<tr'+(highlight?' class="highlight"':'')+'><td>'+label+'</td><td>'+value+'</td></tr>').join("");el("resultformula").innerHTML=note;
+}
+function draw(){const m=model(p.U,p.R,p.C,p.t,mode),end=TMAX*tau(p.R,p.C),samples=Array.from({length:241},(_,j)=>{const t=end*j/240;return [t,model(p.U,p.R,p.C,t,mode)]});
+ el("measurecontrols").hidden=view!=="measure";el("reference").disabled=view==="energy";el("reftext").textContent=view==="measure"?"Theoretische Lösung anzeigen":"Zeitkonstante und Halbwertszeit anzeigen";el("hint").hidden=view!=="measure";setupCharts();drawCircuit(m);drawResults(m);chartEls.forEach((c,i)=>drawGraph(i,m,samples));}
+initControls();
+document.querySelectorAll('input[name="mode"]').forEach(n=>n.addEventListener("change",()=>{mode=n.value;stop();p.t=0;sync("t");draw()}));
+document.querySelectorAll('input[name="view"]').forEach(n=>n.addEventListener("change",()=>{view=n.value;draw()}));document.querySelectorAll('input[name="measure"]').forEach(n=>n.addEventListener("change",()=>{measure=n.value;draw()}));document.querySelectorAll('input[name="speed"]').forEach(n=>n.addEventListener("change",()=>speed=Number(n.value)));el("reference").addEventListener("change",draw);
+el("play").addEventListener("click",()=>{if(playing){stop();return}if(p.t>=TMAX*tau(p.R,p.C)){p.t=0;sync("t")}playing=true;last=performance.now();el("play").textContent="Pause";draw()});
+el("zero").addEventListener("click",()=>{stop();p.t=0;sync("t");draw()});
+el("reset").addEventListener("click",()=>{stop();Object.assign(p,DEFAULT);mode="charge";view="time";measure="half";speed=1;for(const [k,v] of [["mode","charge"],["view","time"],["measure","half"],["speed","1"]])document.querySelector('input[name="'+k+'"][value="'+v+'"]').checked=true;el("reference").checked=true;for(const k of Object.keys(p))sync(k);draw()});
+setInterval(()=>{if(!playing)return;const now=performance.now();p.t=Math.min(TMAX*tau(p.R,p.C),p.t+(now-last)/1000*tau(p.R,p.C)*speed);last=now;sync("t");draw();if(p.t>=TMAX*tau(p.R,p.C))stop()},80);
+draw();
+</script></body></html>
