@@ -1,5 +1,5 @@
 """Dielektrikum und Polarisation – Physik Kursstufe 1.12.
-Idealmodell eines vollständig gefüllten Plattenkondensators.
+Idealmodell eines seitlich teilweise gefüllten Plattenkondensators.
 Python 3, Tkinter, NumPy, Matplotlib. --test: Modell- und Darstellungstests.
 """
 import base64
@@ -21,7 +21,7 @@ from PIL import Image, ImageColor
 
 EPS0=8.8541878128e-12
 BLUE="#1765a3";RED="#c83d42";GREEN="#14804a";PURPLE="#8854a1";ORANGE="#d97727";INK="#344550";GRAY="#87949d"
-LIMITS={"area":(50,600,1),"voltage":(0,250,1),"gap":(1,10,.1),"er":(1,10,.1)}
+LIMITS={"area":(50,600,1),"voltage":(0,250,1),"gap":(1,10,.1),"er":(1,10,.1),"fill":(0,100,1)}
 def fmt(x,n=2):
     if x is None or not math.isfinite(float(x)):return "nicht bestimmt"
     if abs(x)<.5*10**(-n):x=0.
@@ -94,10 +94,12 @@ class Model:
     gap:float=4.                # mm
     voltage:float=100.          # V, Referenzspannung ohne Dielektrikum
     er:float=4.0                # relative Permittivität des Materials
-    inserted:bool=True
+    fill:float=100.             # Prozent der Plattenfläche, Spalt vollständig gefüllt im Materialbereich
     connected:bool=True
     @property
-    def k(self):return self.er if self.inserted else 1.
+    def f(self):return self.fill/100.
+    @property
+    def k(self):return 1+self.f*(self.er-1)
     @property
     def C0(self):return EPS0*(self.area*1e-4)/(self.gap*1e-3)
     @property
@@ -115,9 +117,13 @@ class Model:
     @property
     def sigma_free(self):return self.Q/(self.area*1e-4)
     @property
-    def P(self):return EPS0*(self.k-1)*self.E
+    def P(self):return EPS0*(self.er-1)*self.E if self.f>0 else 0.
     @property
-    def Efree(self):return self.sigma_free/EPS0
+    def sigma_air(self):return EPS0*self.E
+    @property
+    def sigma_material(self):return EPS0*self.er*self.E
+    @property
+    def Efree(self):return (self.sigma_material if self.f>0 else self.sigma_air)/EPS0
     @property
     def Epol(self):return -self.P/EPS0
     @property
@@ -137,35 +143,49 @@ def plot_capacitor(ax,m,charges=True,polar=True,field=True):
     ax.set_xlim(0,10);ax.set_ylim(0,6);ax.axis("off")
     center=5;g=3.0+2.0*(m.gap-1)/9;left=center-g/2;right=center+g/2
     h=2.6+1.25*math.sqrt(m.area/600);bottom=1.16;top=bottom+h
-    if m.inserted:
-        ax.add_patch(Rectangle((left,bottom),g,h,facecolor="#f5e7ba",edgecolor="#b49e56",lw=1,alpha=.72))
-        ax.text(center,top+.45,r"Dielektrikum  $\varepsilon_\mathrm{r}=$ "+fmt(m.er,1),ha="center",va="bottom",fontsize=10,color="#675516")
+    ysplit=top-h*m.f
+    if m.f>0:
+        ax.add_patch(Rectangle((left,ysplit),g,h*m.f,facecolor="#f5e7ba",edgecolor="#b49e56",lw=1,alpha=.72))
+        ax.text(center,top+.45,r"Dielektrikum  $\varepsilon_\mathrm{r}=$ "+fmt(m.er,1)+"  ·  "+fmt(m.fill,0)+" %",ha="center",va="bottom",fontsize=9.5,color="#675516")
     else:
-        ax.text(center,top+.45,"Luft / Vakuum",ha="center",va="bottom",fontsize=10,color=GRAY)
+        ax.text(center,top+.45,"Luft / Vakuum · 0 %",ha="center",va="bottom",fontsize=10,color=GRAY)
+    zones=[(bottom,ysplit,1.,False),(ysplit,top,m.er,True)]
     for x,col,sign in [(left,RED,"+"),(right,BLUE,"−")]:
         ax.add_patch(Rectangle((x-.075,bottom),.15,h,facecolor=col,edgecolor=col,zorder=3))
         if charges and m.Q>0:
-            n=int(np.clip(round(5+1.2*(m.k if m.connected else 1)),5,13))
-            xq=x+(-.24 if sign=="+" else .24)
-            for y in np.linspace(bottom+.18,top-.18,n):
-                ax.text(xq,y,sign,color=col,fontsize=9,ha="center",va="center",zorder=5)
+            # Density is local: more free charge adjacent to the dielectric.
+            # Common reference density; limit the number for legibility.
+            for y0,y1,local_k,is_material in zones:
+                length=y1-y0
+                if length<.16:continue
+                density=6*local_k*m.E/m.E0 if m.E0 else 0
+                n=max(1,min(int(length/.23),round(density*length/h)))
+                xq=x+(-.24 if sign=="+" else .24)
+                for y in np.linspace(y0+min(.13,length/2),y1-min(.13,length/2),n) if n>1 else [(y0+y1)/2]:
+                    ax.text(xq,y,sign,color=col,fontsize=9,ha="center",va="center",zorder=5)
         ax.text(x+(-.27 if sign=="+" else .27),top+.05,sign+r"$Q$" if m.Q>0 else r"$Q=0$",color=col,fontsize=10,ha="right" if sign=="+" else "left",va="bottom")
-    # Bound surface charges and schematic dipoles; no actual particle count.
-    if polar and m.inserted and m.P>0:
-        n=int(np.clip(round(4+3*(1-1/m.k)),4,8))
-        for y in np.linspace(bottom+.25,top-.25,n):
+    # Polarisation exists only in the dielectric region.
+    length=top-ysplit
+    if polar and m.f>0 and m.P>0 and length>.16:
+        n=max(1,min(7,round(length/.46)))
+        for y in np.linspace(ysplit+.14,top-.14,n) if n>1 else [(ysplit+top)/2]:
             ax.text(left+.27,y,"−",color=BLUE,ha="center",va="center",fontsize=10)
             ax.text(right-.27,y,"+",color=RED,ha="center",va="center",fontsize=10)
-        # Dipoles are schematic: aligned, with minus towards the positive plate.
-        for x in np.linspace(left+.8,right-.8,3):
-            for y in np.linspace(bottom+.6,top-.6,3):
-                ax.plot([x-.14,x+.14],[y,y],color=GRAY,lw=1,zorder=2)
-                ax.scatter([x-.14,x+.14],[y,y],c=[BLUE,RED],s=12,zorder=3)
+        if length>.78:
+            rows=max(1,min(3,round(length/.95)))
+            for x in np.linspace(left+.8,right-.8,3):
+                for y in np.linspace(ysplit+.25,top-.63,rows) if rows>1 else [(ysplit+top-.38)/2]:
+                    ax.plot([x-.14,x+.14],[y,y],color=GRAY,lw=1,zorder=2)
+                    ax.scatter([x-.14,x+.14],[y,y],c=[BLUE,RED],s=12,zorder=3)
+    if 0<m.f<1 and ysplit-bottom>.5:
+        ax.text(center,bottom+.14,"Luft",ha="center",va="bottom",fontsize=9,color=GRAY)
     if field and m.E>0:
-        # Draw resultant only, in upper region, not over dipoles.
-        y=top-.18
-        arrow(ax,(left+.43,y),(right-.43,y),GREEN,1.8,12)
-        ax.text(center,y+.08,r"$\vec{E}$",ha="center",va="bottom",color=GREEN,fontsize=11)
+        # Parallel areas have the same resultant field strength, U/d.
+        for y0,y1,_,is_material in zones:
+            if y1-y0<.50:continue
+            y=y1-.18
+            arrow(ax,(left+.43,y),(right-.43,y),GREEN,1.8,12)
+            if y1-y0>.85:ax.text(center,y+.08 if is_material else y-.09,r"$\vec{E}$",ha="center",va="bottom" if is_material else "top",color=GREEN,fontsize=11)
     # Connecting wires and source/open switch outside the gap
     cy=.48
     ax.plot([left,left,center-.58],[bottom,cy,cy],color=INK,lw=1.4)
@@ -184,7 +204,7 @@ def plot_capacitor(ax,m,charges=True,polar=True,field=True):
     ax.text(1.,.965,r"$A=$ "+fmt(m.area,0)+r" cm$^2$",transform=ax.transAxes,ha="right",fontsize=10)
 
 def plot_vectors(ax,m,show=True):
-    ax.clear();ax.set_title("Feldüberlagerung im Plattenspalt",loc="left",fontsize=12,fontweight="bold")
+    ax.clear();ax.set_title("Feldüberlagerung im Material" if m.f>0 else "Feldüberlagerung in Luft",loc="left",fontsize=12,fontweight="bold")
     ax.set_xlim(-1.25,1.35);ax.set_ylim(-.35,3.55);ax.axis("off")
     ax.text(0,3.20,r"$\vec{E}=\vec{E}_{\mathrm{frei}}+\vec{E}_{\mathrm{Pol}}$",ha="center",fontsize=15)
     scale=max(abs(m.Efree),abs(m.Epol),abs(m.E),1.)
@@ -197,35 +217,41 @@ def plot_vectors(ax,m,show=True):
         if show and v:arrow(ax,(0,y),(v/scale*1.04,y),col,2.1,13)
         elif show:ax.scatter([0],[y],color=col,s=15,zorder=5)
         ax.text(0,y-.22,desc,ha="center",color=GRAY,fontsize=9)
-    ax.text(0,-.17,"Positive Richtung: von + nach −",ha="center",fontsize=9,color=GRAY)
+    ax.text(0,-.17,"Positive Richtung: von + nach −"+(" · "+r"$E_\mathrm{Luft}=E_\mathrm{Material}$" if 0<m.f<1 else ""),ha="center",fontsize=9,color=GRAY)
 
-def plot_factors(ax,m,which):
+def plot_factors(ax,m,which,axis="fill"):
     ax.clear()
-    k=np.linspace(1,10,181);C,Q,U,E=factors(k,m.connected)
+    if axis=="fill":
+        x=np.linspace(0,100,201);k=1+x/100*(m.er-1);current=m.fill
+        xlab="Einfüllfaktor / %";xlim=(-2,102);xticks=[0,20,40,60,80,100]
+    else:
+        x=np.linspace(1,10,181);k=1+m.f*(x-1);current=m.er
+        xlab=r"relative Permittivität $\varepsilon_\mathrm{r}$";xlim=(.8,10.2);xticks=[1,2,4,6,8,10]
+    C,Q,U,E=factors(k,m.connected)
     if which==0:
         ax.set_title("Kapazität und freie Ladung",loc="left",fontsize=12,fontweight="bold")
-        if m.connected:
+        if m.connected or np.allclose(C,Q):
             series=[(C,BLUE,r"$C/C_0=Q/Q_0$","-")]
         else:series=[(C,BLUE,r"$C/C_0$","-"),(Q,PURPLE,r"$Q/Q_0$","--")]
-        ax.set_ylim(0,10.8)
+        ax.set_ylim(0,max(1.2,float(np.max(C))*1.12))
     else:
         ax.set_title("Spannung und Feldstärke",loc="left",fontsize=12,fontweight="bold")
         series=[(U,GREEN,r"$U/U_0=E/E_0$","-")]
         ax.set_ylim(0,1.12)
-    ax.set_xlim(.8,10.2);ax.set_xlabel(r"wirksame relative Permittivität $\varepsilon_\mathrm{r}$")
+    ax.set_xlim(*xlim);ax.set_xlabel(xlab)
     ax.set_ylabel("Faktor gegenüber Luft")
-    ax.grid(alpha=.25);ax.set_xticks([1,2,4,6,8,10])
+    ax.grid(alpha=.25);ax.set_xticks(xticks)
     ax.yaxis.set_major_formatter(FuncFormatter(lambda x,p:tick(x)))
-    ax.axvline(m.k,color=GRAY,lw=1,ls=":")
+    ax.axvline(current,color=GRAY,lw=1,ls=":")
     for y,col,label,ls in series:
-        ax.plot(k,y,color=col,label=label,lw=2.1,ls=ls)
-        v=float(np.interp(m.k,k,y));ax.scatter([m.k],[v],color=col,edgecolor="white",linewidth=.7,s=48,zorder=4)
+        ax.plot(x,y,color=col,label=label,lw=2.1,ls=ls)
+        v=float(np.interp(current,x,y));ax.scatter([current],[v],color=col,edgecolor="white",linewidth=.7,s=48,zorder=4)
     ax.legend(loc="upper left" if which==0 else "lower left" if m.connected else "upper right",fontsize=10)
     if m.voltage==0:
         ax.text(.5,.04,r"Modellfaktoren für $U_0>0$; aktuelle Ladung und Felder null",transform=ax.transAxes,ha="center",fontsize=8,color=GRAY)
 
 def state_text(m):
-    if not m.inserted:return "Ohne Dielektrikum: Referenzzustand mit Luft/Vakuum. Beim Einsetzen ändern sich die Größen entsprechend der gewählten Randbedingung."
+    if m.f==0:return "Ohne Dielektrikum: Referenzzustand mit Luft/Vakuum. Beim Einsetzen ändern sich die Größen entsprechend der gewählten Randbedingung."
     if m.connected:return "Angeschlossene Quelle: Spannung und resultierende Feldstärke bleiben gleich. Die Quelle liefert zusätzliche freie Ladung; das Feld dieser Ladung kompensiert das Gegenfeld der Polarisation."
     return "Isolierter Kondensator: Die freie Plattenladung bleibt gleich. Die Polarisation erzeugt ein Gegenfeld; dadurch werden resultierende Feldstärke und Spannung kleiner."
 
@@ -241,13 +267,13 @@ class App:
     def __init__(self,root):
         self.root=root;root.title("Dielektrikum und Polarisation – Physik Kursstufe");root.geometry("1380x900");root.minsize(1000,720)
         default=Model();self.vars={k:tk.DoubleVar(value=getattr(default,k)) for k in LIMITS}
-        self.connected=tk.BooleanVar(value=default.connected);self.inserted=tk.BooleanVar(value=default.inserted)
+        self.connected=tk.BooleanVar(value=default.connected);self.axis=tk.StringVar(value="fill")
         self.charges=tk.BooleanVar(value=True);self.polar=tk.BooleanVar(value=True);self.field=tk.BooleanVar(value=True);self.vectors=tk.BooleanVar(value=True)
         self.status=tk.StringVar();self.note=tk.StringVar();self.material=tk.StringVar(value="Benutzerdefiniert")
         self.readings=[tk.StringVar() for _ in range(4)];self.reference=[tk.StringVar() for _ in range(4)]
         self.extra=tk.StringVar();self.job=None
         self.build();self.schedule()
-    def model(self):return Model(**{k:v.get() for k,v in self.vars.items()},inserted=self.inserted.get(),connected=self.connected.get())
+    def model(self):return Model(**{k:v.get() for k,v in self.vars.items()},connected=self.connected.get())
     def slider(self,parent,key,title,unit):
         lo,hi,step=LIMITS[key];var=self.vars[key];row=ttk.Frame(parent);row.pack(fill="x",pady=(4,0));MathLabel(row,text=title).pack(side="left")
         sv=tk.StringVar();MathLabel(row,text=unit).pack(side="right",padx=(3,0))
@@ -287,7 +313,7 @@ class App:
         self.slider(param,"gap",r"Plattenabstand $d$","mm")
         self.slider(param,"voltage",r"Ausgangsspannung $U_0$","V")
         mat=ttk.LabelFrame(controls,text="Dielektrikum",padding=7);mat.pack(fill="x",pady=3)
-        ttk.Checkbutton(mat,text="Dielektrikum vollständig eingesetzt",variable=self.inserted,command=self.schedule).pack(anchor="w")
+        self.slider(mat,"fill","Einfüllfaktor","%")
         ttk.Label(mat,text="Material (typische Richtwerte)").pack(anchor="w",pady=(5,0))
         combo=ttk.Combobox(mat,textvariable=self.material,values=["Benutzerdefiniert"]+[n for n,_ in MATERIALS],state="readonly");combo.pack(fill="x")
         def select_mat(e):
@@ -296,10 +322,13 @@ class App:
             self.schedule()
         combo.bind("<<ComboboxSelected>>",select_mat)
         self.slider(mat,"er",r"Relative Permittivität $\varepsilon_\mathrm{r}$","")
-        ttk.Label(mat,text="Ideal homogen, linear und vollständig spaltfüllend.",wraplength=300).pack(anchor="w")
+        ttk.Label(mat,text="Seitlich eingeschoben; Material füllt lokal den ganzen Plattenabstand.",wraplength=300).pack(anchor="w")
         display=ttk.LabelFrame(controls,text="Darstellung",padding=7);display.pack(fill="x",pady=3)
         for text,var in [("Freie Plattenladungen",self.charges),("Polarisation / gebundene Ladungen",self.polar),("Resultierendes Feld im Kondensator",self.field),("Feldvektoren der Überlagerung",self.vectors)]:
             ttk.Checkbutton(display,text=text,variable=var,command=self.schedule).pack(anchor="w")
+        ttk.Label(display,text="Diagramme in Abhängigkeit von:").pack(anchor="w",pady=(4,0))
+        ttk.Radiobutton(display,text="Einfüllfaktor",variable=self.axis,value="fill",command=self.schedule).pack(anchor="w")
+        ttk.Radiobutton(display,text="relativer Permittivität",variable=self.axis,value="er",command=self.schedule).pack(anchor="w")
         ttk.Button(display,text="Ausgangszustand",command=self.reset).pack(fill="x",pady=3)
         ttk.Label(controls,textvariable=self.status,foreground="#a14d16",wraplength=300).pack(fill="x")
         plot=ttk.Frame(main);plot.pack(side="right",fill="both",expand=True)
@@ -320,7 +349,7 @@ class App:
     def reset(self):
         m=Model()
         for k,v in self.vars.items():v.set(getattr(m,k))
-        self.connected.set(m.connected);self.inserted.set(m.inserted)
+        self.connected.set(m.connected);self.axis.set("fill")
         for var in (self.charges,self.polar,self.field,self.vectors):var.set(True)
         self.material.set("Benutzerdefiniert");self.status.set("");self.schedule()
     def schedule(self):
@@ -330,10 +359,10 @@ class App:
         self.job=None;m=self.model()
         for i,(_,val,ref,_) in enumerate(metrics(m)):
             self.readings[i].set(val);self.reference[i].set("Luft: "+ref)
-        self.extra.set("wirksam: "+r"$\varepsilon_\mathrm{r}=$ "+fmt(m.k,1)+r"     $\Delta Q=$ "+fmt(m.deltaQ*1e9,3)+r" nC     Polarisation $P=$ "+fmt(m.P*1e6,3)+r" $\mathrm{\mu C/m^2}$")
+        self.extra.set("wirksam: "+r"$\varepsilon_\mathrm{r}=$ "+fmt(m.k,1)+r"     $\Delta Q=$ "+fmt(m.deltaQ*1e9,3)+r" nC     Polarisation im Material $P=$ "+fmt(m.P*1e6,3)+r" $\mathrm{\mu C/m^2}$")
         plot_capacitor(self.cap,m,self.charges.get(),self.polar.get(),self.field.get());plot_vectors(self.vec,m,self.vectors.get())
-        plot_factors(self.g1,m,0);plot_factors(self.g2,m,1)
-        self.note.set(state_text(m)+"  Modell: keine Randfelder, vollständig gefüllter Spalt; Ladungszeichen und Dipole schematisch (freie Ladungen an den Platten zur besseren Lesbarkeit nach außen versetzt). Wechsel der Randbedingung startet jeweils vom selben Luftzustand, nicht vom zuletzt dargestellten Zustand.")
+        plot_factors(self.g1,m,0,self.axis.get());plot_factors(self.g2,m,1,self.axis.get())
+        self.note.set(state_text(m)+"  Modell: keine Randfelder, seitlich eingeschobenes Material; Feldstärke in Luft und Material gleich, freie Ladungen lokal unterschiedlich dicht; Ladungszeichen und Dipole schematisch (freie Ladungen an den Platten zur besseren Lesbarkeit nach außen versetzt). Wechsel der Randbedingung startet jeweils vom selben Luftzustand, nicht vom zuletzt dargestellten Zustand.")
         self.canvas.draw_idle()
 
 def tests():
@@ -342,18 +371,18 @@ def tests():
     class Test(unittest.TestCase):
         def test_air(self):
             for connected in (True,False):
-                m=Model(inserted=False,connected=connected);self.assertEqual(m.k,1);self.assertAlmostEqual(m.C,m.C0);self.assertAlmostEqual(m.Q,m.Q0);self.assertAlmostEqual(m.E,m.E0);self.assertEqual(m.P,0)
+                m=Model(fill=0,connected=connected);self.assertEqual(m.k,1);self.assertAlmostEqual(m.C,m.C0);self.assertAlmostEqual(m.Q,m.Q0);self.assertAlmostEqual(m.E,m.E0);self.assertEqual(m.P,0)
         def test_connected(self):
             m=Model();self.assertAlmostEqual(m.C/m.C0,4);self.assertAlmostEqual(m.Q/m.Q0,4);self.assertAlmostEqual(m.U,m.voltage);self.assertAlmostEqual(m.E,m.E0)
         def test_isolated(self):
             m=Model(connected=False);self.assertAlmostEqual(m.C/m.C0,4);self.assertEqual(m.Q,m.Q0);self.assertAlmostEqual(m.U,m.voltage/4);self.assertAlmostEqual(m.E,m.E0/4)
         def test_fields(self):
             for connected in (True,False):
-                for inserted in (True,False):
+                for fill in (0,25,50,100):
                     for k in (1,2.1,5,10):
-                        m=Model(er=k,connected=connected,inserted=inserted)
+                        m=Model(er=k,connected=connected,fill=fill)
                         self.assertAlmostEqual(m.Efree+m.Epol,m.E,places=8)
-                        self.assertAlmostEqual(m.sigma_free,EPS0*m.E+m.P,places=14)
+                        self.assertAlmostEqual(m.sigma_free,EPS0*m.E+m.f*m.P,places=14)
         def test_zero(self):
             for connected in (True,False):
                 m=Model(voltage=0,connected=connected)
@@ -373,9 +402,26 @@ def tests():
                 with self.assertRaises(ValueError):parse(v,1,10,.1)
         def test_render(self):
             f=Figure(figsize=(10,7));FigureCanvasAgg(f);a,b,c,d=f.subplots(2,2).flat
-            for m in (Model(),Model(connected=False),Model(inserted=False),Model(voltage=0),Model(area=600,gap=1,voltage=250,er=10)):
+            for m in (Model(),Model(fill=50),Model(fill=25,connected=False),Model(fill=0),Model(voltage=0),Model(area=600,gap=1,voltage=250,er=10),Model(fill=1),Model(fill=99)):
                 plot_capacitor(a,m);plot_vectors(b,m);plot_factors(c,m,0);plot_factors(d,m,1);f.canvas.draw()
+                plot_factors(c,m,0,"er");plot_factors(d,m,1,"er");f.canvas.draw()
             plot_capacitor(a,Model(),False,False,False);plot_vectors(b,Model(),False);f.canvas.draw()
+        def test_fill(self):
+            for connected in (True,False):
+                for fill in (0.,25.,50.,75.,100.):
+                    m=Model(er=4,fill=fill,connected=connected)
+                    self.assertAlmostEqual(m.k,1+3*fill/100)
+                    self.assertAlmostEqual(m.C,m.C0*(1-m.f)+m.C0*m.er*m.f)
+                    self.assertAlmostEqual(m.Q,m.area*1e-4*((1-m.f)*m.sigma_air+m.f*m.sigma_material))
+                    self.assertAlmostEqual(m.Efree+m.Epol,m.E)
+                    if connected:self.assertAlmostEqual(m.E,m.E0);self.assertAlmostEqual(m.Q,m.Q0*m.k)
+                    else:self.assertEqual(m.Q,m.Q0);self.assertAlmostEqual(m.E,m.E0/m.k)
+        def test_fill_inputs(self):
+            self.assertEqual(parse("0",0,100,1),0)
+            self.assertEqual(parse("50,0",0,100,1),50)
+            self.assertEqual(parse("100",0,100,1),100)
+            for v in ("-1","101"):
+                with self.assertRaises(ValueError):parse(v,0,100,1)
         def test_math(self):
             for label in (r"$\varepsilon_\mathrm{r,eff}=$ 4,0",r"$P=$ 0,664 $\mathrm{\mu C/m^2}$",r"Ausgangsspannung $U_0$"):
                 self.assertGreater(len(math_png(label)),100)
