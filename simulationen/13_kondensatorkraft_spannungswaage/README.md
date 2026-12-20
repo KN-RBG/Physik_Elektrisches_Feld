@@ -4,6 +4,10 @@ Kursstufe, Skriptkapitel 1.14 / 1.17.
 
 [Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/13_kondensatorkraft_spannungswaage/kondensatorkraft_spannungswaage.py)
 
+[HTML-Simulation starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/13_kondensatorkraft_spannungswaage/simulation.html)
+
+[QR-Code (SVG)](https://kn-rbg.github.io/Physik_Simulationen/assets/qr/kondensatorkraft-spannungswaage.svg)
+
 ## Untersuchungen
 
 - Kraftgesetz für ideale Luftplatten: Plattenfläche, Abstand und Spannung variieren. Elektrische Kräfte und Feldrichtung, Messwerte, Herleitung mit E/2, fünf Kraftdiagramme (gegen U, U², d, 1/d² und A).
@@ -18,4 +22,4 @@ Ideale parallele Luftplatten, keine Randfelder und keine Durchschlagsgrenzen, ta
 
 Python 3 mit tkinter, numpy, matplotlib, Pillow. Start: `python kondensatorkraft_spannungswaage.py`. Selbsttest: `python kondensatorkraft_spannungswaage.py --test`.
 
-6 Testgruppen bestanden (darunter 400 zufällige Modellfälle mit Rückrechnung und Gleichgewicht, Skalengesetze, Eingaben, Nullstellung und Grafikrendering). Interaktiver Desktop-Praxistest und HTML-Version stehen noch aus.
+6 Testgruppen bestanden (darunter 400 zufällige Modellfälle mit Rückrechnung und Gleichgewicht, Skalengesetze, Eingaben, Nullstellung und Grafikrendering). Python-Version vom Nutzer für HTML freigegeben. 400 numerische Python/HTML-Vergleichsfälle, 8 Eingabetests und simulierte DOM-Bedienprüfung bestanden. Browser-Praxistest steht aus.
