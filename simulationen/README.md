@@ -12,7 +12,7 @@ Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und HTML-Star
 - [08 Plattenkondensator – Ladung, Feldstärke und Kapazität](08_flaechenladungsdichte/README.md) (Python und HTML verfügbar; enthält Kapazitätsvergleich aus 09)
 - [10 Dielektrikum und Polarisation](10_dielektrikum_polarisation/README.md) (Python und HTML verfügbar)
 - [11 Reihen- und Parallelschaltung von Kondensatoren](11_kondensatorschaltungen/README.md) (Python und HTML verfügbar)
-- [12 Energie im Kondensatorfeld](12_kondensatorenergie/README.md) (Python verfügbar; HTML folgt)
+- [12 Energie im Kondensatorfeld](12_kondensatorenergie/README.md) (Python und HTML verfügbar)
 
 Die Entwicklungs- und Unterrichtsreihenfolge sind im Projektplan festgehalten. Die bestehende ID 01 bleibt erhalten.
 
