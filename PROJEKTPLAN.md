@@ -4,7 +4,7 @@ Stand: 20.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 
 ## Physikalische Simulationen in Unterrichtsreihenfolge
 
-20 eigenständige Simulationen (17 skriptbezogene und 3 verbindliche Vertiefungen; 09 in 08 integriert), davon 01 als vorhandene Ausgangsversion. Die Nummer 01 und ihr Pfad bleiben unverändert, auch wenn sie in der Unterrichtsfolge nach 02 steht. Die Ladungsmessung mit dem Fadenpendel (Kapitel 1.3) entfällt. Die Nummerierung 01–18 bleibt bestehen; 09 entfällt als eigenständige Simulation und wird in 08 integriert. Vertiefungen erhalten 19–21.
+17 skriptbezogene eigenständige Simulationen (09 in 08 integriert), davon 01 als vorhandene Ausgangsversion. Alle 17 sind in Python und HTML implementiert; drei zusätzliche Vertiefungen (19–21) sind auf Nutzerwunsch vorerst zurückgestellt. Die Nummer 01 und ihr Pfad bleiben unverändert, auch wenn sie in der Unterrichtsfolge nach 02 steht. Die Ladungsmessung mit dem Fadenpendel (Kapitel 1.3) entfällt. Die Nummerierung 01–18 bleibt bestehen; 09 entfällt als eigenständige Simulation und wird in 08 integriert. Die Nummern 19–21 bleiben für die zurückgestellten Vertiefungen reserviert.
 
 | Nr. | Skriptkapitel | Skriptseiten | Simulation | Schwerpunkt / geplante Funktion | Status |
 |---|---|---|---|---|---|
@@ -28,13 +28,15 @@ Stand: 20.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 | 18 | 1.17 | 1-118 | Kapazitätsbestimmung bei linearer Spannungsänderung | Idealisierte lineare Spannungsrampe, I = C·dU/dt, C = IΔt/ΔU; Messungen mit einzelnen Kondensatoren sowie Reihen-/Parallelschaltung; Anzeige der relevanten physikalischen Größen. | Python und HTML implementiert; 7 Python-Testgruppen, 2400 Python/HTML-Vergleichsfälle, simulierte Bedienprüfung der Zeitmarken und Grafik-Grenzfälle bestanden; HTML-Praxistest offen |
 
 
-## Verbindliche Vertiefungssimulationen (über das Skript hinaus)
+## Zurückgestellte Vertiefungssimulationen (über das Skript hinaus)
+
+Vorerst nicht umzusetzen; bei Bedarf später wieder aufnehmen.
 
 | Nr. | Bezug zum Skript | Simulation | Schwerpunkt / geplante Funktion | Status |
 |---|---|---|---|---|
-| 19 | 1.8 / 1.12 / 1.16 | Elektrischer Dipol im elektrischen Feld | Zwei entgegengesetzte Ladungen mit festem Abstand, Dipolmoment p, Drehmoment τ = p × E, Orientierung und potenzielle Energie im homogenen Feld; Einzelkräfte und resultierende Kraft im inhomogenen Feld (endlicher Dipol), Bezug zur Polarisation. | Geplant |
-| 20 | 1.7 / 1.10 | Ladungsausgleich zwischen leitenden Kugeln | Zwei Kugeln mit variablen Radien und Anfangsladungen, elektrische Verbindung und Trennung, Ladungserhaltung und gemeinsames Potenzial im Gleichgewicht; quantitative Näherung bei weit voneinander entfernten Kugeln, schematischer Ladungstransport. | Geplant |
-| 21 | 1.5 / 1.7 / 1.11 | Spitzenwirkung und Ladungsverteilung auf Leitern | Verschiedene glatte Leitergeometrien, leitende Äquipotenzialoberfläche, lokale Oberflächenladungsdichte und Feldstärke; Einfluss des Krümmungsradius und qualitative Anwendung Blitzschutz; idealisierte Geometrien und Modellgrenzen kennzeichnen. | Geplant |
+| 19 | 1.8 / 1.12 / 1.16 | Elektrischer Dipol im elektrischen Feld | Zwei entgegengesetzte Ladungen mit festem Abstand, Dipolmoment p, Drehmoment τ = p × E, Orientierung und potenzielle Energie im homogenen Feld; Einzelkräfte und resultierende Kraft im inhomogenen Feld (endlicher Dipol), Bezug zur Polarisation. | Zurückgestellt |
+| 20 | 1.7 / 1.10 | Ladungsausgleich zwischen leitenden Kugeln | Zwei Kugeln mit variablen Radien und Anfangsladungen, elektrische Verbindung und Trennung, Ladungserhaltung und gemeinsames Potenzial im Gleichgewicht; quantitative Näherung bei weit voneinander entfernten Kugeln, schematischer Ladungstransport. | Zurückgestellt |
+| 21 | 1.5 / 1.7 / 1.11 | Spitzenwirkung und Ladungsverteilung auf Leitern | Verschiedene glatte Leitergeometrien, leitende Äquipotenzialoberfläche, lokale Oberflächenladungsdichte und Feldstärke; Einfluss des Krümmungsradius und qualitative Anwendung Blitzschutz; idealisierte Geometrien und Modellgrenzen kennzeichnen. | Zurückgestellt |
 
 ## Zusätzliche Funktionen innerhalb der vorhandenen Simulationen
 
@@ -107,5 +109,5 @@ Zurückgestellt. Physikalische Modell-Simulationen der Praktikumsthemen sind Bes
 
 ## Nächster Schritt
 
-1. Simulation 18 im Browser praktisch prüfen; anschließend Python-Version 19 – Elektrischer Dipol im elektrischen Feld entwickeln. HTML-Praxistests 02 bis 06, 08, 10, 11, 12, 13, 14, 15, 16 und 17 bleiben offen.
+1. Skriptbezogene Implementierung abgeschlossen. Offene HTML-Praxistests 02 bis 06, 08 sowie 10 bis 18 nach Bedarf durchführen; Vertiefungen 19–21 vorerst nicht entwickeln.
 2. GitHub Pages aktivieren bzw. Veröffentlichung prüfen; zentrale Portalverlinkung und QR-Codes nach Freigabe aktualisieren, alte URLs erhalten.
