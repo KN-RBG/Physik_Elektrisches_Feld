@@ -105,6 +105,8 @@ def draw(fig,params,mode,constant,d0,f0,show_density=True):
     q0=initial.Q*1e9;u0=initial.U
     maxq=max(q,q0 if mode=="change" else 0,1.)*1.25
     maxu=max(u,u0 if mode=="change" else 0,1.)*1.25
+    if u==0 and (mode=="charge" or u0==0):
+        maxu=100.;maxq=final.C*maxu*1e9
     x=np.linspace(0,maxq,150);y=x*1e-9/final.C
     uq.plot(x,y,color=BLUE,lw=2,label="Aktuell")
     uq.fill_between([0,q],[0,u],color=BLUE,alpha=.19)
@@ -149,6 +151,11 @@ def draw(fig,params,mode,constant,d0,f0,show_density=True):
         for i,v in enumerate(vals):energy.annotate(fmt(v), (i,v),xytext=(0,4 if v>=0 else -4),textcoords="offset points",ha="center",va="bottom" if v>=0 else "top",fontsize=9)
     return initial,final,balance
 
+def parameter_locked(mode,captured,voltage,index):
+    """Geometry while charged; fixed A, material and initial voltage after reference capture."""
+    if mode=="charge":return voltage>0 and index<4
+    return captured and index in (0,2,4)
+
 def launch():
     import tkinter as tk
     from tkinter import ttk
@@ -170,7 +177,7 @@ def launch():
     side.bind("<Leave>",lambda e:root.unbind_all("<MouseWheel>"))
     fig=Figure(figsize=(9,6),dpi=100);canvas=FigureCanvasTkAgg(fig,master=root);canvas.get_tk_widget().grid(row=1,column=1,sticky="nsew",padx=(0,8))
     mode=tk.StringVar(value="charge");constant=tk.StringVar(value="U");density=tk.BooleanVar(value=True)
-    reference=tk.StringVar();status=tk.StringVar();mode_note=tk.StringVar();d0=DEFAULT[1];f0=DEFAULT[3];controls=[];images=[];pending=None
+    reference=tk.StringVar();status=tk.StringVar();mode_note=tk.StringVar();d0=DEFAULT[1];f0=DEFAULT[3];controls=[];images=[];pending=None;captured=False;widgets=[];previous_mode="charge"
     def ml(parent,expression):
         b=io.BytesIO();math_to_image(expression,b,dpi=100,format="png",color=INK);b.seek(0)
         im=Image.open(b).convert("RGBA");alpha=ImageChops.invert(im.convert("RGB").convert("L")).point(lambda v:min(255,round(v*255/205)))
@@ -180,31 +187,57 @@ def launch():
         nonlocal pending
         if pending is not None:root.after_cancel(pending)
         pending=root.after_idle(redraw)
+    def update_controls():
+        ischange=mode.get()=="change"
+        v=controls[4][1].get()
+        for idx,(entry,slider) in enumerate(widgets):
+            enabled=not parameter_locked(mode.get(),captured,v,idx)
+            entry.configure(state="normal" if enabled else "disabled")
+            slider.configure(state="normal" if enabled else "disabled")
+        if ischange:
+            if not conditions_frame.winfo_manager():conditions_frame.pack(fill="x",before=separator,pady=(4,0))
+            discharge_btn.pack_forget()
+            if not ref_frame.winfo_manager():ref_frame.pack(fill="x",before=density_btn,pady=(2,0))
+        else:
+            conditions_frame.pack_forget();ref_frame.pack_forget()
+            if not discharge_btn.winfo_manager():discharge_btn.pack(fill="x",before=density_btn,pady=(2,5))
+        refbtn.configure(text="Neuen Ausgangszustand festlegen" if captured else "Ausgangszustand übernehmen",state="normal" if captured or v>0 else "disabled")
+        discharge_btn.configure(state="normal" if v>0 else "disabled")
     def redraw():
         nonlocal pending
         pending=None
         params=[v.get() for _,v,_,_,_,_ in controls]
-        i,m,b=draw(fig,params,mode.get(),constant.get(),d0,f0,density.get())
         ischange=mode.get()=="change"
-        conditions.configure(text="Randbedingung für die Änderung" if ischange else "Randbedingung (nur bei Änderung)")
-        for btt in condition_buttons:btt.configure(state="normal" if ischange else "disabled")
-        refbtn.configure(state="normal" if ischange else "disabled")
-        reference.set("Ausgang: d = "+fmt(d0,1)+" mm; Füllung = "+fmt(f0,0)+" %")
-        mode_note.set("U ist die Spannung des Ausgangszustands. A und Material gelten für beide Zustände." if ischange else "Langsames Laden bei festem Plattenabstand und festem Dielektrikum.")
+        rd,rf=(d0,f0) if captured else (params[1],params[3])
+        i,m,b=draw(fig,params,mode.get(),constant.get(),rd,rf,density.get())
+        update_controls()
+        reference.set(("Ausgang: d = "+fmt(d0,1)+" mm; Füllung = "+fmt(f0,0)+" %") if captured else "Noch kein Ausgangszustand festgelegt.")
+        if ischange:
+            mode_note.set("Plattenabstand und Einfüllfaktor verändern. Fläche, Material und Ausgangsspannung sind festgelegt." if captured else "Geometrie, Material und eine positive Ausgangsspannung einstellen; dann Ausgangszustand übernehmen.")
+        else:
+            mode_note.set("Kondensator über den Spannungsregler laden. Kapazitätsparameter sind gesperrt." if params[4]>0 else "Kapazität festlegen, anschließend Spannung erhöhen. Bei U = 0 sind die Kapazitätsparameter frei.")
         if ischange:
             msg="Änderung der Feldenergie = Quellenarbeit + äußere mechanische Arbeit. Positive Arbeit bedeutet Energiezufuhr, negative Arbeit Energieabgabe."
             if 0<m.f<1:msg+="  |  Idealisierte Einzugskraft: "+fmt(m.F_pull*1e6)+" µN (quadratische Platten)."
         else:msg="Die Fläche unter U(Q) entspricht der gespeicherten Energie. Das gilt für quasistatisches Aufladen – nicht für die gesamte Energieabgabe einer konstanten Spannungsquelle beim RC-Laden."
         status.set(msg);canvas.draw_idle()
+    def switch_mode():
+        nonlocal captured,previous_mode
+        if mode.get()==previous_mode:return
+        previous_mode=mode.get();captured=False
+        if mode.get()=="charge":
+            controls[4][1].set(0);controls[4][2].set(fmt(0,0))
+        update_controls();schedule()
     ttk.Label(panel,text="Untersuchung",font=("Arial",11,"bold")).pack(anchor="w")
-    for value,label in [("charge","Energie beim Aufladen"),("change","Geometrie / Dielektrikum ändern")]:
-        ttk.Radiobutton(panel,text=label,variable=mode,value=value,command=schedule).pack(anchor="w",pady=2)
-    conditions=ttk.Label(panel,text="Randbedingung",font=("Arial",10,"bold"));conditions.pack(anchor="w",pady=(7,2))
+    for value,label in [("charge","Herleitung der Energiegleichung"),("change","Energieänderung bei\nveränderter Kapazität")]:
+        ttk.Radiobutton(panel,text=label,variable=mode,value=value,command=switch_mode).pack(anchor="w",pady=2)
+    conditions_frame=ttk.Frame(panel);conditions_frame.pack(fill="x",pady=(4,0))
+    conditions=ttk.Label(conditions_frame,text="Randbedingung",font=("Arial",10,"bold"));conditions.pack(anchor="w",pady=(7,2))
     condition_buttons=[]
     for value,expr in [("U","U konstant (Quelle angeschlossen)"),("Q","Q konstant (isoliert)")]:
-        b=ttk.Radiobutton(panel,text=expr,variable=constant,value=value,command=schedule)
+        b=ttk.Radiobutton(conditions_frame,text=expr,variable=constant,value=value,command=schedule)
         b.pack(anchor="w",pady=1);condition_buttons.append(b)
-    ttk.Separator(panel).pack(fill="x",pady=7)
+    separator=ttk.Separator(panel);separator.pack(fill="x",pady=7)
     def numeric(expr,lo,hi,initial,step,digits):
         f=ttk.Frame(panel);f.pack(fill="x",pady=2);f.columnconfigure(0,weight=1)
         ml(f,expr).grid(row=0,column=0,sticky="w")
@@ -212,31 +245,40 @@ def launch():
         ent=ttk.Entry(f,textvariable=s,width=7,justify="right");ent.grid(row=0,column=1,sticky="e")
         slider=ttk.Scale(f,from_=lo,to=hi,variable=v);slider.grid(row=1,column=0,columnspan=2,sticky="ew")
         def slid(x):
-            z=min(hi,max(lo,round(float(x)/step)*step));v.set(z);s.set(fmt(z,digits));schedule()
+            z=min(hi,max(lo,round(float(x)/step)*step));v.set(z);s.set(fmt(z,digits));update_controls();schedule()
         def typed(event=None):
+            if ent.instate(["disabled"]):
+                s.set(fmt(v.get(),digits));return
             z=parse(s.get(),lo,hi)
             if z is None:z=v.get()
-            z=round(z,digits);v.set(z);s.set(fmt(z,digits));schedule()
+            z=round(z,digits);v.set(z);s.set(fmt(z,digits));update_controls();schedule()
         slider.configure(command=slid);ent.bind("<Return>",typed);ent.bind("<FocusOut>",typed)
-        controls.append((f,v,s,initial,step,digits))
+        controls.append((f,v,s,initial,step,digits));widgets.append((ent,slider))
     numeric(r"$A\,/\,\mathrm{cm^2}$",25,500,DEFAULT[0],5,0)
     numeric(r"$d\,/\,\mathrm{mm}$",.5,10,DEFAULT[1],.1,1)
     numeric(r"$\varepsilon_{\mathrm{r}}$",1,10,DEFAULT[2],.1,1)
     numeric(r"$f\,/\,\%$",0,100,DEFAULT[3],1,0)
     ttk.Label(panel,text="f: seitlicher Einfüllfaktor",font=("Arial",9)).pack(anchor="w")
-    numeric(r"$U\,/\,\mathrm{V}$",0,1000,DEFAULT[4],5,0)
+    numeric(r"$U\,/\,\mathrm{V}$",0,1000,0,5,0)
     ttk.Label(panel,textvariable=mode_note,wraplength=232,font=("Arial",9)).pack(anchor="w",pady=(2,6))
     def setref():
-        nonlocal d0,f0
-        d0=controls[1][1].get();f0=controls[3][1].get();schedule()
-    refbtn=ttk.Button(panel,text="Ausgangszustand übernehmen",command=setref);refbtn.pack(fill="x",pady=(2,0))
-    ttk.Label(panel,textvariable=reference,wraplength=232,font=("Arial",9)).pack(anchor="w",pady=(3,5))
-    ttk.Checkbutton(panel,text="Energiedichten anzeigen",variable=density,command=schedule).pack(anchor="w")
+        nonlocal d0,f0,captured
+        if captured:captured=False
+        else:
+            d0=controls[1][1].get();f0=controls[3][1].get();captured=True
+        update_controls();schedule()
+    def discharge():
+        controls[4][1].set(0);controls[4][2].set(fmt(0,0));update_controls();schedule()
+    ref_frame=ttk.Frame(panel);ref_frame.pack(fill="x",pady=(2,0))
+    refbtn=ttk.Button(ref_frame,text="Ausgangszustand übernehmen",command=setref);refbtn.pack(fill="x",pady=(2,0))
+    ttk.Label(ref_frame,textvariable=reference,wraplength=232,font=("Arial",9)).pack(anchor="w",pady=(3,5))
+    discharge_btn=ttk.Button(panel,text="Kondensator entladen",command=discharge)
+    density_btn=ttk.Checkbutton(panel,text="Energiedichten anzeigen",variable=density,command=schedule);density_btn.pack(anchor="w")
     def reset():
-        nonlocal d0,f0
-        mode.set("charge");constant.set("U");density.set(True);d0=DEFAULT[1];f0=DEFAULT[3]
+        nonlocal d0,f0,captured,previous_mode
+        captured=False;previous_mode="charge";mode.set("charge");constant.set("U");density.set(True);d0=DEFAULT[1];f0=DEFAULT[3]
         for _,v,s,initial,_,digits in controls:v.set(initial);s.set(fmt(initial,digits))
-        schedule()
+        update_controls();schedule()
     ttk.Button(panel,text="Zurücksetzen",command=reset).pack(fill="x",pady=7)
     footer=ttk.Label(root,textvariable=status,justify="left",padding=(14,6),wraplength=1100);footer.grid(row=2,column=0,columnspan=2,sticky="ew")
     root.bind("<Configure>",lambda e:footer.configure(wraplength=max(400,root.winfo_width()-32)) if e.widget==root else None)
@@ -274,6 +316,12 @@ class Tests(unittest.TestCase):
     def test_input(self):
         for s in ("nan","inf","oops","101",""):self.assertIsNone(parse(s,0,100))
         self.assertEqual(parse("3,5",0,100),3.5)
+    def test_parameter_lock(self):
+        for i in range(5):
+            self.assertFalse(parameter_locked("charge",False,0,i))
+            self.assertEqual(parameter_locked("charge",False,300,i),i<4)
+            self.assertFalse(parameter_locked("change",False,300,i))
+            self.assertEqual(parameter_locked("change",True,300,i),i in (0,2,4))
     def test_graph(self):
         from matplotlib.backends.backend_agg import FigureCanvasAgg
         for mode in ("charge","change"):
@@ -285,3 +333,4 @@ class Tests(unittest.TestCase):
 if __name__=="__main__":
     if "--test" in sys.argv:unittest.main(argv=[sys.argv[0]])
     else:launch()
+
