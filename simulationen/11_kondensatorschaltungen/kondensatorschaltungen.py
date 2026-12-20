@@ -67,63 +67,81 @@ def draw(fig, mode, n, c, u, show_charges=True, quantity="Q", hidden=False):
         a.plot([x1,x2],[y1,y2],color=kw.pop("color",INK),lw=kw.pop("lw",1.8),solid_capstyle="round",**kw)
     def text(a,x,y,s,**kw): a.text(x,y,s,ha=kw.pop("ha","center"),va=kw.pop("va","center"),color=kw.pop("color",INK),fontsize=kw.pop("fontsize",10),**kw)
     def node(a,x,y): a.plot(x,y,"o",ms=4,color=INK)
-    def cap(a,x,y,i=None,label=None,charges=False,compact=False):
-        for dx in [-.12,.12]: line(a,x+dx,y-.28,x+dx,y+.28,lw=2.7)
+    def point_units(a):
+        # Schaltzeichen behalten bei unterschiedlichen Fensterformaten ihre Proportionen.
+        box=a.get_window_extent()
+        return (a.get_xlim()[1]-a.get_xlim()[0])/box.width*fig.dpi/72, (a.get_ylim()[1]-a.get_ylim()[0])/box.height*fig.dpi/72
+    def annotation(a,x,y,label,dx,dy,**kw):
+        a.annotate(label,(x,y),xytext=(dx,dy),textcoords="offset points",
+                   ha=kw.pop("ha","center"),va=kw.pop("va","center"),
+                   fontsize=kw.pop("fontsize",9.5),color=kw.pop("color",INK),**kw)
+    def cap(a,x,y,i=None,label=None,charges=False,compact=False,parallel=False):
+        px,py=point_units(a)
+        gap=3.0*px
+        for dx in [-gap,gap]: line(a,x+dx,y-8*py,x+dx,y+8*py,lw=2.2)
         if label is None:
             label=rf"$C_{{{i+1}}}$"+("\n" if compact else " = ")+fmt(c[i],1)+" µF"
-        text(a,x,y+.51,label,fontsize=9.5)
+        if parallel:
+            # Beschriftung seitlich über der Leitung: keine Kollision mit der Nachbarzeile.
+            annotation(a,x,y,label,22,4,ha="left",va="bottom",fontsize=9)
+        else:
+            annotation(a,x,y,label,0,13,va="bottom",fontsize=9,linespacing=1.15)
         if charges and u>0 and not hidden:
-            text(a,x-.39,y+.16,"+",color=RED,fontsize=12,fontweight="bold")
-            text(a,x+.39,y+.16,"−",color=BLUE,fontsize=12,fontweight="bold")
-    def branch(a,x0,x1,y,ids):
-        xs=np.linspace(x0,x1,len(ids)+2)[1:-1]
+            annotation(a,x,y,"+",-12,5,color=RED,fontsize=11,fontweight="bold")
+            annotation(a,x,y,"−",12,5,color=BLUE,fontsize=11,fontweight="bold")
+    def branch(a,x0,x1,y,ids,parallel=False):
+        xs=[x0+(x1-x0)*(j+(.34 if parallel else .5))/len(ids) for j in range(len(ids))]
+        gap=3.0*point_units(a)[0]
         prev=x0
         for x,i in zip(xs,ids):
-            line(a,prev,y,x-.12,y)
-            cap(a,x,y,i,charges=show_charges,compact=len(ids)>=3)
-            prev=x+.12
+            line(a,prev,y,x-gap,y)
+            cap(a,x,y,i,charges=show_charges,compact=len(ids)>=2,parallel=parallel)
+            prev=x+gap
         line(a,prev,y,x1,y)
     def group(a,x0,x1,ys,ids):
-        for y,i in zip(ys,ids): branch(a,x0,x1,y,[i])
+        for y,i in zip(ys,ids): branch(a,x0,x1,y,[i],parallel=True)
         line(a,x0,min(ys),x0,max(ys)); line(a,x1,min(ys),x1,max(ys))
         for y in ys: node(a,x0,y); node(a,x1,y)
-    def source(a,l,r,y):
+    def source(a,l,r,y,side_label=False):
         x=(l+r)/2
-        line(a,l,y,x-.13,y);line(a,x+.13,y,r,y)
-        line(a,x-.13,y-.30,x-.13,y+.30,lw=2.7)
-        line(a,x+.13,y-.16,x+.13,y+.16,lw=2.7)
-        text(a,x-.35,y-.32,"+",color=RED);text(a,x+.35,y-.32,"−",color=BLUE)
-        text(a,x,y-.62,rf"$U$ = {fmt(u,1)} V")
+        px,py=point_units(a);gap=3.0*px
+        line(a,l,y,x-gap,y);line(a,x+gap,y,r,y)
+        line(a,x-gap,y-9*py,x-gap,y+9*py,lw=2.5)
+        line(a,x+gap,y-4.5*py,x+gap,y+4.5*py,lw=2.5)
+        annotation(a,x,y,"+",-13,5,color=RED,fontsize=11,fontweight="bold")
+        annotation(a,x,y,"−",13,5,color=BLUE,fontsize=11,fontweight="bold")
+        annotation(a,x,y,rf"$U$ = {fmt(u,1)} V",22 if side_label else 0,-8 if side_label else -13,va="top",ha="left" if side_label else "center")
     ax.set(xlim=(0,10),ylim=(0,6)); ax.axis("off");title(ax,"Schaltung")
-    l,r=0.65,9.35; bottom=.80
+    l,r=0.65,9.35; bottom=1.02
     source(ax,l,r,bottom)
     if mode==0:
-        y=4.0;branch(ax,l,r,y,list(range(n)));line(ax,l,bottom,l,y);line(ax,r,bottom,r,y)
+        y=3.7;branch(ax,l,r,y,list(range(n)));line(ax,l,bottom,l,y);line(ax,r,bottom,r,y)
     elif mode==1:
-        ys=np.linspace(5.25,2.15,n); group(ax,l,r,ys,list(range(n)));line(ax,l,bottom,l,min(ys));line(ax,r,bottom,r,min(ys))
+        ys=np.linspace(5.05,2.02,n); group(ax,l,r,ys,list(range(n)));line(ax,l,bottom,l,min(ys));line(ax,r,bottom,r,min(ys))
     elif mode==2:
-        mid=4.0; ys=np.linspace(5.20,2.55,n-1); y=float(np.mean(ys))
+        mid=4.0; ys=np.linspace(5.0,2.55,n-1); y=float(np.mean(ys))
         branch(ax,l,mid,y,[0]);group(ax,mid,r,ys,list(range(1,n)))
         node(ax,mid,y);line(ax,l,bottom,l,y);line(ax,r,bottom,r,min(ys))
     else:
         branch(ax,l,r,5.0,[0]);branch(ax,l,r,2.65,list(range(1,n)));line(ax,l,bottom,l,5);line(ax,r,bottom,r,5)
         for x in [l,r]: node(ax,x,2.65)
     eq.set(xlim=(0,10),ylim=(0,6));eq.axis("off");title(eq,"Ersatzschaltung")
-    el,er=2,8;ey=4.75;sy=3.35
-    line(eq,el,ey,4.88,ey);line(eq,5.12,ey,er,ey);line(eq,el,sy,el,ey);line(eq,er,sy,er,ey)
+    el,er=2,8;ey=4.75;sy=3.40
+    gap=3.0*point_units(eq)[0]
+    line(eq,el,ey,5-gap,ey);line(eq,5+gap,ey,er,ey);line(eq,el,sy,el,ey);line(eq,er,sy,er,ey)
     cap(eq,5,ey,label=r"$C_{\mathrm{ges}}$"+(" = ?" if hidden else " = "+fmt(cg)+" µF"))
-    source(eq,el,er,sy)
+    source(eq,el,er,sy,side_label=True)
     if mode in (0,1):
-        text(eq,5,1.9,r"$C_{\mathrm{ges}}="+formula(tree)+"$",fontsize=12)
+        text(eq,5,1.62,r"$C_{\mathrm{ges}}="+formula(tree)+"$",fontsize=12)
     else:
         g=tree[2]
-        text(eq,5,2.0,r"$C_{\mathrm{G}}="+formula(g)+"$",fontsize=10.5)
-        text(eq,5,1.20,(r"$C_{\mathrm{ges}}=\frac{C_1 C_{\mathrm{G}}}{C_1+C_{\mathrm{G}}}$" if mode==2 else r"$C_{\mathrm{ges}}=C_1+C_{\mathrm{G}}$"),fontsize=11)
-    text(eq,5,.34,r"$Q_{\mathrm{ges}}=C_{\mathrm{ges}}\cdot U$"+(" = ?" if hidden else " = "+fmt(qg)+" µC"),fontsize=10.5)
+        text(eq,5,2.1,r"$C_{\mathrm{G}}="+formula(g)+"$",fontsize=10.5)
+        text(eq,5,1.14,(r"$C_{\mathrm{ges}}=\frac{C_1 C_{\mathrm{G}}}{C_1+C_{\mathrm{G}}}$" if mode==2 else r"$C_{\mathrm{ges}}=C_1+C_{\mathrm{G}}$"),fontsize=11)
+    text(eq,5,.18,r"$Q_{\mathrm{ges}}=C_{\mathrm{ges}}\cdot U$"+(" = ?" if hidden else " = "+fmt(qg)+" µC"),fontsize=10.5)
     tab.axis("off");title(tab,"Werte der Kondensatoren")
     rows=[[rf"$C_{{{i+1}}}$",fmt(c[i]),"?" if hidden else fmt(values[i][0]),"?" if hidden else fmt(values[i][1])] for i in range(n)]
     rows.append(["Gesamt","?" if hidden else fmt(cg),fmt(u),"?" if hidden else fmt(qg)])
-    t=tab.table(cellText=rows,colLabels=["Bauteil","$C$ / µF","$U$ / V","$Q$ / µC"],cellLoc="center",colLoc="center",bbox=[0,.17,1,.80],colWidths=[.25]*4)
+    t=tab.table(cellText=rows,colLabels=["Bauteil","$C$ / µF","$U$ / V","$Q$ / µC"],cellLoc="center",colLoc="center",bbox=[0,.17,.94,.80],colWidths=[.25]*4)
     t.auto_set_font_size(False);t.set_fontsize(10)
     for (row,col),cell in t.get_celld().items():
         cell.set_edgecolor("#d8e0e5")
@@ -135,7 +153,7 @@ def draw(fig, mode, n, c, u, show_charges=True, quantity="Q", hidden=False):
     vals={"C":c[:n],"U":[values[i][0] for i in range(n)],"Q":[values[i][1] for i in range(n)]}[quantity]
     total={"C":cg,"U":u,"Q":qg}[quantity]
     bar.set_xticks(range(n),[rf"$C_{{{i+1}}}$" for i in range(n)])
-    bar.set_ylabel({"C":"$C$ / µF","U":"$U$ / V","Q":"$Q$ / µC"}[quantity])
+    bar.set_ylabel({"C":"$C$ / µF","U":"$U$ / V","Q":"$Q$ / µC"}[quantity],labelpad=2)
     bar.yaxis.set_major_formatter(FuncFormatter(lambda x,pos: f"{x:g}".replace(".",",")))
     bar.grid(axis="y",color="#dce3e8",lw=.7);bar.set_axisbelow(True)
     bar.spines[["top","right"]].set_visible(False)
@@ -143,7 +161,7 @@ def draw(fig, mode, n, c, u, show_charges=True, quantity="Q", hidden=False):
     else:
         h=max([total,*vals,1e-9])
         bars=bar.bar(range(n),vals,color=BLUE,width=.55)
-        bar.set_ylim(0,h*1.6);bar.bar_label(bars,labels=[fmt(v) for v in vals],padding=3,fontsize=9)
+        bar.set_ylim(0,h*1.6);bar.bar_label(bars,labels=[fmt(v) for v in vals],padding=3,fontsize=8.5)
         bar.axhline(total,color=GREEN,ls="--",lw=1.5,label={"C":r"$C_{\mathrm{ges}}$","U":r"$U_{\mathrm{ges}}$","Q":r"$Q_{\mathrm{ges}}$"}[quantity]+" = "+fmt(total))
         bar.legend(loc="upper right",fontsize=9)
     return cg,values
@@ -174,8 +192,13 @@ def launch():
     import io
     label_images=[]
     def math_label(parent, expression):
-        buf=io.BytesIO();math_to_image(expression,buf,dpi=130,format="png",color=INK)
+        buf=io.BytesIO();math_to_image(expression,buf,dpi=100,format="png",color=INK)
         buf.seek(0);im=Image.open(buf).convert("RGBA")
+        # math_to_image zeichnet auf weiß; Weiß in eine Alphamaske umwandeln.
+        from PIL import ImageChops
+        rgb=im.convert("RGB")
+        alpha=ImageChops.invert(rgb.convert("L")).point(lambda v:min(255,round(v*255/205)))
+        ink=Image.new("RGBA",im.size,INK);ink.putalpha(alpha);im=ink
         photo=ImageTk.PhotoImage(im);label_images.append(photo)
         return ttk.Label(parent,image=photo)
     fig=Figure(figsize=(9,6),dpi=100);canvas=FigureCanvasTkAgg(fig,master=root)
@@ -271,6 +294,16 @@ def launch():
         change()
     ttk.Button(panel,text="Zurücksetzen",command=reset).pack(fill="x",pady=8)
     ttk.Label(root,textvariable=status,justify="left",padding=(16,5)).grid(row=2,column=0,columnspan=2,sticky="ew")
+    resize_job=None
+    def resize(event):
+        nonlocal resize_job
+        if resize_job is not None: root.after_cancel(resize_job)
+        resize_job=root.after(90,resize_redraw)
+    def resize_redraw():
+        nonlocal resize_job
+        resize_job=None
+        redraw()
+    canvas.mpl_connect("resize_event",resize)
     redraw();root.mainloop()
 
 class Tests(unittest.TestCase):
@@ -314,3 +347,4 @@ class Tests(unittest.TestCase):
 if __name__=="__main__":
     if "--test" in sys.argv:unittest.main(argv=[sys.argv[0]])
     else:launch()
+
