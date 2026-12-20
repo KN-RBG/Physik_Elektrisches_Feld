@@ -10,7 +10,7 @@ import unittest
 import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.ticker import FuncFormatter, MaxNLocator
-from matplotlib.patches import FancyArrowPatch, Circle
+from matplotlib.patches import FancyArrowPatch
 
 BLUE="#246da3"; GREEN="#21815e"; ORANGE="#b97536"; RED="#ba3b42"; PURPLE="#805ca4"; INK="#253946"
 DEFAULT_C=(100.,200.,300.,400.)
@@ -50,11 +50,13 @@ def circuit(ax,cs,mode,direction,U,T,shown):
     def line(x1,y1,x2,y2,**kw):ax.plot([x1,x2],[y1,y2],color=INK,lw=2,solid_capstyle="round",**kw)
     def txt(x,y,s,ha="center",color=INK,size=10):ax.text(x,y,s,ha=ha,va="center",color=color,fontsize=size)
     l,r,yt,yb=1.6,10.6,6.35,2.15;mid=(yt+yb)/2
-    # Controlled, ideal voltage source (circle with positive terminal at top).
-    ax.add_patch(Circle((l,mid),.67,fc="white",ec=INK,lw=2))
-    line(l,yt,l,mid+.67);line(l,mid-.67,l,yb)
-    txt(l,mid+.25,"+",color=RED);txt(l,mid-.24,"−",color=BLUE)
-    txt(l+1.0,mid,r"$U(t)$",ha="left")
+    # Classic voltage source symbol: long positive plate, short negative plate.
+    line(l,yt,l,mid+.32);line(l,mid-.32,l,yb)
+    line(l-.72,mid+.32,l+.72,mid+.32)
+    line(l-.44,mid-.32,l+.44,mid-.32)
+    txt(l+.91,mid+.52,"+",color=RED,size=9)
+    txt(l+.70,mid-.47,"−",color=BLUE,size=9)
+    txt(l+1.24,mid,r"$U(t)$",ha="left")
     n=len(cs);C=equivalent(cs,mode)
     def cap_vert(x,y,i):
         line(x,yt,x,y+.31);line(x,y-.31,x,yb);line(x-.55,y+.31,x+.55,y+.31);line(x-.55,y-.31,x+.55,y-.31)
