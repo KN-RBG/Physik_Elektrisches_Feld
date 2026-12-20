@@ -6,8 +6,8 @@ Kursstufe, Skriptkapitel 1.14.
 
 ## Untersuchungen
 
-- Energie beim quasistatischen Aufladen: U(Q)-Diagramm mit farbiger Dreiecksfläche, Energie-Spannungs-Diagramm und Formeln für gespeicherte Energie und Energiedichte.
-- Änderung des Plattenabstands oder des seitlichen Dielektrikum-Einfüllfaktors bei angeschlossener Spannungsquelle bzw. isoliertem Kondensator. Ausgangszustand über die Schaltfläche speichern.
+- Herleitung der Energiegleichung beim quasistatischen Aufladen: Ausgangsweise ungeladen; Kapazitätsparameter bei positiver Spannung gesperrt, über „Kondensator entladen“ wieder freigeben. U(Q)-Diagramm mit farbiger Dreiecksfläche, Energie-Spannungs-Diagramm und Formeln für gespeicherte Energie und Energiedichte.
+- Änderung des Plattenabstands oder des seitlichen Dielektrikum-Einfüllfaktors bei angeschlossener Spannungsquelle bzw. isoliertem Kondensator. Ausgangszustand mit positiver Spannung über die Schaltfläche speichern; danach sind Fläche, Material und Ausgangsspannung gesperrt. Plattenabstand und Einfüllfaktor bleiben änderbar.
 - Tabelle für Ausgangs- und aktuellen Zustand, Energiebilanz mit Vorzeichen (Feldenergieänderung, Quellenarbeit, äußere mechanische Arbeit). Positive Arbeit bedeutet Zufuhr.
 - Einzugskraft bei teilweise seitlich eingeführtem Dielektrikum (quadratische Platten; keine Randfelder).
 - Alle numerischen Regler mit direkten Eingabefeldern. Energiedichten zuschaltbar.
@@ -20,4 +20,4 @@ Ideale quasistatische Zustände. Luft näherungsweise Vakuum, lineares Dielektri
 
 Python 3 mit tkinter, numpy, matplotlib, Pillow. Start: `python kondensatorenergie.py`. Selbsttest: `python kondensatorenergie.py --test`.
 
-Sieben Testgruppen bestanden, darunter 400 zufällige Vergleichsfälle beider Randbedingungen (Energiedichte, Ladung, Energiebilanz), Grenzfälle, Einzugskraft, Eingaben und Grafikrendering. Interaktiver Desktop-Praxistest und HTML-Version stehen aus.
+Acht Testgruppen bestanden, darunter 400 zufällige Vergleichsfälle beider Randbedingungen (Energiedichte, Ladung, Energiebilanz), Grenzfälle, Einzugskraft, Eingaben, Parametersperre und Grafikrendering. Interaktiver Desktop-Praxistest und HTML-Version stehen aus.
