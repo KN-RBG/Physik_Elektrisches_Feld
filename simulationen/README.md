@@ -15,6 +15,7 @@ Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und HTML-Star
 - [12 Energie im Kondensatorfeld](12_kondensatorenergie/README.md) (Python und HTML verfügbar)
 - [13 Kondensatorkraft und Kirchhoffsche Spannungswaage](13_kondensatorkraft_spannungswaage/README.md) (Python und HTML verfügbar)
 - [14 Millikan-Versuch](14_millikan/README.md) (Python und HTML verfügbar)
+- [15 Radiales Coulomb-Feld und Coulomb-Kraft](15_coulomb_feld_kraft/README.md) (Python verfügbar; HTML folgt)
 
 Die Entwicklungs- und Unterrichtsreihenfolge sind im Projektplan festgehalten. Die bestehende ID 01 bleibt erhalten.
 
