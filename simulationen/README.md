@@ -13,7 +13,7 @@ Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und HTML-Star
 - [10 Dielektrikum und Polarisation](10_dielektrikum_polarisation/README.md) (Python und HTML verfügbar)
 - [11 Reihen- und Parallelschaltung von Kondensatoren](11_kondensatorschaltungen/README.md) (Python und HTML verfügbar)
 - [12 Energie im Kondensatorfeld](12_kondensatorenergie/README.md) (Python und HTML verfügbar)
-- [13 Kondensatorkraft und Kirchhoffsche Spannungswaage](13_kondensatorkraft_spannungswaage/README.md) (Python verfügbar; HTML folgt)
+- [13 Kondensatorkraft und Kirchhoffsche Spannungswaage](13_kondensatorkraft_spannungswaage/README.md) (Python und HTML verfügbar)
 
 Die Entwicklungs- und Unterrichtsreihenfolge sind im Projektplan festgehalten. Die bestehende ID 01 bleibt erhalten.
 
