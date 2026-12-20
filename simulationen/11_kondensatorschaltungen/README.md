@@ -4,6 +4,10 @@ Kursstufe, Skriptkapitel 1.13.
 
 [Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/11_kondensatorschaltungen/kondensatorschaltungen.py)
 
+[HTML-Simulation starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/11_kondensatorschaltungen/simulation.html)
+
+[QR-Code (SVG)](https://kn-rbg.github.io/Physik_Simulationen/assets/qr/kondensatorschaltungen.svg)
+
 ## Bedienung
 
 - Zwei bis vier Kondensatoren, Reihen- und Parallelschaltung sowie zwei gemischte Schaltungen (drei bis vier Kondensatoren).
@@ -20,4 +24,4 @@ Ideale, ursprünglich ungeladene Kondensatoren im elektrostatischen Gleichgewich
 
 Python 3 mit tkinter, matplotlib, numpy und Pillow. Start: `python kondensatorschaltungen.py`. Automatisierte Prüfung: `python kondensatorschaltungen.py --test`.
 
-5 Testgruppen bestanden (darunter 400 zufällig erzeugte Modellfälle, Ladungserhaltung, Energiebilanz, Grenzfall U = 0, Grafikrendering). Interaktiver Desktop-Praxistest und HTML-Version stehen noch aus.
+5 Testgruppen bestanden (darunter 400 zufällig erzeugte Modellfälle, Ladungserhaltung, Energiebilanz, Grenzfall U = 0, Grafikrendering). Python-Darstellung nach Nutzerfeedback überarbeitet und für HTML freigegeben. 400 numerische Python/HTML-Vergleichsfälle, 8 Eingabetests und simulierte DOM-Bedienprüfung bestanden. Tatsächlicher Browser-Praxistest steht noch aus.
