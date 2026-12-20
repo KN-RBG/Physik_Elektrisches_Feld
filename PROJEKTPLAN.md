@@ -25,7 +25,7 @@ Stand: 20.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 | 15 | 1.16 / 1.17 | 1-89–1-91; 1-111–1-112 | Radiales Coulomb-Feld und Coulomb-Kraft | Geladene Kugel außerhalb als Punktladung (idealisiert), verschiebbare E-Sonde, E(r), E(Q), E(1/r²), Kraft zwischen zwei Ladungen, Vektorvorzeichen, Einfluss des Kugelradius bei konstantem Q; Diagramme zur Prüfung des Abstandsgesetzes. | Python und HTML implementiert; 7 Python-Testgruppen, 400 Python/HTML-Vergleichsfälle, alle 8 Diagramme und simulierte DOM-Bedienprüfung bestanden; HTML-Praxistest offen |
 | 16 | 1.6 / 1.8 / 1.16 | 1-38–1-43; 1-89–1-90 | Überlagerung elektrischer Felder | Vertiefung nach Coulomb: mehrere Punktladungen, verschiebbare Messsonde, maßstäbliche Einzelvektoren, Pfeilkette und Parallelogramm, resultierendes E, Neutralpunkte und optionaler Übungsmodus. Kein zweiter Feldlinieneditor. | Python und HTML implementiert; 9 Python-Testgruppen, 400 Python/HTML-Vektorvergleichsfälle, 105 Neutralpunkt-Konfigurationen und simulierte DOM-Bedienprüfung bestanden; HTML-Praxistest offen |
 | 17 | 1.17 | 1-100–1-104 | Laden und Entladen eines Kondensators | RC-Schaltung, U_C(t), I(t), Q(t), Halbwertszeit und Zeitkonstante τ = RC; grafische und rechnerische C-Bestimmung, P(t) und Energieintegral; Vorzeichen des Stroms und Energie im Widerstand beachten. | Python und HTML implementiert; 8 Python-Testgruppen, 800 Python/HTML-Vergleichsfälle (400 Parametersätze für beide Vorgänge), beide Zeitverfahren, simulierte Bedienprüfung einschließlich Animation und Grafik-Grenzfälle bestanden; HTML-Praxistest offen |
-| 18 | 1.17 | 1-118 | Kapazitätsbestimmung bei linearer Spannungsänderung | Idealisierte lineare Spannungsrampe, I = C·dU/dt, C = IΔt/ΔU; Messungen mit einzelnen Kondensatoren sowie Reihen-/Parallelschaltung; Anzeige der relevanten physikalischen Größen. | Geplant |
+| 18 | 1.17 | 1-118 | Kapazitätsbestimmung bei linearer Spannungsänderung | Idealisierte lineare Spannungsrampe, I = C·dU/dt, C = IΔt/ΔU; Messungen mit einzelnen Kondensatoren sowie Reihen-/Parallelschaltung; Anzeige der relevanten physikalischen Größen. | Python implementiert (7 Testgruppen mit 2400 Modellfällen, Grenzfällen und Grafikrendering bestanden); Desktop-Praxistest und HTML offen |
 
 
 ## Verbindliche Vertiefungssimulationen (über das Skript hinaus)
@@ -107,5 +107,5 @@ Zurückgestellt. Physikalische Modell-Simulationen der Praktikumsthemen sind Bes
 
 ## Nächster Schritt
 
-1. Simulation 17 im Browser praktisch prüfen; anschließend Python-Version 18 – Kapazitätsbestimmung bei linearer Spannungsänderung entwickeln. HTML-Praxistests 02 bis 06, 08, 10, 11, 12, 13, 14, 15 und 16 bleiben offen.
+1. Python-Version 18 – Kapazitätsbestimmung bei linearer Spannungsänderung praktisch prüfen; anschließend HTML erstellen, vergleichen und zentrale Portalverlinkung ergänzen. HTML-Praxistests 02 bis 06, 08, 10, 11, 12, 13, 14, 15, 16 und 17 bleiben offen.
 2. GitHub Pages aktivieren bzw. Veröffentlichung prüfen; zentrale Portalverlinkung und QR-Codes nach Freigabe aktualisieren, alte URLs erhalten.
