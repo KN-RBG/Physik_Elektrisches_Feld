@@ -1,6 +1,6 @@
 # 17 – Laden und Entladen eines Kondensators
 
-[Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/17_kondensator_rc/kondensator_rc.py)
+[HTML starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/17_kondensator_rc/simulation.html) · [Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/17_kondensator_rc/kondensator_rc.py)
 
 ## Untersuchung
 
@@ -14,4 +14,4 @@
 
 Python 3 mit tkinter, numpy, matplotlib und Pillow. Start mit `python kondensator_rc.py`, Selbsttest mit `python kondensator_rc.py --test`.
 
-8 automatisierte Testgruppen einschließlich 400 zufälliger Parameterfälle jeweils für Laden und Entladen, Energie- und Leistungsbilanz, Ableitung, Integral, Grenzwerte und Grafikrendering bestanden. Windows-Praxistest und HTML-Version folgen.
+8 automatisierte Testgruppen einschließlich 400 zufälliger Parameterfälle jeweils für Laden und Entladen, Energie- und Leistungsbilanz, Ableitung, Integral, Grenzwerte und Grafikrendering bestanden. HTML-Version mit 800 Python/JavaScript-Vergleichsfällen (400 Parametersätze für Laden und Entladen), Zeitverfahren, simulierter DOM-Bedienprüfung einschließlich Animation und Grafik-Grenzfällen getestet. Echter Browser-Praxistest offen.
