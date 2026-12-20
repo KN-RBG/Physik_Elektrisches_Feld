@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Überlagerung elektrischer Felder – Physik Kursstufe</title>
+<style>
+
+
+
+
+:root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}header p{margin:.4rem 0 0;font-size:.92rem}main{max-width:1530px;margin:1rem auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:1rem;padding:0 1rem;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.9rem;min-width:0}fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 .65rem;padding:.5rem .65rem;min-width:0}legend{font-weight:600;padding:0 .25rem}label{cursor:pointer}select,button,input{font:inherit;color:#19344b}button{border:1px solid #afc2d0;border-radius:5px;padding:.45rem .6rem;width:100%;background:#eef5fa;cursor:pointer;margin:.2rem 0}button:hover:not(:disabled){background:#dcebf4}button:disabled,input:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #1765a3;outline-offset:2px}input[type=range]{width:100%;accent-color:#1765a3;display:block;margin:.25rem 0}input[type=radio],input[type=checkbox]{accent-color:#1765a3;margin:0 .35rem 0 0}input[type=text]{width:5.2rem;text-align:right;padding:.25rem;border:1px solid #afc2d0;border-radius:4px;background:white;font-variant-numeric:tabular-nums}.control{margin:.6rem 0}.row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.stack{display:grid;gap:.4rem}.stack label{display:flex;align-items:baseline;line-height:1.35}.primary{background:#186a9c;color:white;border-color:#186a9c}.primary:hover:not(:disabled){background:#135780}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:stretch}h2{font-size:1.08rem;margin:0 0 .55rem}.diagram svg{width:100%;height:auto;display:block}svg text{font-family:system-ui,sans-serif;fill:#253946;font-size:15px}svg .small{font-size:13px}svg .grid{stroke:#dbe4eb;stroke-width:1}svg .axis{stroke:#94a6b2;stroke-width:1}svg .blue{fill:#246da3}svg .green{fill:#21815e}svg .red{fill:#ba3b42}svg .curve{stroke:#246da3;stroke-width:2.5;fill:none}svg .reference{stroke:#89969e;stroke-width:1.8;stroke-dasharray:6 4;fill:none}.formula{font-size:1.12rem;text-align:center;line-height:1.8;margin:.35rem 0}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.18;margin:0 .12em}.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .17em .1em}.frac>span+span{padding:.1em .17em 0}sub{font-size:.72em;vertical-align:-.28em;line-height:0}sup{font-size:.72em}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.91rem}th,td{text-align:center;padding:.34rem .2rem;border:1px solid #d6e0e7;white-space:nowrap}thead{background:#e6eff5}tbody tr:nth-child(even){background:#f5f7f8}tr.energy{background:#e6f4ec!important;font-weight:650}.note{font-size:.86rem;color:#506579;margin:.55rem 0 0}.rules{grid-column:1/-1}.warning{display:none}.meter{font-size:.86rem;color:#506579}.ref{background:#edf4f8;border-radius:4px;padding:.5rem;margin:.5rem 0;font-size:.85rem}.busy{color:#506579}[hidden]{display:none!important}
+@media(max-width:1100px){main{grid-template-columns:260px minmax(0,1fr)}.panel{padding:.65rem}}
+@media(max-width:950px){.cards{grid-template-columns:1fr}.diagram svg{max-width:650px;margin:auto}}
+@media(max-width:650px){main{grid-template-columns:1fr;padding:0 .6rem}.warning{display:block}.cards{gap:.65rem}header{padding:.85rem}.rules{grid-column:auto}table{font-size:.82rem}}
+
+
+select{width:100%;padding:.4rem;border:1px solid #afc2d0;border-radius:4px;background:white}
+
+.workspace{display:grid;grid-template-columns:1.04fr 1fr;gap:.8rem;align-items:start;min-width:0}.right{display:grid;gap:.8rem;min-width:0}
+#fieldsvg{touch-action:none;cursor:crosshair;user-select:none}svg .tick{font-size:13px}svg .charge-label{font-size:14px;paint-order:stroke;stroke:white;stroke-width:3;stroke-linejoin:round}svg .grid{stroke:#dbe4eb;stroke-width:1}svg .axis{stroke:#94a6b2;stroke-width:1.2}
+.readout td,.readout th{padding:.37rem .23rem}.readout .highlight{background:#e6f4ec;font-weight:600}.status{font-size:.92rem;margin:.5rem 0 0}.note{line-height:1.5}.field-view .note{text-align:center}.formula{font-size:1.18rem}.label-strong{font-weight:600}.controls label{font-size:1rem}.count{display:flex;align-items:center;justify-content:space-between;margin:.4rem 0}.count label{padding:.2rem .4rem}.measure-note{min-height:1.3em}.swatch{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;margin-right:.25rem;vertical-align:-.05em}.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;margin:.2rem 0;font-size:.86rem}
+@media(max-width:1180px){.workspace{grid-template-columns:1fr}.diagram svg{max-width:620px;margin:auto}}
+@media(max-width:650px){.workspace{gap:.65rem}.readout{font-size:.82rem}.readout td,.readout th{padding:.28rem .12rem}}
+</style></head>
+<body><header><a href="../../">← Elektrisches Feld</a><h1>Überlagerung elektrischer Felder</h1><p>Einzelfeldstärken und ihre vektorielle Summe an einer frei verschiebbaren Messsonde.</p></header>
+<main><aside class="panel" aria-label="Einstellungen"><h2>Einstellungen</h2>
+<fieldset><legend>Ladungsanordnung</legend><label for="preset">Anordnung</label><select id="preset"></select><div class="count"><span>Anzahl</span><label><input type="radio" name="count" value="2" checked>2</label><label><input type="radio" name="count" value="3">3</label><label><input type="radio" name="count" value="4">4</label></div><label for="selected">Ladung auswählen</label><select id="selected"></select><div id="chargecontrols" class="controls"></div></fieldset>
+<fieldset><legend>Messsonde</legend><div id="probecontrols" class="controls"></div></fieldset>
+<fieldset><legend>Vektoraddition</legend><div class="stack"><label><input type="radio" name="method" value="chain" checked>Pfeilkette</label><label><input type="radio" name="method" value="parallel" id="parallel">Parallelogramm (2 Ladungen)</label><label><input type="checkbox" id="single" checked>Einzelvektoren anzeigen</label><label><input type="checkbox" id="total" checked>Resultierenden Vektor anzeigen</label></div></fieldset>
+<fieldset><legend>Neutralpunkte</legend><label><input type="checkbox" id="neutral">Neutralpunkte anzeigen</label><button id="snap" disabled>Sonde zum nächsten Neutralpunkt</button><p class="note" id="neutralmsg" aria-live="polite"></p></fieldset>
+<button id="reset">Zurücksetzen</button><p class="note">Ladungen mit der Maus ziehen. Freie Stelle anklicken, um die Sonde zu versetzen.</p><p class="warning note">Für die Untersuchung wird ein PC oder Tablet empfohlen.</p></aside>
+<div class="workspace"><section class="panel diagram field-view"><h2>Ladungen und Messsonde</h2><svg id="fieldsvg" viewBox="0 0 460 460" role="img" aria-label="Ladungsanordnung. Ladungen und Sonde mit Maus oder Touch verschieben"></svg><div class="legend"><span><span style="display:inline-block;width:10px;height:10px;border:2px solid #21815e;border-radius:50%;vertical-align:0"></span> Sonde</span><span style="color:#21815e">× Neutralpunkt</span></div><p class="note">Die Pfeile im Feldbild besitzen einen gemeinsamen, automatisch angepassten Maßstab. Absolute Feldstärken stehen im Vektordiagramm.</p><div class="formula"><i>E⃗</i><sub>ges</sub> = <i>E⃗</i><sub>1</sub> + <i>E⃗</i><sub>2</sub> + … + <i>E⃗</i><sub>n</sub></div><p class="note">Idealmodell: Punktladungen im Vakuum. Mindestabstand der Ladungen 0,5 cm; Messbereich außerhalb 0,25 cm um aktive Punktladungen.</p></section>
+<div class="right"><section class="panel diagram"><h2 id="vector-title">Pfeilkette</h2><svg id="vectorsvg" viewBox="0 0 460 415" role="img" aria-label="Vektoraddition mit Komponentenachsen in Kilovolt pro Meter"></svg><div id="legend" class="legend"></div><p class="note" id="vector-note"></p></section>
+<section class="panel"><h2>Feldstärken an der Sonde</h2><table class="readout"><thead><tr><th>Vektor</th><th><i>Q</i><sub>i</sub> / nC</th><th><i>E</i><sub>x</sub></th><th><i>E</i><sub>y</sub></th><th>|<i>E⃗</i>|</th></tr></thead><tbody id="results"></tbody></table><p class="note" id="measurement">Alle Feldstärken in kV/m.</p></section></div></div></main>
+<script>
+"use strict";
+const K=1/(4*Math.PI*8.8541878128e-12)*1e-8,LIMIT=20,EXCLUSION=.25,GREEN="#21815e",INK="#253946",COLORS=["#246da3","#ba7135","#8658a1","#008b9b"];
+const PRESETS=[
+["Zwei gleichnamige Ladungen",[[-8,0,20],[8,0,20]],[0,7]],
+["Zwei ungleichnamige Ladungen",[[-8,0,20],[8,0,-20]],[0,7]],
+["Zwei unterschiedlich große Ladungen",[[-8,0,30],[8,0,-10]],[0,7]],
+["Drei Ladungen",[[-9,-5,20],[9,-5,20],[0,9,-15]],[0,0]],
+["Vier gleiche Ladungen",[[-9,-9,20],[9,-9,20],[9,9,20],[-9,9,20]],[0,6]]
+];
+let charges=PRESETS[0][1].map(a=>a.slice()),probe=PRESETS[0][2].slice(),selected=0,method="chain",roots=[],rootstatus=null,cachekey=null;
+const el=id=>document.getElementById(id),norm=v=>Math.hypot(...v),add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(v,s)=>[v[0]*s,v[1]*s],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const fmt=(x,n=2)=>(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n).replace(".",",");
+function parse(s,min,max){s=s.trim().replace(",",".");if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s))return null;const x=Number(s);return Number.isFinite(x)&&x>=min&&x<=max?x:null}
+function individual(c,p,exclusion=EXCLUSION){let out=[];for(const [x,y,q] of c){const d=[p[0]-x,p[1]-y],r=norm(d);if(q!==0&&r<exclusion)return null;out.push(q===0?[0,0]:mul(d,K*q/r**3))}return out}
+function combine(c){let m=new Map();for(const [x,y,q] of c){let key=x+","+y;if(m.has(key))m.get(key)[2]+=q;else m.set(key,[x,y,q])}return [...m.values()].filter(a=>a[2]!==0)}
+function neutralPoints(charges,limit=LIMIT){
+ const c=combine(charges);if(!c.length)return [[], "everywhere"];if(c.length===1)return [[], "exact"];
+ if(c.length===2){const [a,b]=c,d=sub(b,a),u=Math.sqrt(Math.abs(a[2])),v=Math.sqrt(Math.abs(b[2]));let t;if(a[2]*b[2]>0)t=u/(u+v);else if(Math.abs(u-v)<1e-12)return [[], "exact"];else t=u/(u-v);const p=add(a,mul(d,t));return [Math.max(...p.map(Math.abs))<=limit&&Math.min(...c.map(q=>norm(sub(q,p))))>=EXCLUSION?[p]:[],"exact"]}
+ const roots=[];
+ for(let ix=0;ix<=24;ix++)for(let iy=0;iy<=24;iy++){
+  let p=[-limit+2*limit*ix/24,-limit+2*limit*iy/24];
+  for(let k=0;k<55;k++){
+   let fx=0,fy=0,a=0,b=0,d=0;
+   for(const [x,y,q] of c){const dx=p[0]-x,dy=p[1]-y,r=Math.max(Math.hypot(dx,dy),1e-8),r3=r**3,r5=r**5;fx+=q*dx/r3;fy+=q*dy/r3;a+=q*(1/r3-3*dx*dx/r5);b+=q*(-3*dx*dy/r5);d+=q*(1/r3-3*dy*dy/r5)}
+   const det=a*d-b*b;if(Math.abs(det)<=1e-24)break;const step=[(d*fx-b*fy)/det,(-b*fx+a*fy)/det],s=Math.min(1,2.5/Math.max(norm(step),1e-10));p=[clamp(p[0]-step[0]*s,-limit-3,limit+3),clamp(p[1]-step[1]*s,-limit-3,limit+3)]
+  }
+  if(Math.max(...p.map(Math.abs))>limit+1e-7)continue;const vs=individual(c,p);if(!vs)continue;const scale=vs.reduce((s,v)=>s+norm(v),0);if(scale&&norm(vs.reduce(add,[0,0]))<=1e-8*scale&&!roots.some(r=>norm(sub(r,p))<.02))roots.push(p);
+ }
+ roots.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return [roots,"numeric"]
+}
+const controls=[["Q","Q","nC",-50,50,.5,1],["x","x","cm",-20,20,.1,2],["y","y","cm",-20,20,.1,2],["xp","x","cm",-20,20,.1,2],["yp","y","cm",-20,20,.1,2]];const ui={};
+function get(k){return k==="xp"?probe[0]:k==="yp"?probe[1]:charges[selected][k==="Q"?2:k==="x"?0:1]}
+function sync(k){const c=controls.find(c=>c[0]===k);ui[k].slider.value=get(k);ui[k].input.value=fmt(get(k),c[6])}
+function assign(k,v){if(k==="xp"||k==="yp")probe[k==="xp"?0:1]=v;else{if(k==="Q")charges[selected][2]=v;else{let c=charges[selected].slice();c[k==="x"?0:1]=v;if(charges.some((p,i)=>i!==selected&&norm(sub(c,p))<.5))return;charges[selected]=c}el("preset").value="custom"}}
+function initControls(){for(const [k,symbol,unit,low,high,step,digits] of controls){const row=document.createElement("div");row.className="control";row.innerHTML='<div class="row"><label for="num-'+k+'"></label><input type="text" inputmode="decimal" id="num-'+k+'" aria-label="'+symbol+' direkt eingeben"></div><input type="range" id="slider-'+k+'" min="'+low+'" max="'+high+'" step="'+(k==="Q"?.1:.01)+'" aria-label="'+symbol+' einstellen">';el(k.endsWith("p")?"probecontrols":"chargecontrols").append(row);
+ const label=row.querySelector("label"),input=el("num-"+k),slider=el("slider-"+k);ui[k]={row,label,input,slider,symbol,unit};
+ slider.addEventListener("input",()=>{assign(k,clamp(Number((Math.round(Number(slider.value)/step)*step).toFixed(digits)),low,high));sync(k);draw()});
+ function commit(){const v=parse(input.value,low,high);if(v!==null)assign(k,Number(v.toFixed(digits)));sync(k);draw()}
+ input.addEventListener("change",commit);input.addEventListener("keydown",ev=>{if(ev.key==="Enter"){commit();input.blur()}});
+ }}
+function refresh(){el("selected").innerHTML=charges.map((q,i)=>'<option value="'+i+'">Ladung '+(i+1)+'</option>').join("");el("selected").value=String(selected);document.querySelectorAll('input[name="count"]').forEach(n=>n.checked=Number(n.value)===charges.length);for(const [k,c] of Object.entries(ui)){c.label.innerHTML='<i>'+c.symbol+'</i>'+(k.endsWith("p")?"":"<sub>"+(selected+1)+"</sub>")+' / '+c.unit;sync(k)}
+ el("parallel").disabled=charges.length!==2;if(charges.length!==2&&method==="parallel"){method="chain";document.querySelector('input[name="method"][value="chain"]').checked=true}draw()}
+function choose(i){charges=PRESETS[i][1].map(a=>a.slice());probe=PRESETS[i][2].slice();selected=0;el("preset").value=String(i);refresh()}
+function changeCount(n){while(charges.length>n)charges.pop();while(charges.length<n){const p=[[0,10],[0,-10],[10,10],[-10,10],[10,-10],[-10,-10],[0,0]].find(p=>charges.every(c=>norm(sub(p,c))>=.5));charges.push([...p,10])}selected=Math.min(selected,n-1);el("preset").value="custom";refresh()}
+const text=(x,y,s,extras="")=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" '+extras+'>'+s+'</text>';
+const idx=(s,i)=>'<tspan font-style="italic">'+s+'</tspan><tspan baseline-shift="sub" font-size="70%">'+i+'</tspan>';
+const line=(x1,y1,x2,y2,attrs)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+attrs+'/>';
+const circ=(x,y,r,attrs)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>';
+const color=q=>q>0?"#ba3b42":q<0?"#246da3":"#8497a4",sign=q=>q>0?"+":q<0?"−":"0";
+function defs(prefix){return '<defs>'+[...COLORS,GREEN].map((c,i)=>'<marker id="'+prefix+i+'" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9Z" fill="'+c+'"/></marker>').join("")+'</defs>'}
+function arrow(X,Y,start,v,i,prefix){if(norm(v)<1e-10)return "";const end=add(start,v),c=i===4?GREEN:COLORS[i];return line(X(start[0]),Y(start[1]),X(end[0]),Y(end[1]),'stroke="'+c+'" stroke-width="'+(i===4?2.8:2.1)+'" marker-end="url(#'+prefix+i+')"')}
+function drawField(vs){const cx=238,cy=215,scale=6.7,X=x=>cx+x*scale,Y=y=>cy-y*scale;let a=defs("f");
+ for(let k=-20;k<=20;k+=10)a+=line(X(k),Y(-28),X(k),Y(28),'class="grid"')+line(X(-28),Y(k),X(28),Y(k),'class="grid"')+text(X(k),Y(-28)+20,String(k),'class="tick"')+text(X(-28)-9,Y(k)+4,String(k),'class="tick" style="text-anchor:end"');
+ a+=line(X(-28),Y(0),X(28),Y(0),'class="axis"')+line(X(0),Y(-28),X(0),Y(28),'class="axis"')+line(X(-28),Y(-28),X(28),Y(-28),'stroke="#536773"')+line(X(-28),Y(-28),X(-28),Y(28),'stroke="#536773"')+text(cx,451,'<tspan font-style="italic">x</tspan> / cm')+text(16,cy,'<tspan font-style="italic">y</tspan> / cm','transform="rotate(-90 16 '+cy+')"');
+ if(el("neutral").checked)for(const [x,y] of roots){const xx=X(x),yy=Y(y);a+=line(xx-5,yy-5,xx+5,yy+5,'stroke="'+GREEN+'" stroke-width="2.4"')+line(xx+5,yy-5,xx-5,yy+5,'stroke="'+GREEN+'" stroke-width="2.4"')}
+ if(vs){const tot=vs.reduce(add,[0,0]),max=Math.max(...vs.map(norm),norm(tot),1e-20),s=7/max;if(el("single").checked)vs.forEach((v,i)=>a+=arrow(X,Y,probe,mul(v,s),i,"f"));if(el("total").checked)a+=arrow(X,Y,probe,mul(tot,s),4,"f")}
+ charges.forEach(([x,y,q],i)=>{const xx=X(x),yy=Y(y);if(i===selected)a+=circ(xx,yy,12,'fill="none" stroke="'+INK+'" stroke-width="1.5"');a+=circ(xx,yy,8.5,'fill="'+color(q)+'" stroke="white" stroke-width="1"')+text(xx,yy+4,sign(q),'style="fill:white;font-weight:700;font-size:13px"')+text(xx,yy+26,idx("Q",String(i+1)),'class="charge-label"')});
+ a+=circ(X(probe[0]),Y(probe[1]),5.5,'fill="white" stroke="'+GREEN+'" stroke-width="2"');el("fieldsvg").innerHTML=a;
+}
+function niceStep(span){const raw=span/5,p=10**Math.floor(Math.log10(raw)),r=raw/p;return (r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*p}
+function tick(n,s){const d=Math.max(0,Math.min(9,Math.ceil(-Math.log10(s))+1));return fmt(n,d).replace(/(,\d*?)0+$/,"$1").replace(/,$/,"")}
+function drawVectors(vs){const parallel=method==="parallel"&&charges.length===2;el("vector-title").textContent=parallel?"Vektorparallelogramm":"Pfeilkette";let points=[[0,0]],total=[0,0];if(vs)for(const v of vs)points.push(add(points[points.length-1],v));total=points[points.length-1];const shape=vs&&parallel?[[0,0],...vs,total]:points;
+ const min=[Math.min(...shape.map(v=>v[0])),Math.min(...shape.map(v=>v[1]))],max=[Math.max(...shape.map(v=>v[0])),Math.max(...shape.map(v=>v[1]))];let width=1.25*Math.max(max[0]-min[0],max[1]-min[1]);if(width<1e-7)width=2;const center=mul(add(min,max),.5),lo=sub(center,[width/2,width/2]),hi=add(center,[width/2,width/2]),left=88,top=15,size=336,X=x=>left+(x-lo[0])/width*size,Y=y=>top+(hi[1]-y)/width*size;
+ let a=defs("v");const step=niceStep(width);
+ for(let i=0,n=Math.ceil(lo[0]/step)*step;n<=hi[0]+step*1e-8&&i<20;n+=step,i++)a+=line(X(n),top,X(n),top+size,'class="grid"')+text(X(n),top+size+20,tick(n,step),'class="tick"');
+ for(let i=0,n=Math.ceil(lo[1]/step)*step;n<=hi[1]+step*1e-8&&i<20;n+=step,i++)a+=line(left,Y(n),left+size,Y(n),'class="grid"')+text(left-9,Y(n)+4,tick(n,step),'class="tick" style="text-anchor:end"');
+ if(lo[1]<=0&&hi[1]>=0)a+=line(left,Y(0),left+size,Y(0),'class="axis"');if(lo[0]<=0&&hi[0]>=0)a+=line(X(0),top,X(0),top+size,'class="axis"');
+ a+=line(left,top,left,top+size,'stroke="#536773"')+line(left,top+size,left+size,top+size,'stroke="#536773"')+text(left+size/2,405,idx("E","x")+' / (kV/m)')+text(16,top+size/2,idx("E","y")+' / (kV/m)','transform="rotate(-90 16 '+(top+size/2)+')"');
+ if(vs){
+ if(el("single").checked){if(parallel){vs.forEach((v,i)=>a+=arrow(X,Y,[0,0],v,i,"v"));for(let i=0;i<2;i++)a+=line(X(vs[i][0]),Y(vs[i][1]),X(total[0]),Y(total[1]),'stroke="'+COLORS[1-i]+'" stroke-width="1.6" stroke-dasharray="5 4"')}else vs.forEach((v,i)=>a+=arrow(X,Y,points[i],v,i,"v"))}
+ if(el("total").checked){a+=arrow(X,Y,[0,0],total,4,"v");if(norm(total)<1e-10*Math.max(...vs.map(norm),1e-20))a+=circ(X(0),Y(0),4.5,'fill="'+GREEN+'"')}
+ }
+ el("vectorsvg").innerHTML=a;el("legend").innerHTML=vs?[...vs.map((v,i)=>el("single").checked?'<span><span class="swatch" style="background:'+COLORS[i]+'"></span><i>E⃗</i><sub>'+(i+1)+'</sub></span>':""),el("total").checked?'<span><span class="swatch" style="background:'+GREEN+'"></span><i>E⃗</i><sub>ges</sub></span>':""].join(""):"";
+ el("vector-note").textContent=!vs?"Sonde zu nahe an einer aktiven Punktladung.":parallel?"Einzelvektoren am gemeinsamen Ursprung; Diagonale ist die Summe.":"Einzelvektoren Spitze an Fuß aneinanderreihen; die Summe verbindet Anfangs- und Endpunkt.";
+ return total;
+}
+function draw(){if(el("neutral").checked){const key=JSON.stringify(charges);if(key!==cachekey){[roots,rootstatus]=neutralPoints(charges);cachekey=key}el("neutralmsg").textContent=rootstatus==="everywhere"?"Das Gesamtfeld verschwindet überall außerhalb aktiver Quellen.":roots.length+" Neutralpunkt(e) im Einstellbereich (±20 cm)"+(rootstatus==="numeric"?" näherungsweise gefunden. Vollständigkeit nicht garantiert.":".")}else el("neutralmsg").textContent="";
+ el("snap").disabled=!el("neutral").checked||!roots.length;
+ const vs=individual(charges,probe);drawField(vs);const tot=drawVectors(vs);if(!vs){el("results").innerHTML='<tr><td colspan="5">Keine Messung im Nahbereich.</td></tr>';el("measurement").textContent="Abstand zu einer aktiven Punktladung kleiner als 0,25 cm.";return}
+ let rows=vs.map((v,i)=>'<tr><td style="color:'+COLORS[i]+'"><i>E⃗</i><sub>'+(i+1)+'</sub></td><td>'+fmt(charges[i][2],1)+'</td><td>'+fmt(v[0])+'</td><td>'+fmt(v[1])+'</td><td>'+fmt(norm(v))+'</td></tr>');rows.push('<tr class="highlight"><td style="color:'+GREEN+'"><i>E⃗</i><sub>ges</sub></td><td>—</td><td>'+fmt(tot[0])+'</td><td>'+fmt(tot[1])+'</td><td>'+fmt(norm(tot))+'</td></tr>');el("results").innerHTML=rows.join("");el("measurement").textContent="Alle Feldstärken in kV/m.";
+}
+initControls();el("preset").innerHTML=PRESETS.map((p,i)=>'<option value="'+i+'">'+p[0]+'</option>').join("")+'<option value="custom">Benutzerdefiniert</option>';choose(0);
+el("preset").addEventListener("change",()=>{if(el("preset").value!=="custom")choose(Number(el("preset").value))});el("selected").addEventListener("change",()=>{selected=Number(el("selected").value);refresh()});
+document.querySelectorAll('input[name="count"]').forEach(n=>n.addEventListener("change",()=>changeCount(Number(n.value))));
+document.querySelectorAll('input[name="method"]').forEach(n=>n.addEventListener("change",()=>{method=n.value;draw()}));["single","total","neutral"].forEach(k=>el(k).addEventListener("change",draw));
+el("snap").addEventListener("click",()=>{if(!roots.length)return;probe=roots.reduce((a,b)=>norm(sub(a,probe))<=norm(sub(b,probe))?a:b).slice();sync("xp");sync("yp");draw()});
+el("reset").addEventListener("click",()=>{method="chain";document.querySelector('input[name="method"][value="chain"]').checked=true;el("single").checked=el("total").checked=true;el("neutral").checked=false;choose(0)});
+const svg=el("fieldsvg");let drag=null;
+function position(ev){const pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse());return [(pt.x-238)/6.7,(215-pt.y)/6.7]}
+function move(ev){if(drag===null)return;const p=position(ev).map(v=>Number(clamp(v,-LIMIT,LIMIT).toFixed(2)));if(drag==="probe"){probe=p;sync("xp");sync("yp")}else if(charges.every((c,i)=>i===drag||norm(sub(c,p))>=.5)){charges[drag][0]=p[0];charges[drag][1]=p[1];sync("x");sync("y");el("preset").value="custom"}draw()}
+svg.addEventListener("pointerdown",ev=>{if(ev.button!==0)return;const p=position(ev);if(norm(sub(p,probe))<=1.2)drag="probe";else{const distances=charges.map(c=>norm(sub(c,p))),i=distances.indexOf(Math.min(...distances));if(distances[i]<=1.5){selected=i;drag=i;refresh()}else drag="probe"}svg.setPointerCapture(ev.pointerId);move(ev)});
+svg.addEventListener("pointermove",move);["pointerup","pointercancel","lostpointercapture"].forEach(k=>svg.addEventListener(k,()=>drag=null));
+</script></body></html>
