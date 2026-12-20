@@ -1,6 +1,6 @@
 # 18 – Kapazitätsbestimmung bei linearer Spannungsänderung
 
-[Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/18_kapazitaet_spannungsrampe/kapazitaet_spannungsrampe.py)
+[HTML starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/18_kapazitaet_spannungsrampe/simulation.html) · [Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/18_kapazitaet_spannungsrampe/kapazitaet_spannungsrampe.py)
 
 ## Untersuchung
 
@@ -14,4 +14,4 @@
 
 Python 3 mit tkinter, numpy, matplotlib und Pillow. Start mit `python kapazitaet_spannungsrampe.py`, Selbsttest mit `python kapazitaet_spannungsrampe.py --test`.
 
-7 automatisierte Testgruppen einschließlich 400 zufälliger Parametersätze für jeweils drei Schaltungstypen und zwei Rampenrichtungen (2400 Modellfälle), Grenzfälle und Grafikrendering bestanden. Windows-Praxistest und HTML-Version folgen.
+7 automatisierte Testgruppen einschließlich 400 zufälliger Parametersätze für jeweils drei Schaltungstypen und zwei Rampenrichtungen (2400 Modellfälle), Grenzfälle und Grafikrendering bestanden. HTML-Version mit 2400 Python/JavaScript-Vergleichsfällen und simulierter DOM-Bedienprüfung einschließlich Zeitmarken und Grafik-Grenzfällen getestet. Klassisches Spannungsquellensymbol in beiden Versionen. Echter Browser-Praxistest offen.
