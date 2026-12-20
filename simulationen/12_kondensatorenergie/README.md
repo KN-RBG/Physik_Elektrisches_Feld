@@ -4,6 +4,10 @@ Kursstufe, Skriptkapitel 1.14.
 
 [Python-Datei herunterladen](https://raw.githubusercontent.com/KN-RBG/Physik_Elektrisches_Feld/main/simulationen/12_kondensatorenergie/kondensatorenergie.py)
 
+[HTML-Simulation starten](https://kn-rbg.github.io/Physik_Elektrisches_Feld/simulationen/12_kondensatorenergie/simulation.html)
+
+[QR-Code (SVG)](https://kn-rbg.github.io/Physik_Simulationen/assets/qr/kondensatorenergie.svg)
+
 ## Untersuchungen
 
 - Herleitung der Energiegleichung beim quasistatischen Aufladen: Ausgangsweise ungeladen; Kapazitätsparameter bei positiver Spannung gesperrt, über „Kondensator entladen“ wieder freigeben. U(Q)-Diagramm mit farbiger Dreiecksfläche, Energie-Spannungs-Diagramm und Formeln für gespeicherte Energie und Energiedichte.
@@ -20,4 +24,4 @@ Ideale quasistatische Zustände. Luft näherungsweise Vakuum, lineares Dielektri
 
 Python 3 mit tkinter, numpy, matplotlib, Pillow. Start: `python kondensatorenergie.py`. Selbsttest: `python kondensatorenergie.py --test`.
 
-Acht Testgruppen bestanden, darunter 400 zufällige Vergleichsfälle beider Randbedingungen (Energiedichte, Ladung, Energiebilanz), Grenzfälle, Einzugskraft, Eingaben, Parametersperre und Grafikrendering. Interaktiver Desktop-Praxistest und HTML-Version stehen aus.
+Acht Testgruppen bestanden, darunter 400 zufällige Vergleichsfälle beider Randbedingungen (Energiedichte, Ladung, Energiebilanz), Grenzfälle, Einzugskraft, Eingaben, Parametersperre und Grafikrendering. Python-Version nach Nutzerfeedback überarbeitet und für HTML freigegeben. 400 numerische Python/HTML-Vergleichsfälle, 20 Parametersperr- und 8 Eingabetests sowie simulierte DOM-Bedienprüfung bestanden. Browser-Praxistest steht aus.
