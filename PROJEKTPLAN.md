@@ -1,6 +1,6 @@
 # Projektplan – Elektrisches Feld (Kursstufe)
 
-Stand: 19.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (Kursstufe, 5-stündiger Kurs). Seitenangaben bezeichnen die gedruckte Skriptpaginierung 1-…; das PDF selbst wird nicht veröffentlicht.
+Stand: 20.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (Kursstufe, 5-stündiger Kurs). Seitenangaben bezeichnen die gedruckte Skriptpaginierung 1-…; das PDF selbst wird nicht veröffentlicht.
 
 ## Physikalische Simulationen in Unterrichtsreihenfolge
 
@@ -17,7 +17,7 @@ Stand: 19.12.2026. Abgestimmt auf das vorliegende Unterrichtsskript, Kapitel 1 (
 | 07 | 1.10 | 1-55–1-61 | Potenziale und Spannungen in Schaltungen | Ideale Spannungsquellen in Reihe mit umkehrbarer Polung, Massepunkt, Schalter und frei wählbare Messpunkte; Potenzialverlauf mit freier Wegwahl, Alternativwegen und Umläufen, Multimeter, Übungsmodus; Potenziale frei schwebender Knoten nicht willkürlich festlegen. | Python und HTML implementiert (fünf Schaltungen, 22 Python- und 17 HTML-Tests, simulierte DOM-Bedienprüfung und 200 Python/HTML-Vergleichsfälle bestanden); HTML vom Nutzer freigegeben |
 | 08 | 1.11–1.12 | 1-62–1-68 | Plattenkondensator – Ladung, Feldstärke und Kapazität | Ladungslöffel als Modell, Q(A), Q(U), Q(d), Q(1/d); jeweils andere Parameter konstant halten; σ = Q/A, σ = ε₀E (Vakuum/Luft-Näherung), Bestimmung von ε₀ anhand angezeigter Größen; Kapazitätsvergleich bis zu drei Plattenkondensatoren, Q-U-Diagramm mit C als Steigung, Steigungsdreieck. | Python und HTML implementiert (sieben Untersuchungen, 14 Python-Tests, zusätzliche HTML-Kapazitätstests, simulierte Bedienprüfung, je 160 Python/HTML-Vergleichsfälle für die ursprünglichen Diagramme und den Kapazitätsvergleich); Praxistests offen |
 | 09 | 1.12 | 1-68 | Kapazität eines Plattenkondensators | In Simulation 08 integriert; keine separate Simulation. | Entfällt |
-| 10 | 1.12 | 1-69–1-73 | Dielektrikum und Polarisation | Einfügen/Entfernen eines idealen vollständig füllenden Dielektrikums; Polarisation und Gegenfeld (qualitativ), εᵣ, C, Q, E, U; Vergleich angeschlossene Spannungsquelle (U konstant) und isolierter Kondensator (Q konstant). | Geplant |
+| 10 | 1.12 | 1-69–1-73 | Dielektrikum und Polarisation | Einfügen/Entfernen eines idealen vollständig füllenden Dielektrikums; Polarisation und Gegenfeld (qualitativ), εᵣ, C, Q, E, U; Vergleich angeschlossene Spannungsquelle (U konstant) und isolierter Kondensator (Q konstant). | Python implementiert (elf Modell-, Eingabe- und Grafiktests bestanden; interaktiver Desktop-Praxistest und HTML offen) |
 | 11 | 1.13 | 1-74–1-84 | Reihen- und Parallelschaltung von Kondensatoren | Verschiedene C, Ladungstrennung, Teilspannungen, Gesamtladung und Ersatzkapazität; Vergleich mit Widerständen, gemischte Schaltungen und Übungsmodus; idealisierte anfangs ungeladene Kondensatoren. | Geplant |
 | 12 | 1.14 | 1-85–1-87 | Energie im Kondensatorfeld | W = ½CU², Fläche unter U(Q), Energiedichte; Energie bei Geometrie- und Materialänderung für U bzw. Q konstant; Energieaustausch mit Quelle und mechanische Arbeit unterscheiden. | Geplant |
 | 13 | 1.14 / 1.17 | 1-87; 1-115–1-117 | Kondensatorkraft und Kirchhoffsche Spannungswaage | Idealisiertes Kräftegleichgewicht einer Balkenwaage; F = ½ε₀A(U/d)² bei ideal parallelen Luftplatten; Abhängigkeit von U² und d, Rückrechnung der Spannung; keine realistische Laboroberfläche. | Geplant |
@@ -107,5 +107,5 @@ Zurückgestellt. Physikalische Modell-Simulationen der Praktikumsthemen sind Bes
 
 ## Nächster Schritt
 
-1. Simulation 08 im Browser praktisch prüfen; anschließend Python-Version 10 – Dielektrikum und Polarisation entwickeln. HTML-Praxistests 02 bis 06 bleiben offen.
+1. Python-Version 10 – Dielektrikum und Polarisation praktisch prüfen; anschließend HTML erstellen, vergleichen und zentrale Portalverlinkung ergänzen. HTML-Praxistests 02 bis 06 und 08 bleiben offen.
 2. GitHub Pages aktivieren bzw. Veröffentlichung prüfen; zentrale Portalverlinkung und QR-Codes nach Freigabe aktualisieren, alte URLs erhalten.
