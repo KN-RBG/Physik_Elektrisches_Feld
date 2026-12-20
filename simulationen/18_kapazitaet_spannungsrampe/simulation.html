@@ -1,0 +1,120 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kapazitätsbestimmung bei linearer Spannungsänderung – Physik Kursstufe</title>
+<style>
+
+
+
+
+
+
+:root{font:16px/1.45 system-ui,sans-serif;color:#19344b;background:#f2f6f9;--border:#d4dfe8}*{box-sizing:border-box}body{margin:0}header{background:#193c58;color:white;padding:1rem clamp(1rem,3vw,2rem)}header a{color:#c5eafa}h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.35rem 0}header p{margin:.4rem 0 0;font-size:.92rem}main{max-width:1530px;margin:1rem auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:1rem;padding:0 1rem;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.9rem;min-width:0}fieldset{border:1px solid var(--border);border-radius:6px;margin:0 0 .65rem;padding:.5rem .65rem;min-width:0}legend{font-weight:600;padding:0 .25rem}label{cursor:pointer}select,button,input{font:inherit;color:#19344b}button{border:1px solid #afc2d0;border-radius:5px;padding:.45rem .6rem;width:100%;background:#eef5fa;cursor:pointer;margin:.2rem 0}button:hover:not(:disabled){background:#dcebf4}button:disabled,input:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #1765a3;outline-offset:2px}input[type=range]{width:100%;accent-color:#1765a3;display:block;margin:.25rem 0}input[type=radio],input[type=checkbox]{accent-color:#1765a3;margin:0 .35rem 0 0}input[type=text]{width:5.2rem;text-align:right;padding:.25rem;border:1px solid #afc2d0;border-radius:4px;background:white;font-variant-numeric:tabular-nums}.control{margin:.6rem 0}.row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.stack{display:grid;gap:.4rem}.stack label{display:flex;align-items:baseline;line-height:1.35}.primary{background:#186a9c;color:white;border-color:#186a9c}.primary:hover:not(:disabled){background:#135780}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:stretch}h2{font-size:1.08rem;margin:0 0 .55rem}.diagram svg{width:100%;height:auto;display:block}svg text{font-family:system-ui,sans-serif;fill:#253946;font-size:15px}svg .small{font-size:13px}svg .grid{stroke:#dbe4eb;stroke-width:1}svg .axis{stroke:#94a6b2;stroke-width:1}svg .blue{fill:#246da3}svg .green{fill:#21815e}svg .red{fill:#ba3b42}svg .curve{stroke:#246da3;stroke-width:2.5;fill:none}svg .reference{stroke:#89969e;stroke-width:1.8;stroke-dasharray:6 4;fill:none}.formula{font-size:1.12rem;text-align:center;line-height:1.8;margin:.35rem 0}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.18;margin:0 .12em}.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .17em .1em}.frac>span+span{padding:.1em .17em 0}sub{font-size:.72em;vertical-align:-.28em;line-height:0}sup{font-size:.72em}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.91rem}th,td{text-align:center;padding:.34rem .2rem;border:1px solid #d6e0e7;white-space:nowrap}thead{background:#e6eff5}tbody tr:nth-child(even){background:#f5f7f8}tr.energy{background:#e6f4ec!important;font-weight:650}.note{font-size:.86rem;color:#506579;margin:.55rem 0 0}.rules{grid-column:1/-1}.warning{display:none}.meter{font-size:.86rem;color:#506579}.ref{background:#edf4f8;border-radius:4px;padding:.5rem;margin:.5rem 0;font-size:.85rem}.busy{color:#506579}[hidden]{display:none!important}
+@media(max-width:1100px){main{grid-template-columns:260px minmax(0,1fr)}.panel{padding:.65rem}}
+@media(max-width:950px){.cards{grid-template-columns:1fr}.diagram svg{max-width:650px;margin:auto}}
+@media(max-width:650px){main{grid-template-columns:1fr;padding:0 .6rem}.warning{display:block}.cards{gap:.65rem}header{padding:.85rem}.rules{grid-column:auto}table{font-size:.82rem}}
+
+
+select{width:100%;padding:.4rem;border:1px solid #afc2d0;border-radius:4px;background:white}
+
+
+
+.workspace{display:grid;grid-template-columns:1fr 1.16fr;gap:.8rem;align-items:start;min-width:0}.column{display:grid;gap:.8rem;min-width:0}.diagram svg{width:100%;height:auto;display:block}.chart{touch-action:none;cursor:crosshair;user-select:none}svg .tick{font-size:13px}svg .grid{stroke:#dbe4eb;stroke-width:1}svg .axis{stroke:#94a6b2;stroke-width:1.2}.readout .highlight{background:#e6f4ec;font-weight:600}.chart-head{font-size:1rem;margin:0 0 .25rem}.charts{display:grid;gap:.8rem}.formula{font-size:1.12rem}.control{margin:.45rem 0}.count{display:flex;align-items:center;justify-content:space-between;margin:.35rem 0}.count label{padding:.2rem .4rem}.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1rem;margin:.25rem 0;font-size:.85rem}.swatch{display:inline-block;width:1.1rem;height:3px;margin:0 .25rem .22rem 0;vertical-align:middle}.note{line-height:1.5}.time1{color:#805ca4}.time2{color:#ba3b42}.label-strong{font-weight:600}
+@media(max-width:1180px){.workspace{grid-template-columns:1fr}.diagram svg{max-width:680px;margin:auto}}
+@media(max-width:650px){.workspace{gap:.65rem}.readout{font-size:.85rem}}
+</style></head>
+<body><header><a href="../../">← Elektrisches Feld</a><h1>Kapazitätsbestimmung bei linearer Spannungsänderung</h1><p>Ideale Spannungsrampe: Steigungsdreieck, Strommessung und Kapazitätsbestimmung.</p></header>
+<main><aside class="panel" aria-label="Einstellungen"><h2>Einstellungen</h2>
+<fieldset><legend>Schaltungstyp</legend><select id="mode" aria-label="Schaltungstyp"><option value="single">Einzelkondensator</option><option value="series">Reihenschaltung</option><option value="parallel">Parallelschaltung</option></select>
+<div id="countrow" class="count" hidden><span>Anzahl</span><label><input type="radio" name="count" value="2" checked>2</label><label><input type="radio" name="count" value="3">3</label><label><input type="radio" name="count" value="4">4</label></div><div id="capcontrols"></div></fieldset>
+<fieldset><legend>Spannungsrampe</legend><div class="stack"><label><input type="radio" name="direction" value="up" checked>Ansteigend</label><label><input type="radio" name="direction" value="down">Abfallend</label></div><div id="rampcontrols"></div></fieldset>
+<fieldset><legend>Messintervall</legend><div id="timecontrols"></div><label><input type="checkbox" id="shown" checked>Kapazitätswerte in Schaltung und theoretischen Wert anzeigen</label></fieldset>
+<button id="reset">Zurücksetzen</button><p class="note">Zeitmarken anklicken oder ziehen. Die Dauer <i>T</i> verändert die Steigung; das Messintervall bleibt relativ erhalten.</p><p class="warning note">Für die Untersuchung wird ein PC oder Tablet empfohlen.</p></aside>
+<div class="workspace"><div class="column"><section class="panel diagram"><h2>Schaltung</h2><svg id="circuit" viewBox="0 0 460 310" role="img" aria-label="Kondensatorschaltung mit klassischer Spannungsquelle"></svg><p class="note" id="circuit-note"></p></section>
+<section class="panel"><h2>Messintervall und Kapazität</h2><table class="readout"><thead><tr><th>Größe</th><th>Wert</th></tr></thead><tbody id="results"></tbody></table><div id="resultformula" class="formula"></div></section></div>
+<div class="column"><div id="charts" class="charts"></div><div class="legend"><span class="time1"><span class="swatch" style="background:#805ca4"></span><i>t</i><sub>1</sub></span><span class="time2"><span class="swatch" style="background:#ba3b42"></span><i>t</i><sub>2</sub></span></div></div></div></main>
+<script>
+"use strict";
+const BLUE="#246da3",GREEN="#21815e",ORANGE="#b97536",RED="#ba3b42",PURPLE="#805ca4",INK="#253946";
+const DEFAULT={U:10,T:5,t1:1,t2:4},DEFAULT_C=[100,200,300,400],p={...DEFAULT};
+let cs=DEFAULT_C.slice(),mode="single",count=2,direction="up",drag=null;
+const el=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const equivalent=(cs,mode)=>mode==="single"?cs[0]:mode==="series"?1/cs.reduce((s,c)=>s+1/c,0):cs.reduce((s,c)=>s+c,0);
+function model(cs,mode,U,T,t,direction){const C=equivalent(cs,mode),slope=U/T*(direction==="up"?1:-1),u=direction==="up"?U*t/T:U*(1-t/T);return {C,slope,U:u,I:C*slope/1000,Q:C*u/1000}}
+function measure(cs,mode,U,T,t1,t2,direction){const a=model(cs,mode,U,T,t1,direction),b=model(cs,mode,U,T,t2,direction),dt=t2-t1,du=b.U-a.U,dq=b.Q-a.Q;return {a,b,dt,du,dq,C:dt>0&&Math.abs(du)>1e-14?1000*a.I*dt/du:null}}
+const active=()=>cs.slice(0,mode==="single"?1:count);
+const fmt=(x,n=2)=>(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n).replace(".",",");
+function adaptive(x,n=3){if(x===0)return "0";const d=Math.max(n,Math.min(9,2-Math.floor(Math.log10(Math.abs(x)))));let s=fmt(x,d);return d?s.replace(/(,\d*?)0+$/,"$1").replace(/,$/,""):s}
+function parse(s,min,max){s=s.trim().replace(",",".");if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s))return null;const x=Number(s);return Number.isFinite(x)&&x>=min&&x<=max?x:null}
+const controls=[...DEFAULT_C.map((v,i)=>["C"+i,"<i>C</i><sub>"+(i+1)+"</sub> / µF",10,1000,10,1]),["U","<i>U</i><sub>max</sub> / V",1,50,.5,1],["T","<i>T</i> / s",.5,20,.1,1],["t1","<i>t</i><sub>1</sub> / s",0,5,.01,3],["t2","<i>t</i><sub>2</sub> / s",0,5,.01,3]],ui={};
+const get=k=>k.startsWith("C")?cs[Number(k[1])]:p[k];
+function sync(k){const c=controls.find(a=>a[0]===k);if(k.startsWith("t")){ui[k].slider.max=p.T;ui[k].slider.step="any"}ui[k].slider.value=get(k);ui[k].input.value=k.startsWith("t")?adaptive(get(k)):fmt(get(k),c[5])}
+function assign(k,v){if(k.startsWith("C"))cs[Number(k[1])]=v;else if(k==="T"){const f1=p.t1/p.T,f2=p.t2/p.T;p.T=v;p.t1=f1*v;p.t2=f2*v;sync("t1");sync("t2")}else if(k==="t1")p.t1=Math.min(p.t2,Math.max(0,v));else if(k==="t2")p.t2=Math.max(p.t1,Math.min(p.T,v));else p[k]=v}
+function initControls(){for(const [k,label,low,high,step,digits] of controls){const row=document.createElement("div");row.className="control";row.innerHTML='<div class="row"><label for="num-'+k+'">'+label+'</label><input type="text" inputmode="decimal" id="num-'+k+'" aria-label="'+k+' direkt eingeben"></div><input type="range" id="slider-'+k+'" min="'+low+'" max="'+high+'" step="'+(k.startsWith("t")?"any":".1")+'" aria-label="'+k+' einstellen">';
+ el(k.startsWith("C")?"capcontrols":k.startsWith("t")?"timecontrols":"rampcontrols").append(row);const input=el("num-"+k),slider=el("slider-"+k);ui[k]={input,slider,row,label:row.querySelector("label")};sync(k);
+ const max=()=>k.startsWith("t")?p.T:high;
+ slider.addEventListener("input",()=>{const z=Number(slider.value);assign(k,clamp(k.startsWith("t")?z:Number((Math.round(z/step)*step).toFixed(digits)),low,max()));sync(k);draw()});
+ function commit(){const v=parse(input.value,low,max());if(v!==null)assign(k,k.startsWith("t")?v:Number(v.toFixed(digits)));sync(k);draw()}
+ input.addEventListener("change",commit);input.addEventListener("keydown",ev=>{if(ev.key==="Enter"){commit();input.blur()}});
+ }}
+function refresh(){el("countrow").hidden=mode==="single";ui.C0.label.innerHTML=mode==="single"?"<i>C</i> / µF":"<i>C</i><sub>1</sub> / µF";for(let i=0;i<4;i++){ui["C"+i].row.hidden=i>=active().length;sync("C"+i)}draw()}
+const text=(x,y,s,extras="")=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" '+extras+'>'+s+'</text>';
+const idx=(s,i)=>'<tspan font-style="italic">'+s+'</tspan><tspan baseline-shift="sub" font-size="70%">'+i+'</tspan>';
+const line=(x1,y1,x2,y2,attrs)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+attrs+'/>';
+const circ=(x,y,r,attrs)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>';
+function drawCircuit(c){
+ const l=52,r=411,yt=55,yb=205,mid=(yt+yb)/2,n=c.length,wire='stroke="'+INK+'" stroke-width="2.6" stroke-linecap="round"';
+ let a='<defs><marker id="current" markerWidth="10" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9Z" fill="'+GREEN+'"/></marker></defs>';
+ // Classic voltage source: long positive plate, short negative plate.
+ a+=line(l,yt,l,mid-13,wire)+line(l,mid+13,l,yb,wire)+line(l-26,mid-13,l+26,mid-13,wire)+line(l-16,mid+13,l+16,mid+13,wire);
+ a+=text(l+34,mid-19,"+",'class="small" style="fill:'+RED+'"')+text(l+26,mid+26,"−",'class="small" style="fill:'+BLUE+'"')+text(l+44,mid+5,'<tspan font-style="italic">U(t)</tspan>','style="text-anchor:start"');
+ const lab=i=>n===1?'<tspan font-style="italic">C</tspan>':idx("C",String(i+1));
+ if(mode==="parallel"){
+  a+=line(l,yt,r,yt,wire)+line(l,yb,r,yb,wire);
+  for(let i=0;i<n;i++){const x=190+(r-190)*i/(n-1);
+   a+=line(x,yt,x,mid-13,wire)+line(x,mid+13,x,yb,wire)+line(x-21,mid-13,x+21,mid-13,wire)+line(x-21,mid+13,x+21,mid+13,wire)+circ(x,yt,3.4,'fill="'+INK+'"')+circ(x,yb,3.4,'fill="'+INK+'"')+text(x+13,mid-29,lab(i),'class="small" style="text-anchor:start"');
+  }
+ }else{
+  let prev=l;for(let i=0;i<n;i++){const x=n===1?260:169+(357-169)*i/(n-1);a+=line(prev,yt,x-8,yt,wire)+line(x-8,yt-20,x-8,yt+20,wire)+line(x+8,yt-20,x+8,yt+20,wire)+text(x,yt-29,lab(i));prev=x+8}
+  a+=line(prev,yt,r,yt,wire)+line(r,yt,r,yb,wire)+line(r,yb,l,yb,wire)
+ }
+ const s=direction==="up"?1:-1;
+ a+=line(112-17*s,yt,112+17*s,yt,'stroke="'+GREEN+'" stroke-width="3" marker-end="url(#current)"')+line(140+17*s,yb,140-17*s,yb,'stroke="'+GREEN+'" stroke-width="3" marker-end="url(#current)"')+text(112,yt-15,'<tspan font-style="italic">I</tspan>','style="fill:'+GREEN+'"');
+ if(el("shown").checked)for(let i=0;i<n;i++)a+=text(i%2===0?122:328,232+23*Math.floor(i/2),lab(i)+' = '+adaptive(c[i],1)+' µF','class="small"');
+ a+=text(230,296,"Positive Stromrichtung: im Uhrzeigersinn.",'class="small" style="fill:#647784"');el("circuit").innerHTML=a;
+ el("circuit-note").textContent=direction==="up"?"Ansteigende Spannung: positive Stromstärke.":"Abfallende Spannung: negative Stromstärke und negative Spannungsänderung; die Kapazität bleibt positiv.";
+}
+const configs=[{title:"Spannungsrampe",unit:'<tspan font-style="italic">U</tspan> / V',key:"U",color:BLUE,h:245},{title:"Stromstärke",unit:'<tspan font-style="italic">I</tspan> / mA',key:"I",color:ORANGE,h:225},{title:"Ladung",unit:'<tspan font-style="italic">Q</tspan> / mC',key:"Q",color:GREEN,h:225}],chartEls=[];
+function setupCharts(){for(let i=0;i<configs.length;i++){const c=configs[i],sec=document.createElement("section");sec.className="panel diagram";sec.innerHTML='<h2 class="chart-head">'+c.title+'</h2><svg class="chart" id="graph'+i+'" viewBox="0 0 510 '+c.h+'" role="img" aria-label="'+c.title+'; Zeitmarken verschieben"></svg>'+(i===1?'<p class="note" id="chargearea"></p>':"");el("charts").append(sec);const svg=el("graph"+i);chartEls.push(svg);
+ svg.addEventListener("pointerdown",ev=>{if(ev.button!==0)return;const t=position(ev,i);drag={i,key:Math.abs(t-p.t1)<=Math.abs(t-p.t2)?"t1":"t2"};svg.setPointerCapture(ev.pointerId);move(ev,i)});svg.addEventListener("pointermove",ev=>{if(drag&&drag.i===i)move(ev,i)});["pointerup","pointercancel","lostpointercapture"].forEach(k=>svg.addEventListener(k,()=>drag=null));
+ }}
+function niceStep(span){const raw=span/5,pow=10**Math.floor(Math.log10(raw)),r=raw/pow;return (r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*pow}
+function ticks(n,s){return adaptive(n,Math.max(0,Math.min(8,Math.ceil(-Math.log10(s))+1)))}
+function drawGraph(i,m,curve){
+ const c=configs[i],key=c.key,svg=chartEls[i],h=c.h,l=78,r=18,top=17,bottom=h-48,w=510-l-r,gh=bottom-top;
+ const val=m.a.I,cap=m.a.C;
+ let lo,hi;if(key==="U"){lo=-.12*p.U;hi=1.13*p.U}else if(key==="I"){lo=Math.min(0,val)-.18*Math.abs(val);hi=Math.max(0,val)+.18*Math.abs(val)}else{lo=-.1*cap*p.U/1000;hi=1.1*cap*p.U/1000}
+ const X=t=>l+t/p.T*w,Y=v=>bottom-(v-lo)/(hi-lo)*gh;let a='<defs><clipPath id="clip'+i+'"><rect x="'+l+'" y="'+top+'" width="'+w+'" height="'+gh+'"/></clipPath></defs>';
+ const ys=niceStep(hi-lo);for(let n=Math.ceil(lo/ys)*ys,k=0;n<=hi+ys*1e-8&&k<20;n+=ys,k++)a+=line(l,Y(n),l+w,Y(n),'class="grid"')+text(l-8,Y(n)+4,ticks(n,ys),'class="tick" style="text-anchor:end"');
+ const xs=niceStep(p.T);for(let n=0,k=0;n<=p.T+xs*1e-8&&k<20;n+=xs,k++)a+=line(X(n),top,X(n),bottom,'class="grid"')+text(X(n),bottom+20,ticks(n,xs),'class="tick"');
+ a+=line(l,Y(0),l+w,Y(0),'class="axis"')+line(l,top,l,bottom,'stroke="#536773"')+line(l,bottom,l+w,bottom,'stroke="#536773"')+'<g clip-path="url(#clip'+i+')">';
+ if(key==="I")a+='<rect x="'+X(p.t1)+'" y="'+Math.min(Y(0),Y(val))+'" width="'+(X(p.t2)-X(p.t1))+'" height="'+Math.abs(Y(0)-Y(val))+'" fill="'+ORANGE+'" opacity=".17"/>';
+ a+='<polyline points="'+curve.map(([t,v])=>X(t)+','+Y(v[key])).join(" ")+'" fill="none" stroke="'+c.color+'" stroke-width="2.6"/>';
+ for(const [t,col] of [[p.t1,PURPLE],[p.t2,RED]])a+=line(X(t),top,X(t),bottom,'stroke="'+col+'" stroke-width="1.25" stroke-dasharray="5 4"');
+ if(key==="U"&&p.t2>p.t1){const x1=X(p.t1),x2=X(p.t2),y1=Y(m.a.U),y2=Y(m.b.U);a+='<polyline points="'+x1+','+y1+' '+x2+','+y1+' '+x2+','+y2+'" fill="none" stroke="'+PURPLE+'" stroke-width="1.8" stroke-dasharray="6 4"/>'}
+ a+='</g>';for(const [t,v,col] of [[p.t1,m.a,PURPLE],[p.t2,m.b,RED]])a+=circ(X(t),Y(v[key]),4.5,'fill="'+col+'" stroke="white" stroke-width=".7"');
+ // Only label legs if enough visual space; table remains readable at very small intervals.
+ if(key==="U"&&p.t2>p.t1){const x1=X(p.t1),x2=X(p.t2),y1=Y(m.a.U),y2=Y(m.b.U);if(x2-x1>38)a+=text((x1+x2)/2,y1+(y2<=y1?17:-8),'<tspan font-style="italic">Δt</tspan>','class="small" style="fill:'+PURPLE+';paint-order:stroke;stroke:white;stroke-width:3"');if(Math.abs(y2-y1)>28)a+=text(x2-7,(y1+y2)/2+4,'<tspan font-style="italic">ΔU</tspan>','class="small" style="text-anchor:end;fill:'+PURPLE+';paint-order:stroke;stroke:white;stroke-width:3"')}
+ a+=text(l+w/2,h-5,'<tspan font-style="italic">t</tspan> / s')+text(17,top+gh/2,c.unit,'transform="rotate(-90 17 '+(top+gh/2)+')"');svg.innerHTML=a;
+ if(key==="I")el("chargearea").innerHTML='Schattierte Fläche: <i>ΔQ</i> = '+adaptive(m.dq)+' mC.';
+}
+function position(ev,i){const svg=chartEls[i],pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse());return clamp((pt.x-78)/(510-78-18),0,1)*p.T}
+function move(ev,i){const t=position(ev,i);if(p.t1===p.t2&&drag.key==="t1"&&t>p.t2)drag.key="t2";assign(drag.key,t);sync(drag.key);draw()}
+const mlabel=(s,ind,unit)=>'<i>'+s+'</i>'+(ind?'<sub>'+ind+'</sub>':'')+' / '+unit;
+const frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+function drawResults(m){const rows=[[mlabel("t","1","s"),adaptive(p.t1),false,PURPLE],[mlabel("t","2","s"),adaptive(p.t2),false,RED],[mlabel("Δt","","s"),adaptive(m.dt),true],[mlabel("U","1","V"),adaptive(m.a.U)],[mlabel("U","2","V"),adaptive(m.b.U)],[mlabel("ΔU","","V"),adaptive(m.du),true],['<i>ΔU</i>/<i>Δt</i> / (V/s)',m.dt>0?adaptive(m.du/m.dt):"—"],[mlabel("I","","mA"),adaptive(m.a.I),true],[mlabel("ΔQ","","mC"),adaptive(m.dq)],[mlabel("C","mess","µF"),m.C===null?"—":fmt(m.C,2),true]];
+ if(el("shown").checked)rows.push([mlabel("C","ges","µF"),fmt(m.a.C,2),true]);
+ el("results").innerHTML=rows.map(([label,value,highlight,col])=>'<tr'+(highlight?' class="highlight"':'')+'><td'+(col?' style="color:'+col+'"':'')+'>'+label+'</td><td>'+value+'</td></tr>').join("");
+ el("resultformula").innerHTML=m.C===null?"Zwei unterschiedliche Zeitpunkte wählen.":'<i>C</i> = '+frac('<i>I</i> · <i>Δt</i>','<i>ΔU</i>');
+}
+function draw(){const c=active(),m=measure(c,mode,p.U,p.T,p.t1,p.t2,direction),curve=Array.from({length:121},(_,j)=>{const t=p.T*j/120;return [t,model(c,mode,p.U,p.T,t,direction)]});drawCircuit(c);drawResults(m);chartEls.forEach((s,i)=>drawGraph(i,m,curve))}
+initControls();setupCharts();el("mode").addEventListener("change",()=>{mode=el("mode").value;refresh()});document.querySelectorAll('input[name="count"]').forEach(n=>n.addEventListener("change",()=>{count=Number(n.value);refresh()}));document.querySelectorAll('input[name="direction"]').forEach(n=>n.addEventListener("change",()=>{direction=n.value;draw()}));el("shown").addEventListener("change",draw);
+el("reset").addEventListener("click",()=>{Object.assign(p,DEFAULT);cs=DEFAULT_C.slice();mode="single";count=2;direction="up";el("mode").value=mode;document.querySelector('input[name="count"][value="2"]').checked=true;document.querySelector('input[name="direction"][value="up"]').checked=true;el("shown").checked=true;for(const k of Object.keys(ui))sync(k);refresh()});refresh();
+</script></body></html>
