@@ -10,6 +10,7 @@ Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und HTML-Star
 - [06 Potenzial, Äquipotenziallinien und Potenzialsonden](06_potenzial_aequipotenzial/README.md) (Python und HTML verfügbar)
 - [07 Potenziale und Spannungen in Schaltungen](07_potenziale_schaltungen/README.md) (Python und HTML verfügbar; HTML freigegeben)
 - [08 Plattenkondensator – Ladung, Feldstärke und Kapazität](08_flaechenladungsdichte/README.md) (Python und HTML verfügbar; enthält Kapazitätsvergleich aus 09)
+- [10 Dielektrikum und Polarisation](10_dielektrikum_polarisation/README.md) (Python verfügbar; HTML folgt)
 
 Die Entwicklungs- und Unterrichtsreihenfolge sind im Projektplan festgehalten. Die bestehende ID 01 bleibt erhalten.
 
