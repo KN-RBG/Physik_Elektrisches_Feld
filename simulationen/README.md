@@ -17,6 +17,7 @@ Jede Simulation erhält einen nummerierten Ordner mit Python-Datei und HTML-Star
 - [14 Millikan-Versuch](14_millikan/README.md) (Python und HTML verfügbar)
 - [15 Radiales Coulomb-Feld und Coulomb-Kraft](15_coulomb_feld_kraft/README.md) (Python und HTML verfügbar)
 - [16 Überlagerung elektrischer Felder](16_feldueberlagerung/README.md) (Python und HTML verfügbar)
+- [17 Laden und Entladen eines Kondensators](17_kondensator_rc/README.md) (Python verfügbar; HTML folgt)
 
 Die Entwicklungs- und Unterrichtsreihenfolge sind im Projektplan festgehalten. Die bestehende ID 01 bleibt erhalten.
 
